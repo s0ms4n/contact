@@ -53,6 +53,16 @@ export async function buildApp(db: Db, cfg: Config, art = new ArtSync(db, cfg)) 
     },
   );
 
+  // Postgres cannot store NUL characters in text, so refuse them up front instead of failing deep in a query.
+  app.addHook('preValidation', async (req, reply) => {
+    if (
+      req.url.includes('%00') ||
+      (req.body !== undefined && !Buffer.isBuffer(req.body) && JSON.stringify(req.body)?.includes('\\u0000'))
+    ) {
+      return reply.code(400).send({ error: 'invalid', message: 'Null characters are not allowed' });
+    }
+  });
+
   app.addHook('onClose', async () => {
     art.stop();
     await tables.close();

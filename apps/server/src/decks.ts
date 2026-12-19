@@ -15,6 +15,8 @@ export const rowToList = (r: Row): DeckList => ({
   story: r.story,
 });
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 const toValues = (i: DeckInput) => ({
   name: i.name,
   mainCharacter: i.list.mainCharacter,
@@ -60,6 +62,7 @@ export function registerDecks(app: FastifyInstance, db: Db, defs: () => Readonly
   app.put<{ Params: { id: string } }>('/api/decks/:id', async (req, reply) => {
     const u = requireUser(req, reply);
     if (!u) return;
+    if (!UUID.test(req.params.id)) return reply.code(404).send({ error: 'not-found' });
     const body = deckInputSchema.safeParse(req.body);
     if (!body.success) return reply.code(400).send({ error: 'invalid', issues: body.error.issues });
     const [row] = await db
@@ -73,6 +76,7 @@ export function registerDecks(app: FastifyInstance, db: Db, defs: () => Readonly
   app.delete<{ Params: { id: string } }>('/api/decks/:id', async (req, reply) => {
     const u = requireUser(req, reply);
     if (!u) return;
+    if (!UUID.test(req.params.id)) return reply.code(404).send({ error: 'not-found' });
     const gone = await db
       .delete(decks)
       .where(and(eq(decks.id, req.params.id), eq(decks.userId, u.id)))
