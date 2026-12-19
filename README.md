@@ -1,55 +1,106 @@
 # Contact
 
-Self-hosted collection manager, deck builder and online simulator for the Kayou My Little Pony TCG.
+A self-hosted home for the Kayou My Little Pony trading card game: keep your **collection**, build **decks**, and **play
+1v1 online** against friends on a shared virtual table. One Docker container (plus a database), no accounts anywhere
+but your own server.
 
-Status: planning and scaffolding (M0). See [docs/PLAN.md](docs/PLAN.md) for the roadmap and
-[docs/RULES-DIGEST.md](docs/RULES-DIGEST.md) for how the official rules map to the engine.
+> Contact is an unofficial fan project. It is not affiliated with Hasbro or Kayou. See [Legal](#legal).
 
-## Layout
+## What you get
 
-- `packages/engine`: pure TypeScript rules engine (deck validation done, game state next)
-- `packages/shared`: zod schemas for cards and the API
-- `apps/server`: Fastify API (accounts, cards, admin import); `apps/web` comes next
-- `data/cards`: card data, loaded on server start
+- **Card browser**: every card, sortable and filterable (name, set, type, rarity, cost, Inspiration, keywords, text), grid or
+  table view, with the official art once it has been downloaded. Rarer cards get a foil shimmer that never hides the text.
+- **Collections**: normal and foil copies per card, per-set progress, owned/missing filters, CSV or pasted-list import and
+  export, and an optional public profile page you can share.
+- **Deck builder**: live legality checks (1 Main Character, 50 Main Deck, 15 Scenes, a 4-stage Story), cost curve, a
+  Story picker, reminders for cards you do not own, autosave, and copy/paste of plain-text lists.
+- **Online simulator**: create a table, send a code or invite link, pick decks and play. The table follows the way you
+  play with real cards: **you trigger effects yourself** and show them with pings, arrows, tapping, counters, modifiers and
+  the resolution zone. Only mechanical steps are automatic (drawing, untapping, adding a Scene, comparing Contact totals).
+  You can never move your opponent's cards; point at one and they retire it. Hidden information (hands, decks, Plans) is
+  never sent to the other player. Undo needs your opponent's agreement. Dropped connections reconnect by themselves and
+  games survive a server restart.
+- **Your table look**: upload a play mat, a deck sleeve and a Scene sleeve in Settings; your opponent sees them.
 
-## Build and test
+## Run it with Docker
 
+```sh
+git clone <this repository> contact && cd contact
+docker compose up -d
 ```
+
+Open <http://localhost:3000>. **The first account you register is the administrator**, so create yours before you share the
+address. Details, settings, HTTPS, backups and updating are in [docs/DEPLOY.md](docs/DEPLOY.md).
+
+Card art is not in the image. By default the server downloads it once, slowly (about 70 minutes, 175 MB), into a volume and
+serves it from there. Set `ART_SYNC=off` to skip that and use placeholders.
+
+## Develop
+
+Needs Node 26 (see `.nvmrc` if present) and npm. No database server is needed: development uses an embedded Postgres
+(PGlite).
+
+```sh
 npm install
-npm test          # all workspaces
+npm run dev -w @contact/server     # API on :3000
+npm run dev -w @contact/web        # web app on :5173, proxies /api and /ws to the API
+npm test                            # unit tests for every package
 npm run typecheck
-npm run format
-npm run dev -w @contact/server   # http://david-dev:3000, embedded DB in apps/server/data
+npm run build                       # production build of the web app
+npm run e2e -w @contact/web         # browser tests (see Testing)
 ```
 
-Config (env): `PORT`, `HOST`, `DATABASE_URL` (`postgres://...` or `file:path`), `SIGNUP` (`open`|`closed`),
-`SECURE_COOKIES`, `CARD_DATA_DIR`, `ART_DIR`, `ART_SYNC` (`on`|`off`), `ART_DELAY_MS`, `ART_HOSTS`.
-Card art downloads slowly in the background on first start (about 70 minutes, 175 MB) and is then served locally. The first account registered becomes the admin.
+Layout:
 
-## License
+| Folder            | What                                                                                          |
+| ----------------- | --------------------------------------------------------------------------------------------- |
+| `packages/engine` | Pure TypeScript rules engine, shared by the server (authoritative) and the browser            |
+| `packages/shared` | Card and API schemas (zod), the WebSocket protocol                                            |
+| `apps/server`     | Fastify API + WebSocket server, accounts, collections, decks, art cache, serves the web build |
+| `apps/web`        | React + Vite + Tailwind web app                                                               |
+| `data/cards`      | Card data, loaded into the database on start                                                  |
+| `docs`            | Plan, rules digest, simulator design, WebSocket protocol, deployment                          |
 
-Apache-2.0, see [LICENSE](LICENSE) and [NOTICE](NOTICE). Forks are welcome; keep the NOTICE and credit this repo.
-Unofficial fan project, not affiliated with Hasbro or Kayou. No card text or artwork is included.
+## Configuration
 
-## Collections
+Environment variables for the server (the Docker image has working defaults):
 
-Each account has a collection (normal and foil copies per card, up to 99 each). The web app edits it at `/collection`:
-per-set progress, owned/missing filters, CSV or pasted-list import (add to, or replace, counts) and CSV export.
-Other players can view it at `/collection/<username>` unless the owner sets it to private (it then looks like a missing user).
-API: `GET /api/collection`, `PUT /api/collection/:number`, `POST /api/collection/import`,
-`GET /api/users/:username/collection`, `GET`/`PUT /api/me/settings`.
-
-## Decks
-
-`/decks` lists your decks; `/decks/<id>` is the builder. A legal deck is 1 Main Character, 50 Main Deck cards (Characters,
-Events, Items), 15 Scenes and 4 Story cards (one title, stages I to IV), with at most 4 copies of a card (all printings of a
-card share the limit; Everyday Scenes are unlimited). The builder checks these live with the same `validateDeck` the server and
-game use, refuses a fifth copy, saves automatically, and reminds you of cards you don't own without blocking you. Decks can be
-copied out and pasted in as plain text (`4 BP01-C01 Twilight Sparkle`, with optional zone headings).
+| Variable         | Default              | Meaning                                                                         |
+| ---------------- | -------------------- | ------------------------------------------------------------------------------- |
+| `PORT`, `HOST`   | `3000`, `0.0.0.0`    | Where to listen                                                                 |
+| `DATABASE_URL`   | `file:./data/pglite` | `postgres://user:pass@host/db` for Postgres, or `file:path` for embedded PGlite |
+| `SIGNUP`         | `open`               | `closed`: only the first (admin) account can ever register                      |
+| `SECURE_COOKIES` | `false`              | Set `true` when served over HTTPS                                               |
+| `ART_SYNC`       | `on`                 | `off` stops background art downloads (cached art is still served)               |
+| `ART_DIR`        | `./data/art`         | Where art is cached (a volume in Docker)                                        |
+| `ART_DELAY_MS`   | `1500`               | Pause between art requests (minimum 250)                                        |
+| `ART_HOSTS`      | the default art host | Comma-separated hosts art may be fetched from                                   |
+| `CARD_DATA_DIR`  | `../../data/cards`   | Card JSON loaded on start                                                       |
+| `WEB_DIR`        | `../web/dist`        | The built web app to serve; ignored if missing (development uses Vite)          |
 
 ## Testing
 
-- `npm test` runs the engine, shared, server and web unit tests.
-- `npm run e2e -w @contact/web` runs the browser tests (Playwright, headless Chromium). It starts its own API with an
-  in-memory database and no art downloads, plus the web dev server, on ports 3410 and 5410, so it never touches a running
-  instance. First time: `npx playwright install chromium-headless-shell` (and the browser's system libraries, if the machine lacks them).
+- `npm test` runs engine, shared, server and web unit tests. The engine includes a fuzz test that plays thousands of random
+  games and checks that no card is lost or duplicated and no player ever receives a hidden card (`FUZZ_SEEDS=2000 npx vitest
+run src/game/fuzz.test.ts` in `packages/engine` for a long run).
+- `npm run e2e -w @contact/web` runs the browser tests (Playwright, headless Chromium) against its own in-memory API and web
+  server on ports 3410/5410. Set `E2E_BASE_URL=http://host:port` to run the same tests against a server you started yourself,
+  for example the production build on Postgres. First time: `npx playwright install chromium-headless-shell`.
+- The suite covers sign-in, browsing, collections, deck building, the lobby, two-player games (including full games to a
+  Story victory, Contact, boosts, undo, pings and arrows), dropped connections and recovery, mats and sleeves, and
+  what each player is allowed to see.
+
+## Documentation
+
+[docs/DEPLOY.md](docs/DEPLOY.md) (running it) · [docs/SIMULATOR-DESIGN.md](docs/SIMULATOR-DESIGN.md) (how the table works) ·
+[docs/PROTOCOL.md](docs/PROTOCOL.md) (WebSocket protocol) · [docs/RULES-DIGEST.md](docs/RULES-DIGEST.md) (rules to engine) ·
+[docs/CARD-DATA.md](docs/CARD-DATA.md) (where the data comes from) · [docs/PLAN.md](docs/PLAN.md) (roadmap)
+
+## Legal
+
+Code: Apache-2.0, see [LICENSE](LICENSE) and [NOTICE](NOTICE). Forks are welcome; keep the NOTICE and credit this repo.
+
+Card data in `data/cards` is a community compilation under CC BY-SA 4.0 with its own license and credits (see
+`data/cards/CREDITS.md`). No card artwork is in this repository or the Docker image; each installation downloads art from the
+configured source on its own. "My Little Pony", card names, card text and artwork belong to Hasbro and Kayou. This is an
+unofficial fan project, not affiliated with, endorsed by or sponsored by any rights holder.

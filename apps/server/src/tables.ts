@@ -365,7 +365,10 @@ export class TableManager {
         return t.pushInfo();
       }
       case 'table.join': {
-        if (mine) return this.resync(mine, conn);
+        if (mine) {
+          if (mine.code === msg.code.toUpperCase()) return this.resync(mine, conn); // a second tab, or a double click
+          throw new UserError('already-seated', `You are already at table ${mine.code}. Leave it first.`);
+        }
         const t = this.byCode.get(msg.code.toUpperCase());
         if (!t) throw new UserError('no-such-table', 'No table with that code');
         if (t.phase !== 'lobby') throw new UserError('table-started', 'That game has already started');

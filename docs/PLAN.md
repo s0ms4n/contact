@@ -90,38 +90,34 @@ so `docker pull` stays small (target under 200 MB) and we don't redistribute Has
   hidden or `prefers-reduced-motion`). Both can be turned off in settings.
 - Game table: three lanes facing each other, Contact panel with live totals, phase tracker, trigger queue, log.
 
-## Customization: mats and sleeves (optional, per player)
+## Customization: mats and sleeves (shipped in 1.0, optional, per player)
 
-A player may upload images to personalize their side of the table. Everything falls back to the default look.
+A player can personalize their side of the table. Everything falls back to the default look.
 
-- **Three slots per user**: _playmat_ (the background of your half of the table), _sleeve_ (the back of your Main Deck cards:
-  deck, hand backs, face-down Plans, Story backs) and _scene sleeve_ (the back of your Scene Deck and face-down Scenes, a separate image).
-- **Upload**: `POST /api/me/style/{mat|sleeve|sceneSleeve}` with the image, `DELETE` to clear. Only PNG, JPEG and WebP (no
-  SVG), 3 MB for mats and 1 MB for sleeves, checked by file signature, not by name or `Content-Type`.
-  The server decodes and **re-encodes to WebP with metadata stripped** (adds `sharp`, Apache-2.0, with pixel limits against
-  decompression bombs), scaling mats to at most 2560 px wide and sleeves to 488x680 (card ratio, cropped by the user in the UI before upload).
-- **Storage and serving**: files live in a `STYLE_DIR` volume under random names, served from `/api/style/<id>` with
-  `nosniff`, a sandboxing CSP and immutable caching. Admins can turn uploads off (`UPLOADS=off`), cap per-user storage, and remove a user's images.
-- **Seen by your opponent**: `TableInfo.seats[].style` carries the three URLs so both players render the same table. Each player can
-  switch **"show opponents' custom images"** off locally and see the default look instead, so nobody is forced to look at someone else's upload.
-- **UI**: a "Table style" section in **profile settings** (reached from the main menu), never in the lobby or during a
-  game. It has drag-and-drop upload, a crop box for sleeves, a live preview on a sample table, reset buttons, and a few
-  built-in mats and sleeves to start from. In a game the table only _reads_ the saved style. The table uses CSS variables for these
-  images, so the default and custom looks go through the same code path.
+- **Three slots per user**: _mat_ (behind your half of the table), _sleeve_ (the back of your deck, hand and Plans) and
+  _scene sleeve_ (the back of your Scene Deck and face-down Scenes).
+- **Set in Settings** (account menu), never in the lobby or during a game. The browser shrinks and, for sleeves, crops the
+  picture to card shape before uploading (WebP), so the server needs no image library and uploads stay small.
+- **Server** (`apps/server/src/appearance.ts`): `PUT /api/me/appearance/:kind` takes the raw image, accepts only PNG, JPEG and
+  WebP checked by file signature (SVG and everything else is refused), caps size (mat 1.5 MB, sleeves 500 KB), and stores it in
+  the `user_assets` table with a version number. `GET /api/users/:username/appearance[/:kind]` is for signed-in players, served with `nosniff`
+  and immutable caching keyed on the version.
+- **Seen by your opponent**: the table loads both seats' looks. Not built: a per-viewer switch to hide opponents' images,
+  per-user storage caps and admin removal. They can be added if people upload things others do not want to see.
 
 ## Milestones
 
-| #   | Scope                                                                                                                                                                              | Done when                                                                                                                                |
-| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| M0  | Repo, license, workspaces, lint/test, CI, this plan                                                                                                                                | `npm test` and lint green                                                                                                                |
-| M1  | Card schema, importer, art pipeline, accounts                                                                                                                                      | admin imports a sample set, users sign up and log in                                                                                     |
-| M2  | Collection viewer + editing + CSV                                                                                                                                                  | **done**: collection page, per-set progress, CSV/list import and export, public viewing, privacy toggle                                  |
-| M3  | Deck builder + validation + saved decks                                                                                                                                            | **done**: deck builder with live rule checks, autosave, text import/export, collection reminder, cost curve                              |
-| M4  | Table engine: setup, turns, zones, modifiers, Contact helpers, hidden info                                                                                                         | **done** (31 tests)                                                                                                                      |
-| M5  | Lobbies, WebSocket play, action log, undo, reconnect, saved decks                                                                                                                  | **done**: see docs/PROTOCOL.md; real sockets play setup, actions, undo, reconnect and a restart                                          |
-| M6  | Web app, in this order: (1) login + card browser/collection with holo effect, (2) deck builder, (3) lobby + game table with the resolution zone, animations, flow-field, reconnect | **in progress**: (1) card browser and collection and (2) deck builder are done, with rarity-tiered foil; (3) lobby and game table remain |
-| M6b | Customization: uploaded mats, sleeves and scene sleeves (see above)                                                                                                                | a player can restyle their side and the opponent sees it (or opts out)                                                                   |
-| M7  | Release: GHCR images, tagged GitHub releases, upgrade docs                                                                                                                         | `docker compose pull` upgrades with migrations                                                                                           |
+| #   | Scope                                                                                                                                                                              | Done when                                                                                                                                         |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| M0  | Repo, license, workspaces, lint/test, CI, this plan                                                                                                                                | `npm test` and lint green                                                                                                                         |
+| M1  | Card schema, importer, art pipeline, accounts                                                                                                                                      | admin imports a sample set, users sign up and log in                                                                                              |
+| M2  | Collection viewer + editing + CSV                                                                                                                                                  | **done**: collection page, per-set progress, CSV/list import and export, public viewing, privacy toggle                                           |
+| M3  | Deck builder + validation + saved decks                                                                                                                                            | **done**: deck builder with live rule checks, autosave, text import/export, collection reminder, cost curve                                       |
+| M4  | Table engine: setup, turns, zones, modifiers, Contact helpers, hidden info                                                                                                         | **done** (31 tests)                                                                                                                               |
+| M5  | Lobbies, WebSocket play, action log, undo, reconnect, saved decks                                                                                                                  | **done**: see docs/PROTOCOL.md; real sockets play setup, actions, undo, reconnect and a restart                                                   |
+| M6  | Web app, in this order: (1) login + card browser/collection with holo effect, (2) deck builder, (3) lobby + game table with the resolution zone, animations, flow-field, reconnect | **done**: card browser, collection, deck builder, lobby and the game table with the resolution zone, pings, arrows, log, chat, undo and reconnect |
+| M6b | Customization: uploaded mats, sleeves and scene sleeves (see above)                                                                                                                | **done**                                                                                                                                          |
+| M7  | Release: GHCR images, tagged GitHub releases, upgrade docs                                                                                                                         | **ready**: Dockerfile, compose, CI and release workflows and `docs/DEPLOY.md` are written; publishing waits for a GitHub login                    |
 
 ## Release
 
@@ -138,4 +134,4 @@ A player may upload images to personalize their side of the table. Everything fa
 1. Official English regulation (v1.3.0 is mentioned online): do you have a copy? It would replace the guide as the source.
 2. Check that the wiki allows bulk image fetching before building the "download all art" job.
 3. GitHub account for the repo (`gh` isn't logged in on this VM; run `! gh auth login` when you're ready to publish).
-4. Docker isn't installed on this VM, so images can only be tested in CI or on another host.
+4. Docker can't run on this VM (the kernel blocks unprivileged user namespaces), so the Dockerfile was checked by running its steps by hand (`npm ci`, build, `npm prune --omit=dev`, start) and the compose stack's database path was tested against a real Postgres 18. The image itself is first built on a Docker host or in CI.

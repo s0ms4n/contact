@@ -7,5 +7,7 @@ derivative works must retain this NOTICE and credit the original repository.
 
 Contact is an unofficial fan project. It is not affiliated with, endorsed by or
 sponsored by Hasbro, Kayou or any rights holder. "My Little Pony" and related
-names, card text and artwork belong to their respective owners and are not
+names, card text and artwork belong to their respective owners. Card data
+(names, numbers, stats and effect text) is a community compilation kept under
+CC BY-SA 4.0 in data/cards (see data/cards/CREDITS.md). No card artwork is
 included in this repository.

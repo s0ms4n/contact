@@ -15,14 +15,14 @@ One endpoint, `GET /ws`, authenticated by the same session cookie as the REST AP
 
 ## Lobby
 
-| Client sends          | Effect                                                                          |
-| --------------------- | ------------------------------------------------------------------------------- |
-| `table.create`        | new table with a 5-character code; you take seat 0                              |
-| `table.join {code}`   | take seat 1 (`no-such-table`, `table-full`, `table-started`)                    |
-| `table.deck {deckId}` | choose one of your saved decks; must be legal (`deck-invalid` carries `issues`) |
-| `table.ready {ready}` | when both seats are ready the game starts and each side gets `game.snapshot`    |
-| `table.leave`         | leave (concedes a running game)                                                 |
-| `table.rematch`       | after a game ends, return both seats to the lobby                               |
+| Client sends          | Effect                                                                                                                                      |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `table.create`        | new table with a 5-character code; you take seat 0                                                                                          |
+| `table.join {code}`   | take seat 1 (`no-such-table`, `table-full`, `table-started`, `already-seated` if you hold another table; your own code just re-sends state) |
+| `table.deck {deckId}` | choose one of your saved decks; must be legal (`deck-invalid` carries `issues`)                                                             |
+| `table.ready {ready}` | when both seats are ready the game starts and each side gets `game.snapshot`                                                                |
+| `table.leave`         | leave (concedes a running game)                                                                                                             |
+| `table.rematch`       | after a game ends, return both seats to the lobby                                                                                           |
 
 `table.state` carries `{ code, phase: lobby|playing|over, seats: [{username, deckName, ready, connected}|null ×2], you }`
 and is re-sent on every change, including connection changes.
@@ -67,6 +67,18 @@ card definitions (`GET /api/cards`) to turn `card.number` into names, art and te
 `GET /api/decks`, `POST /api/decks`, `PUT /api/decks/:id`, `DELETE /api/decks/:id`. Body `{ name, list: {mainCharacter,
 main[], scene[], story[]} }`. Drafts can be saved; each deck in a response has `valid` and `issues[]` (same checks as the
 engine's `validateDeck`), and only valid decks can be taken to a table.
+
+## Who may be named
+
+An action may only name cards you own or can see. Naming a card in your opponent's hand, deck, Plans or private look is refused
+with `hidden-card` (a card shown in the resolution zone counts as visible). In a view, resolution targets you cannot see
+appear as `'?'`.
+
+## Appearance (REST, session cookie)
+
+`PUT /api/me/appearance/{mat|sleeve|scene}` (raw PNG, JPEG or WebP body), `DELETE` the same path, and
+`GET /api/users/:username/appearance` for `{mat, sleeve, scene}` version numbers (or null).
+`GET /api/users/:username/appearance/:kind?v=<version>` returns the image.
 
 ## Persistence
 

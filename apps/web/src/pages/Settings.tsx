@@ -16,7 +16,7 @@ const COPY: Record<Kind, { title: string; hint: string; shape: string }> = {
   mat: {
     title: 'Play mat',
     hint: 'Fills your half of the table behind your cards. Wide pictures work best.',
-    shape: 'aspect-video w-full',
+    shape: 'aspect-video w-full max-w-md',
   },
   sleeve: {
     title: 'Deck sleeve',

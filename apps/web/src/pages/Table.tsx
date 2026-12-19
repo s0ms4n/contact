@@ -336,9 +336,15 @@ export function TablePage() {
   if (!table || table.phase === 'lobby') return <Navigate to="/play" replace />;
   if (!view || !defs)
     return (
-      <p className="p-8 text-mute" data-testid="table-status">
-        Loading the table…
-      </p>
+      <div className="grid h-[60vh] place-items-center" data-testid="table-status">
+        <div className="text-center">
+          <div
+            className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-2 border-line border-t-accent"
+            aria-hidden
+          />
+          <p className="text-mute">Setting the table…</p>
+        </div>
+      </div>
     );
 
   const oppSeat = table.seats[view.viewer === 0 ? 1 : 0];

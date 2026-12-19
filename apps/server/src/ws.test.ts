@@ -403,3 +403,127 @@ describe('resolution zone over the wire', () => {
     g.B.c.close();
   });
 });
+
+describe('abuse and edge cases', () => {
+  it('survives garbage: bad JSON, unknown messages, binary frames and bad fields', async () => {
+    const P = await player('garbage');
+    P.c.ws.send('this is not json');
+    expect((await P.c.next('error')).code).toBe('bad-json');
+    P.c.send({ t: 'launch.missiles' });
+    expect((await P.c.next('error')).code).toBe('bad-message');
+    P.c.send({ t: 'table.join' }); // missing field
+    expect((await P.c.next('error')).code).toBe('bad-message');
+    P.c.send({ t: 'chat', text: 'x'.repeat(501) });
+    expect((await P.c.next('error')).code).toBe('bad-message');
+    P.c.send({ t: 'game.action', action: { type: 'draw', n: 5 }, reqId: 'r'.repeat(41) });
+    expect((await P.c.next('error')).code).toBe('bad-message');
+    P.c.ws.send(Buffer.from([1, 2, 3, 4]));
+    await P.c.next('error');
+    P.c.send(null);
+    await P.c.next('error');
+    // and it still works afterwards
+    P.c.send({ t: 'table.create' });
+    expect((await P.c.next('table.state', (m) => !!m.table)).table?.phase).toBe('lobby');
+    P.c.close();
+  });
+
+  it('closes a connection that sends a frame over the size limit', async () => {
+    const P = await player('bigframe');
+    P.c.ws.send(JSON.stringify({ t: 'chat', text: 'x'.repeat(70_000) }));
+    expect(await P.c.closeCode).toBe(1009);
+  });
+
+  it('refuses game actions and chat from someone with no table, or before the game starts', async () => {
+    const P = await player('loner');
+    P.c.send({ t: 'game.action', action: { type: 'draw' }, reqId: 'a' });
+    expect((await P.c.next('error', (m) => m.reqId === 'a')).code).toBe('no-table');
+    P.c.send({ t: 'chat', text: 'hello?' });
+    expect((await P.c.next('error')).code).toBe('no-table');
+    P.c.send({ t: 'game.undo' });
+    expect((await P.c.next('error')).code).toBe('no-table');
+    P.c.send({ t: 'table.create' });
+    await P.c.next('table.state', (m) => !!m.table);
+    P.c.send({ t: 'game.action', action: { type: 'draw' }, reqId: 'b' });
+    expect((await P.c.next('error', (m) => m.reqId === 'b')).code).toBe('not-playing');
+    P.c.send({ t: 'table.ready', ready: true }); // no deck chosen yet
+    expect(['no-deck', 'deck-required']).toContain((await P.c.next('error')).code);
+    P.c.close();
+  });
+
+  it('keeps a user at one table, and strangers out of a table that is full or started', async () => {
+    const g = await startedGame('seat-a', 'seat-b');
+    const S = await player('stranger');
+    S.c.send({ t: 'table.join', code: g.code });
+    expect(['table-full', 'table-started']).toContain((await S.c.next('error')).code);
+    // a seated player cannot join a different table; asking again for their own just re-sends their state
+    const other = await player('other-host');
+    other.c.send({ t: 'table.create' });
+    const otherCode = (await other.c.next('table.state', (m) => !!m.table)).table!.code;
+    g.A.c.send({ t: 'table.join', code: otherCode });
+    expect((await g.A.c.next('error')).code).toBe('already-seated');
+    g.A.c.send({ t: 'table.join', code: g.code.toLowerCase() });
+    expect((await g.A.c.next('table.state', (m) => !!m.table)).table?.code).toBe(g.code);
+    g.A.c.send({ t: 'table.create' }); // a double click or second tab: no new table, same state back
+    expect((await g.A.c.next('table.state', (m) => !!m.table)).table?.code).toBe(g.code);
+    other.c.close();
+    // the stranger cannot touch the game by guessing
+    S.c.send({ t: 'game.action', action: { type: 'concede' }, reqId: 'x' });
+    expect((await S.c.next('error', (m) => m.reqId === 'x')).code).toBe('no-table');
+    S.c.send({ t: 'game.undo.respond', accept: true });
+    await S.c.next('error');
+    for (const p of [g.A, g.B, S]) p.c.close();
+  });
+
+  it('answers a flood with rate-limit errors and then hangs up', async () => {
+    const P = await player('flooder');
+    for (let i = 0; i < 400; i++) P.c.send({ t: 'sync' });
+    expect(await P.c.closeCode).toBe(4429);
+    expect(P.c.msgs.some((m) => m.t === 'error' && m.code === 'rate-limited')).toBe(true);
+    // a polite client is not affected
+    const calm = await player('calm');
+    for (let i = 0; i < 20; i++) calm.c.send({ t: 'sync' });
+    await calm.c.quiet(200);
+    expect(calm.c.msgs.some((m) => m.t === 'error' && m.code === 'rate-limited')).toBe(false);
+    calm.c.close();
+  });
+
+  it('refuses to name cards you cannot see, over the wire', async () => {
+    const g = await startedGame('probe-a', 'probe-b');
+    const mover = g.first === 0 ? g.A : g.B;
+    const watcher = g.first === 0 ? g.B : g.A;
+    const myView = (await mover.c.next('game.snapshot').catch(() => null)) ?? null;
+    void myView;
+    // find one of the watcher's hand ids from the (server-side) state by asking for a snapshot as the watcher
+    watcher.c.send({ t: 'sync' });
+    const own = await watcher.c.next('game.snapshot');
+    const hidden = own.view.players[own.view.viewer].hand[0]!;
+    mover.c.send({ t: 'game.action', action: { type: 'tap', card: hidden }, reqId: 'p1' });
+    expect((await mover.c.next('error', (m) => m.reqId === 'p1')).code).toBe('hidden-card');
+    mover.c.send({ t: 'game.action', action: { type: 'ping', card: hidden }, reqId: 'p2' });
+    expect((await mover.c.next('error', (m) => m.reqId === 'p2')).code).toBe('hidden-card');
+    mover.c.send({ t: 'game.action', action: { type: 'arrow', from: hidden, to: hidden }, reqId: 'p3' });
+    expect((await mover.c.next('error', (m) => m.reqId === 'p3')).code).toBe('hidden-card');
+    g.A.c.close();
+    g.B.c.close();
+  });
+
+  it('serves several tabs of one user, and only shows them gone when the last one closes', async () => {
+    const g = await startedGame('tabs-a', 'tabs-b');
+    const second = new Client(g.A.cookie);
+    await second.open();
+    await second.next('hello');
+    await second.next('game.snapshot'); // the second tab lands in the same game
+    g.B.c.send({ t: 'game.action', action: { type: 'ping' } });
+    await g.A.c.next('game.fx');
+    await second.next('game.fx'); // both tabs see everything
+    g.A.c.close(); // one tab closes; the player is still connected
+    await g.B.c.quiet(150);
+    expect(
+      g.B.c.msgs.some((m) => m.t === 'table.state' && m.table?.seats.some((s) => s && !s.connected)),
+    ).toBe(false);
+    second.close(); // the last tab: now the opponent is told
+    const st = await g.B.c.next('table.state', (m) => !!m.table?.seats.some((s) => s && !s.connected));
+    expect(st.table?.seats.filter((s) => s && !s.connected)).toHaveLength(1);
+    g.B.c.close();
+  });
+});
