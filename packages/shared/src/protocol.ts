@@ -72,6 +72,14 @@ export const actionSchema = z.discriminatedUnion('type', [
     force: z.boolean().optional(),
   }),
   z.object({ type: z.literal('intervene'), lane: z.number().int().min(0).max(2) }),
+  z.object({
+    type: z.literal('resolve_start'),
+    card: id,
+    label: z.string().max(40).optional(),
+    targets: z.array(id).max(10).optional(),
+  }),
+  z.object({ type: z.literal('resolve_target'), entry: id, target: id, on: z.boolean().optional() }),
+  z.object({ type: z.literal('resolve_end'), entry: id }),
   z.object({ type: z.literal('concede') }),
 ]);
 

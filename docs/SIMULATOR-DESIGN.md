@@ -49,6 +49,24 @@ action; none needs card-specific engine code.
 
 No text in the corpus needs counters beyond Treats, so generic `marker` counters exist but are optional.
 
+## The resolution zone (right side of the table)
+
+Shows **what is going off right now and what it targets**, so both players can follow along. It never moves a card:
+a spell can sit in the hand, an Appear effect on a character in play, an Event already in Retirement.
+
+- State: `resolving[]` of `{ id, card, by, label?, targets[] }`, at most 6 at once, 10 targets each. In every view and snapshot.
+- Actions: `resolve_start {card, label?, targets?}` (your own card, from hand, play, Scene Area, Retirement, staging or
+  your Story cards), `resolve_target {entry, target, on?}` (toggle one target), `resolve_end {entry}`.
+  Only the entry's owner can change or end it.
+- **Automatic entries**: playing an Event (label "Event"), promoting (the Story card's effect), and an Intervene that
+  reveals a Plan with a Pre-plan (owned by the Plan's owner, who decides what it does).
+- **Privacy**: showing a card from your hand reveals that one card to your opponent and nothing else in the hand; when
+  the entry ends it is hidden again. Targets must be cards both players can see (or your own hand): never a deck, a Plan
+  or the opponent's hand.
+- Cleared when a new turn begins. Not a game rule: no card text is interpreted, the players apply the effect by hand.
+- UI: a column on the right listing active entries as large cards with arrows to their targets, a label chip, and an
+  "End" button for the owner; a one-click "Activate" on any card in play starts an entry.
+
 ## Table model
 
 - Zones per player: deck, scene deck, hand, Scene Area, Retirement, Adventure (3 slots), Plans (4, one per stage), Story

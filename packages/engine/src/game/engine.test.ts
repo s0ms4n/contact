@@ -435,3 +435,128 @@ describe('what each player can see', () => {
     expect(lv.n).toBe(2);
   });
 });
+
+describe('resolution zone', () => {
+  it('shows a card and its targets without moving the card, and reveals only that card', () => {
+    let { ctx, state, go } = started();
+    let id: string;
+    ({ st: state, id } = give(ctx, state, 0, 'C0'));
+    const foeChar = (() => {
+      const g = give(ctx, state, 1, 'C1');
+      state = apply(ctx, g.st, 1, { type: 'play', card: g.id, force: true }).state;
+      return g.id;
+    })();
+    state = go(state, 0, { type: 'resolve_start', card: id, label: 'Spell', targets: [foeChar] });
+    expect(state.resolving).toHaveLength(1);
+    expect(state.resolving[0]).toMatchObject({ card: id, by: 0, label: 'Spell', targets: [foeChar] });
+    expect(state.players[0].hand).toContain(id); // not moved
+
+    const v = viewFor(state, 1);
+    expect(v.resolving[0]!.card).toBe(id);
+    expect(v.cards[id]!.number).toBe('C0'); // the shown card is visible to the opponent
+    expect(v.players[0].hand.every((x) => x === '?')).toBe(true); // the rest of the hand is not
+    const other = state.players[0].hand.find((x) => x !== id)!;
+    expect(v.cards[other]).toBeUndefined();
+    // ending it hides the card again (it is still in the hand)
+    const first = state.resolving[0]!.id;
+    state = go(state, 0, { type: 'resolve_end', entry: first });
+    expect(state.resolving).toHaveLength(0);
+    expect(viewFor(state, 1).cards[id]).toBeUndefined();
+  });
+
+  it('only allows targets both players can see', () => {
+    let { ctx, state, go } = started();
+    const { st, id } = give(ctx, state, 0, 'C0');
+    state = st;
+    const oppHand = state.players[1].hand[0]!;
+    const oppPlan = state.players[1].plans[0]!;
+    const myPlan = state.players[0].plans[0]!;
+    const oppDeck = state.players[1].deck[0]!;
+    for (const t of [oppHand, oppPlan, myPlan, oppDeck]) {
+      expect(err(() => go(state, 0, { type: 'resolve_start', card: id, targets: [t] }))).toBe('bad-target');
+    }
+    expect(err(() => go(state, 0, { type: 'resolve_start', card: id, targets: ['nope'] }))).toBe(
+      'bad-target',
+    );
+    // cards in public zones are fine, on either side; so is your own hand
+    expect(
+      go(state, 0, {
+        type: 'resolve_start',
+        card: id,
+        targets: [state.players[1].mainCharacter, state.players[0].hand[0]!],
+      }).resolving,
+    ).toHaveLength(1);
+  });
+
+  it('can only be started, changed and ended by the card owner', () => {
+    let { ctx, state, go } = started();
+    const { st, id } = give(ctx, state, 0, 'C0');
+    state = go(st, 0, { type: 'resolve_start', card: id });
+    const e = state.resolving[0]!.id;
+    expect(err(() => go(state, 1, { type: 'resolve_end', entry: e }))).toBe('not-yours');
+    expect(
+      err(() => go(state, 1, { type: 'resolve_target', entry: e, target: state.players[0].mainCharacter })),
+    ).toBe('not-yours');
+    expect(err(() => go(state, 1, { type: 'resolve_start', card: id }))).toBe('not-yours');
+    expect(err(() => go(state, 0, { type: 'resolve_end', entry: 'r999' }))).toBe('no-such-effect');
+    // a deck card or a Plan can't be shown
+    expect(err(() => go(state, 0, { type: 'resolve_start', card: state.players[0].deck[0]! }))).toBe(
+      'not-showable',
+    );
+    expect(err(() => go(state, 0, { type: 'resolve_start', card: state.players[0].plans[0]! }))).toBe(
+      'not-showable',
+    );
+  });
+
+  it('toggles targets one at a time', () => {
+    let { ctx, state, go } = started();
+    const { st, id } = give(ctx, state, 0, 'C0');
+    state = go(st, 0, { type: 'resolve_start', card: id });
+    const e = state.resolving[0]!.id;
+    const t = state.players[1].mainCharacter;
+    state = go(state, 0, { type: 'resolve_target', entry: e, target: t });
+    expect(state.resolving[0]!.targets).toEqual([t]);
+    state = go(state, 0, { type: 'resolve_target', entry: e, target: t });
+    expect(state.resolving[0]!.targets).toEqual([]);
+    state = go(state, 0, { type: 'resolve_target', entry: e, target: t, on: true });
+    state = go(state, 0, { type: 'resolve_target', entry: e, target: t, on: true });
+    expect(state.resolving[0]!.targets).toEqual([t]);
+  });
+
+  it('is capped, and cleared when the next turn begins', () => {
+    let { ctx, state, go } = started();
+    for (let i = 0; i < 6; i++) {
+      const g = give(ctx, state, 0, `C${i}`);
+      state = go(g.st, 0, { type: 'resolve_start', card: g.id });
+    }
+    const extra = give(ctx, state, 0, 'C7');
+    expect(err(() => go(extra.st, 0, { type: 'resolve_start', card: extra.id }))).toBe('too-many-effects');
+    state = go(go(state, 0, { type: 'next_phase' }), 0, { type: 'next_phase' });
+    expect(state.resolving).toEqual([]);
+  });
+
+  it('announces Events automatically (the card itself goes to Retirement)', () => {
+    let { ctx, state } = started();
+    const { st, id } = give(ctx, state, 0, 'EV');
+    const r = apply(ctx, st, 0, { type: 'play', card: id });
+    expect(r.state.players[0].retirement).toContain(id);
+    expect(r.state.resolving).toMatchObject([{ card: id, by: 0, label: 'Event' }]);
+    expect(r.events.some((e) => e.t === 'resolve')).toBe(true);
+  });
+
+  it("announces a Story effect on Promote and a Pre-plan on Intervene (owned by the Plan's owner)", () => {
+    let { ctx, state, go } = contactReady([{ mine: [0, 'C0'] }, { mine: [0, 'C1'] }, { mine: [0, 'C2'] }]);
+    // give player 1 a Pre-plan card on stage I
+    const oldPlan = state.players[1].plans[0]!;
+    state = go(state, 1, { type: 'move', card: oldPlan, to: { zone: 'hand' } });
+    const g = give(ctx, state, 1, 'PRE');
+    state = go(g.st, 1, { type: 'move', card: g.id, to: { zone: 'plan', stage: 1 } });
+    state = go(state, 0, { type: 'intervene', lane: 0 });
+    expect(state.resolving).toMatchObject([{ card: g.id, by: 1, label: 'Pre-plan' }]);
+    expect(err(() => go(state, 0, { type: 'resolve_end', entry: state.resolving[0]!.id }))).toBe('not-yours'); // the owner decides
+    state = go(state, 1, { type: 'resolve_end', entry: state.resolving[0]!.id });
+
+    state = go(state, 0, { type: 'promote', lane: 1 });
+    expect(state.resolving).toMatchObject([{ card: state.players[0].stories[0], by: 0, label: 'Story' }]);
+  });
+});

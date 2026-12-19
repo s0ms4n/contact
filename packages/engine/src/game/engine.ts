@@ -208,6 +208,7 @@ function beginTurn(w: W, active: PlayerId) {
   const s = w.s;
   s.turn = { n: s.turn.n + 1, active, phase: 'main' };
   s.lanesDone = [false, false, false];
+  s.resolving = [];
   const P = s.players[active];
   emit(w, { t: 'turn', p: active, n: s.turn.n });
   for (const id of [...P.scenes, ...P.adventure.filter((x): x is CardId => !!x)]) card(w, id).tapped = false;
@@ -264,6 +265,7 @@ export function createGame(ctx: Ctx, decks: [GameDeck, GameDeck], seed: number):
     first: 0,
     turn: { n: 0, active: 0, phase: 'main' },
     lanesDone: [false, false, false],
+    resolving: [],
     winner: null,
     rng: seed >>> 0,
     nextMod: 1,
@@ -458,6 +460,8 @@ function run(w: W, actor: PlayerId, a: Action) {
         throw new EngineError('not-playable', `${d.type} cards are not played`);
       }
       emit(w, { t: 'play', p: actor, card: a.card, cards: pay ?? [], n: cost, data: { type: d.type } });
+      // An Event's effect resolves now: show it in the resolution zone (the card itself is already in Retirement).
+      if (d.type === 'event') startResolve(w, actor, a.card, 'Event', []);
       return;
     }
 
@@ -627,6 +631,7 @@ function run(w: W, actor: PlayerId, a: Action) {
       P.stage = (P.stage + 1) as PlayerState['stage'];
       s.lanesDone[lane] = true;
       emit(w, { t: 'promote', p: actor, card: P.stories[P.stage - 1], n: P.stage });
+      if (P.stage < 4) startResolve(w, actor, P.stories[P.stage - 1]!, 'Story', []);
       if (P.stage === 4) gameOver(w, actor, 'story-complete', actor);
       return;
     }
@@ -646,6 +651,38 @@ function run(w: W, actor: PlayerId, a: Action) {
       s.lanesDone[lane] = true;
       const hasPreplan = !!def(w, id).effects?.some((e) => e.trigger === 'preplan');
       emit(w, { t: 'intervene', p: actor, card: id, n: i + 1, data: { hasPreplan, owner: other(actor) } });
+      if (hasPreplan) startResolve(w, other(actor), id, 'Pre-plan', []);
+      return;
+    }
+
+    case 'resolve_start':
+      startResolve(w, actor, a.card, a.label, a.targets ?? []);
+      return;
+
+    case 'resolve_target': {
+      const entry = ownEntry(w, actor, a.entry);
+      checkTargets(w, actor, [a.target]);
+      const has = entry.targets.includes(a.target);
+      const on = a.on ?? !has;
+      if (on && !has) {
+        if (entry.targets.length >= MAX_TARGETS)
+          throw new EngineError('too-many-targets', 'That is a lot of targets');
+        entry.targets.push(a.target);
+      } else if (!on) entry.targets = entry.targets.filter((t) => t !== a.target);
+      emit(w, {
+        t: 'resolve',
+        p: actor,
+        card: entry.card,
+        cards: entry.targets,
+        data: { entry: entry.id, label: entry.label, update: true },
+      });
+      return;
+    }
+
+    case 'resolve_end': {
+      const entry = ownEntry(w, actor, a.entry);
+      s.resolving = s.resolving.filter((r) => r.id !== entry.id);
+      emit(w, { t: 'resolve', p: actor, card: entry.card, data: { entry: entry.id, ended: true } });
       return;
     }
 
@@ -653,6 +690,58 @@ function run(w: W, actor: PlayerId, a: Action) {
       gameOver(w, other(actor), 'concede', actor);
       return;
   }
+}
+
+const MAX_RESOLVING = 6;
+const MAX_TARGETS = 10;
+/** Zones whose contents both players can see (or that are yours alone to see, for your own hand). */
+const SHOWN_ZONES: Zone[] = ['adventure', 'scenes', 'retirement', 'revealed', 'removed', 'story', 'attached'];
+
+function startResolve(w: W, owner: PlayerId, id: CardId, label: string | undefined, targets: CardId[]) {
+  const s = w.s;
+  const loc = locate(s, id);
+  if (!loc) throw new EngineError('not-on-table', 'That card is not on the table');
+  // Only cards you could legitimately show: never a deck, a Plan, or your private look-ahead by accident.
+  if (!(SHOWN_ZONES.includes(loc.zone) || loc.zone === 'hand' || loc.zone === 'looking')) {
+    throw new EngineError('not-showable', 'That card cannot be shown from where it is');
+  }
+  if (s.resolving.length >= MAX_RESOLVING)
+    throw new EngineError('too-many-effects', 'Finish a resolving effect first');
+  checkTargets(w, owner, targets);
+  const entry = {
+    id: `r${s.nextMod++}`,
+    card: id,
+    by: owner,
+    label: label?.slice(0, 40),
+    targets: [...new Set(targets)],
+  };
+  if (entry.targets.length > MAX_TARGETS)
+    throw new EngineError('too-many-targets', 'That is a lot of targets');
+  s.resolving.push(entry);
+  emit(w, {
+    t: 'resolve',
+    p: owner,
+    card: id,
+    cards: entry.targets,
+    data: { entry: entry.id, label: entry.label },
+  });
+}
+
+/** Targets must be something both players can see, so pointing at a hidden card never leaks it. */
+function checkTargets(w: W, actor: PlayerId, ids: CardId[]) {
+  for (const t of ids) {
+    const loc = locate(w.s, t);
+    if (!loc) throw new EngineError('bad-target', 'That target is not on the table');
+    const visible = SHOWN_ZONES.includes(loc.zone) || (loc.zone === 'hand' && loc.p === actor);
+    if (!visible) throw new EngineError('bad-target', 'You can only target cards both players can see');
+  }
+}
+
+function ownEntry(w: W, actor: PlayerId, entryId: string) {
+  const e = w.s.resolving.find((r) => r.id === entryId);
+  if (!e) throw new EngineError('no-such-effect', 'That effect is no longer resolving');
+  if (e.by !== actor) throw new EngineError('not-yours', "Only the effect's owner can change it");
+  return e;
 }
 
 function checkLane(lane: number): 0 | 1 | 2 {

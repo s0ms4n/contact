@@ -61,6 +61,20 @@ export interface PlayerState {
   ready: boolean;
 }
 
+/**
+ * An effect that is "going off" right now. It only *displays* a card and what it targets, so both players can see
+ * what is resolving; it never moves the card. The card stays wherever it is (hand, in play, Retirement...).
+ */
+export interface ResolveEntry {
+  id: string;
+  card: CardId;
+  /** The card's owner, who controls the entry. */
+  by: PlayerId;
+  /** What is happening, e.g. "Appear", "Event", "Story", "Pre-plan". */
+  label?: string;
+  targets: CardId[];
+}
+
 export type TurnPhase = 'main' | 'contact' | 'end';
 
 export interface GameState {
@@ -71,6 +85,8 @@ export interface GameState {
   turn: { n: number; active: PlayerId; phase: TurnPhase };
   /** Which lanes have been dealt with this Contact phase. */
   lanesDone: [boolean, boolean, boolean];
+  /** Active effects shown in the resolution zone. Cleared when a new turn begins. */
+  resolving: ResolveEntry[];
   winner: PlayerId | 'draw' | null;
   reason?: string;
   rng: number;
@@ -98,6 +114,7 @@ export type EventType =
   | 'contact'
   | 'promote'
   | 'intervene'
+  | 'resolve'
   | 'presents'
   | 'mulligan'
   | 'over';

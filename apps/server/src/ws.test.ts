@@ -366,3 +366,39 @@ describe('websocket', () => {
     for (const P of [A, B, C]) P.c.close();
   });
 });
+
+describe('resolution zone over the wire', () => {
+  it('shows one card to both players, with targets, and keeps the rest of the hand hidden', async () => {
+    const g = await startedGame('rosa', 'sam');
+    const [mover, watcher] = g.first === 0 ? [g.A, g.B] : [g.B, g.A];
+    const myView = (g.first === 0 ? g.pa : g.pb).view;
+    const hand = myView.players[g.first].hand;
+    const shown = hand[0]!;
+    const foe = myView.players[g.first === 0 ? 1 : 0].mainCharacter;
+    mover.c.send({
+      t: 'game.action',
+      action: { type: 'resolve_start', card: shown, label: 'Appear', targets: [foe] },
+      reqId: 'rs',
+    });
+    const mine = await mover.c.next('game.update', (m) => m.reqId === 'rs');
+    const theirs = await watcher.c.next('game.update', (m) => m.seq === mine.seq);
+    expect(theirs.view.resolving).toMatchObject([{ card: shown, label: 'Appear', targets: [foe] }]);
+    expect(theirs.view.cards[shown]?.number).toBeDefined(); // the opponent can read the shown card
+    for (const other of hand.slice(1)) expect(theirs.view.cards[other]).toBeUndefined(); // but not the rest
+    expect(theirs.view.players[g.first].hand.every((id) => id === '?')).toBe(true);
+    expect(theirs.events[0]).toMatchObject({ t: 'resolve', card: shown });
+
+    // a reconnecting opponent still sees it, and the owner can end it; the other side cannot
+    watcher.c.send({
+      t: 'game.action',
+      action: { type: 'resolve_end', entry: theirs.view.resolving[0]!.id },
+      reqId: 'bad',
+    });
+    expect((await watcher.c.next('error', (m) => m.reqId === 'bad')).code).toBe('not-yours');
+    mover.c.send({ t: 'game.action', action: { type: 'resolve_end', entry: mine.view.resolving[0]!.id } });
+    const ended = await watcher.c.next('game.update', (m) => m.view.resolving.length === 0);
+    expect(ended.view.cards[shown]).toBeUndefined(); // hidden again
+    g.A.c.close();
+    g.B.c.close();
+  });
+});

@@ -53,4 +53,8 @@ export type Action =
   | { type: 'resolve_lane'; lane: number }
   | { type: 'promote'; lane: number; force?: boolean }
   | { type: 'intervene'; lane: number }
+  // the resolution zone: show what is going off and what it targets, without moving anything
+  | { type: 'resolve_start'; card: CardId; label?: string; targets?: CardId[] }
+  | { type: 'resolve_target'; entry: string; target: CardId; on?: boolean }
+  | { type: 'resolve_end'; entry: string }
   | { type: 'concede' };

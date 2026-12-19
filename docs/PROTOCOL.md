@@ -39,6 +39,10 @@ and is re-sent on every change, including connection changes.
 - Undo: `game.undo` -> the opponent gets `undo.pending {by, steps}` (steps includes any actions they took since) and
   answers `game.undo.respond {accept}`. Accepted: `undo.done` then a fresh `game.snapshot` for both. Ignored for 30 s:
   declined. Setup choices (mulligan/keep) can't be undone, and only the last 60 actions are kept.
+- **Resolution zone**: `view.resolving` lists the active effects (`{id, card, by, label, targets}`); the three
+  `resolve_*` actions change it and everyone gets the usual `game.update` with a `resolve` event
+  (`data.update` / `data.ended` tell the UI whether to animate in, update targets or fade out). A card shown from a hand is
+  added to `view.cards` for the opponent while it is shown, and removed again when the entry ends.
 - `chat {text}` -> `chat {message}` to both; the last 100 messages arrive with each snapshot.
 - Phases of the engine: `setup` (everyone must `keep` or `mulligan`), `playing`, `over` (`winner`, `reason`).
 
@@ -51,7 +55,7 @@ card definitions (`GET /api/cards`) to turn `card.number` into names, art and te
 
 ## UI hooks the engine gives you
 
-- `events[]` is an animation script: `move {from,to}`, `tap`, `flip`, `play`, `mod`, `marker`, `attach`, `boost`,
+- `events[]` is an animation script: `resolve {data.entry, data.label}`, `move {from,to}`, `tap`, `flip`, `play`, `mod`, `marker`, `attach`, `boost`,
   `contact {totals, loser}`, `promote`, `intervene {hasPreplan}`, `presents`, `roll`, `over`, plus fx `ping`/`arrow`.
 - `card.mods[]` are badges (Inspiration/cost deltas with `until` and a `label`), `card.markers` are counters,
   `attachedTo` links Items/Presents/Treats to a character, `tapped`/`faceDown` drive card orientation.

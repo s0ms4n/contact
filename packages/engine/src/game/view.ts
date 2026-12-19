@@ -46,6 +46,10 @@ export function viewFor(state: GameState, viewer: PlayerId): GameView {
     return v;
   }) as [PlayerView, PlayerView];
 
+  // A card shown in the resolution zone is visible to both players (that is the point of showing it),
+  // even if it is still in its owner's hand. Nothing else about that hand is revealed.
+  for (const r of state.resolving) secret.delete(r.card);
+
   const cards: Record<CardId, CardState> = {};
   for (const [id, c] of Object.entries(state.cards)) if (!secret.has(id)) cards[id] = c;
   const { rng: _rng, players: _p, cards: _c, ...rest } = state;
