@@ -1,0 +1,157 @@
+{
+ "set": "TK",
+ "cards": [
+  {
+   "number": "TK01",
+   "copyKey": "TK01",
+   "name": "Treat",
+   "type": "token",
+   "set": "TK",
+   "rarity": "TK",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "1 Character can only have 1 Treat on it.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TK/TK01.webp",
+   "status": "released"
+  },
+  {
+   "number": "TK01P",
+   "copyKey": "TK01",
+   "name": "Treat",
+   "type": "token",
+   "set": "TK",
+   "rarity": "TK",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "1 Character can only have 1 Treat on it.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TK/TK01P.webp",
+   "status": "released",
+   "variant": "art"
+  },
+  {
+   "number": "TK02",
+   "copyKey": "TK02",
+   "name": "Twilight Sparkle's Present",
+   "type": "token",
+   "set": "TK",
+   "rarity": "TK",
+   "keywords": [
+    "Twilight Sparkle",
+    "Hearth's Warming Eve"
+   ],
+   "text": "At the beginning of each turn, you can Unwrap this Present. (Trigger the Present's effect, then Remove it.)\nWhen this Present is Unwrapped, reveal the top 2 cards of your Deck, choose 1 card from them, add it to Hand, move the rest to the bottom of the Deck.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TK/TK02.webp",
+   "status": "released"
+  },
+  {
+   "number": "TK03",
+   "copyKey": "TK03",
+   "name": "Fluttershy's Present",
+   "type": "token",
+   "set": "TK",
+   "rarity": "TK",
+   "keywords": [
+    "Fluttershy",
+    "Hearth's Warming Eve"
+   ],
+   "text": "At the beginning of each turn, you can Unwrap this Present. (Trigger the Present's effect, then Remove it.)\nWhen this Present is Unwrapped, choose 1 Character with Cost of Force of Harmony 3 or less in your Retirement Area, add it to Hand.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TK/TK03.webp",
+   "status": "released"
+  },
+  {
+   "number": "TK04",
+   "copyKey": "TK04",
+   "name": "Pinkie Pie's Present",
+   "type": "token",
+   "set": "TK",
+   "rarity": "TK",
+   "keywords": [
+    "Pinkie Pie",
+    "Hearth's Warming Eve"
+   ],
+   "text": "At the beginning of each turn, you can Unwrap this Present. (Trigger the Present's effect, then Remove it.)\nWhen this Present is Unwrapped, Character that has this Present gets +1 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TK/TK04.webp",
+   "status": "released",
+   "errata": "\"Has had\" now reads \"has\": only a Character that currently has a Present counts."
+  },
+  {
+   "number": "TK05",
+   "copyKey": "TK05",
+   "name": "Applejack's Present",
+   "type": "token",
+   "set": "TK",
+   "rarity": "TK",
+   "keywords": [
+    "Applejack",
+    "Hearth's Warming Eve"
+   ],
+   "text": "At the beginning of each turn, you can Unwrap this Present. (Trigger the Present's effect, then Remove it.)\nWhen this Present is Unwrapped, Character that has this Present gains \"{Adventure} {Tap} Choose 1 Scene in your Scene Area, untap it.\" until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TK/TK05.webp",
+   "status": "released",
+   "errata": "\"Has had\" now reads \"has\": only a Character that currently has a Present counts."
+  },
+  {
+   "number": "TK06",
+   "copyKey": "TK06",
+   "name": "Rainbow Dash's Present",
+   "type": "token",
+   "set": "TK",
+   "rarity": "TK",
+   "keywords": [
+    "Rainbow Dash",
+    "Hearth's Warming Eve"
+   ],
+   "text": "At the beginning of each turn, you can Unwrap this Present. (Trigger the Present's effect, then Remove it.)\nWhen this Present is Unwrapped, you can Move the Character that has this Present to an empty Slot in your Adventure Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TK/TK06.webp",
+   "status": "released",
+   "errata": "\"Has had\" now reads \"has\": only a Character that currently has a Present counts."
+  },
+  {
+   "number": "TK07",
+   "copyKey": "TK07",
+   "name": "Rarity's Present",
+   "type": "token",
+   "set": "TK",
+   "rarity": "TK",
+   "keywords": [
+    "Rarity",
+    "Hearth's Warming Eve"
+   ],
+   "text": "At the beginning of each turn, you can Unwrap this Present. (Trigger the Present's effect, then Remove it.)\nWhen this Present is Unwrapped, choose 1 Character in Rival's Adventure Area, it gets -1 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TK/TK07.webp",
+   "status": "released"
+  },
+  {
+   "number": "TK012",
+   "copyKey": "TK01",
+   "name": "Treat",
+   "type": "token",
+   "set": "TK",
+   "rarity": "TK",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "1 Character can only have 1 Treat on it.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TK/TK012.webp",
+   "status": "released",
+   "variant": "art"
+  },
+  {
+   "number": "TK013",
+   "copyKey": "TK01",
+   "name": "Treat",
+   "type": "token",
+   "set": "TK",
+   "rarity": "TK",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "1 Character can only have 1 Treat on it.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TK/TK013.webp",
+   "status": "released",
+   "variant": "art"
+  }
+ ]
+}

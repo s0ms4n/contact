@@ -1,0 +1,364 @@
+{
+ "set": "PR",
+ "cards": [
+  {
+   "number": "※PR07",
+   "copyKey": "PR07",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "PR",
+   "rarity": "※PR",
+   "cost": 2,
+   "inspiration": 4,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/PR/xPR07.webp",
+   "status": "released"
+  },
+  {
+   "number": "※PR08",
+   "copyKey": "PR08",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "PR",
+   "rarity": "※PR",
+   "cost": 4,
+   "inspiration": 4,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy",
+    "Pet"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/PR/xPR08.webp",
+   "status": "released"
+  },
+  {
+   "number": "※PR09",
+   "copyKey": "PR09",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "PR",
+   "rarity": "※PR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/PR/xPR09.webp",
+   "status": "released"
+  },
+  {
+   "number": "※PR10",
+   "copyKey": "PR10",
+   "name": "Applejack",
+   "type": "character",
+   "set": "PR",
+   "rarity": "※PR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Earth Pony",
+    "Applejack"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/PR/xPR10.webp",
+   "status": "released"
+  },
+  {
+   "number": "※PR11",
+   "copyKey": "PR11",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "PR",
+   "rarity": "※PR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/PR/xPR11.webp",
+   "status": "released"
+  },
+  {
+   "number": "※PR12",
+   "copyKey": "PR12",
+   "name": "Rarity",
+   "type": "character",
+   "set": "PR",
+   "rarity": "※PR",
+   "cost": 3,
+   "inspiration": 5,
+   "keywords": [
+    "Unicorn",
+    "Rarity"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/PR/xPR12.webp",
+   "status": "released"
+  },
+  {
+   "number": "PR01",
+   "copyKey": "PR01",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "PR",
+   "rarity": "PR",
+   "cost": 7,
+   "inspiration": 8,
+   "keywords": [
+    "Twilight Sparkle",
+    "Alicorn"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/PR/PR01.webp",
+   "status": "released"
+  },
+  {
+   "number": "PR02",
+   "copyKey": "PR02",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "PR",
+   "rarity": "PR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/PR/PR02.webp",
+   "status": "released"
+  },
+  {
+   "number": "PR03",
+   "copyKey": "PR03",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "PR",
+   "rarity": "PR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/PR/PR03.webp",
+   "status": "released"
+  },
+  {
+   "number": "PR04",
+   "copyKey": "PR04",
+   "name": "Applejack",
+   "type": "character",
+   "set": "PR",
+   "rarity": "PR",
+   "cost": 6,
+   "inspiration": 7,
+   "keywords": [
+    "Earth Pony",
+    "Applejack"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/PR/PR04.webp",
+   "status": "released"
+  },
+  {
+   "number": "PR05",
+   "copyKey": "PR05",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "PR",
+   "rarity": "PR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/PR/PR05.webp",
+   "status": "released"
+  },
+  {
+   "number": "PR06",
+   "copyKey": "PR06",
+   "name": "Rarity",
+   "type": "character",
+   "set": "PR",
+   "rarity": "PR",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Unicorn",
+    "Rarity"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/PR/PR06.webp",
+   "status": "released"
+  },
+  {
+   "number": "PR07",
+   "copyKey": "PR07",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "PR",
+   "rarity": "PR",
+   "cost": 2,
+   "inspiration": 4,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/PR/PR07.webp",
+   "status": "released"
+  },
+  {
+   "number": "PR08",
+   "copyKey": "PR08",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "PR",
+   "rarity": "PR",
+   "cost": 4,
+   "inspiration": 4,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy",
+    "Pet"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/PR/PR08.webp",
+   "status": "released"
+  },
+  {
+   "number": "PR09",
+   "copyKey": "PR09",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "PR",
+   "rarity": "PR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/PR/PR09.webp",
+   "status": "released"
+  },
+  {
+   "number": "PR10",
+   "copyKey": "PR10",
+   "name": "Applejack",
+   "type": "character",
+   "set": "PR",
+   "rarity": "PR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Earth Pony",
+    "Applejack"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/PR/PR10.webp",
+   "status": "released"
+  },
+  {
+   "number": "PR11",
+   "copyKey": "PR11",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "PR",
+   "rarity": "PR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/PR/PR11.webp",
+   "status": "released"
+  },
+  {
+   "number": "PR12",
+   "copyKey": "PR12",
+   "name": "Rarity",
+   "type": "character",
+   "set": "PR",
+   "rarity": "PR",
+   "cost": 3,
+   "inspiration": 5,
+   "keywords": [
+    "Unicorn",
+    "Rarity"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/PR/PR12.webp",
+   "status": "released"
+  },
+  {
+   "number": "PR13",
+   "copyKey": "PR13",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "PR",
+   "rarity": "PR",
+   "cost": 5,
+   "inspiration": 5,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/PR/PR13.webp",
+   "status": "released"
+  },
+  {
+   "number": "PR14",
+   "copyKey": "PR14",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "PR",
+   "rarity": "PR",
+   "cost": 2,
+   "inspiration": 2,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/PR/PR14.webp",
+   "status": "released"
+  },
+  {
+   "number": "PR15",
+   "copyKey": "PR15",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "PR",
+   "rarity": "PR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/PR/PR15.webp",
+   "status": "released"
+  }
+ ]
+}

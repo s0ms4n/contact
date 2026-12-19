@@ -1,6 +1,6 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { and, asc, desc, eq, gte, ilike, lte, or, sql, type SQL } from 'drizzle-orm';
+import { and, asc, eq, gte, ilike, lte, or, sql, type SQL } from 'drizzle-orm';
 import { cardFileSchema, type CardQuery, type ParsedCard } from '@contact/shared';
 import { schema, type Db } from './db/index.js';
 
@@ -102,13 +102,15 @@ export async function searchCards(db: Db, q: CardQuery) {
   if (q.minCost !== undefined) where.push(gte(cards.cost, q.minCost));
   if (q.maxCost !== undefined) where.push(lte(cards.cost, q.maxCost));
   const cond = where.length ? and(...where) : undefined;
-  const order = q.dir === 'desc' ? desc : asc;
   const [rows, [count]] = await Promise.all([
     db
       .select()
       .from(cards)
       .where(cond)
-      .orderBy(order(sortColumns[q.sort]), asc(cards.number))
+      .orderBy(
+        sql`${sortColumns[q.sort]} ${sql.raw(q.dir === 'desc' ? 'desc' : 'asc')} nulls last`,
+        asc(cards.number),
+      )
       .limit(q.limit)
       .offset(q.offset),
     db

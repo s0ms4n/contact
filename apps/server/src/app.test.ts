@@ -110,6 +110,17 @@ describe('auth', () => {
     expect((await get('set=T&minCost=2')).cards[0].number).toBe('T-002');
     expect((await get('sort=name&dir=desc')).cards[0].name).toBe('Sparkle Scene');
     expect((await get('limit=1&offset=1')).cards).toHaveLength(1);
+    // cards without a cost sort last in both directions
+    expect((await get('sort=cost&dir=desc')).cards.map((c: { number: string }) => c.number)).toEqual([
+      'T-002',
+      'T-001',
+      'U-001',
+    ]);
+    expect((await get('sort=cost&dir=asc')).cards.map((c: { number: string }) => c.number)).toEqual([
+      'T-001',
+      'T-002',
+      'U-001',
+    ]);
     expect((await app.inject({ url: '/api/cards?sort=bogus' })).statusCode).toBe(400);
   });
 

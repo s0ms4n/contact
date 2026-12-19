@@ -1,0 +1,1109 @@
+{
+ "set": "TR01",
+ "cards": [
+  {
+   "number": "TR01A-C01",
+   "copyKey": "TR01A-C01",
+   "name": "Owlowiscious",
+   "type": "character",
+   "set": "TR01",
+   "rarity": "C",
+   "cost": 3,
+   "inspiration": 5,
+   "keywords": [
+    "Pet",
+    "Owl",
+    "Owlowiscious"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01A-C01.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01A-C02",
+   "copyKey": "TR01A-C02",
+   "name": "Owlowiscious",
+   "type": "character",
+   "set": "TR01",
+   "rarity": "C",
+   "cost": 1,
+   "inspiration": 2,
+   "keywords": [
+    "Pet",
+    "Owl",
+    "Owlowiscious"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01A-C02.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01A-C03",
+   "copyKey": "TR01A-C03",
+   "name": "Legend of Nightmare Moon – Searching for the Book",
+   "type": "story",
+   "set": "TR01",
+   "rarity": "C",
+   "keywords": [],
+   "text": "",
+   "stage": 1,
+   "storyTitle": "Legend of Nightmare Moon",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01A-C03.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01A-C04",
+   "copyKey": "TR01A-C04",
+   "name": "Legend of Nightmare Moon – Consulting the Prophecy",
+   "type": "story",
+   "set": "TR01",
+   "rarity": "C",
+   "keywords": [],
+   "text": "",
+   "stage": 2,
+   "storyTitle": "Legend of Nightmare Moon",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01A-C04.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01A-C05",
+   "copyKey": "TR01A-C05",
+   "name": "Legend of Nightmare Moon – Writing a Letter",
+   "type": "story",
+   "set": "TR01",
+   "rarity": "C",
+   "keywords": [],
+   "text": "When promoted to this stage, draw 1 card.",
+   "stage": 3,
+   "storyTitle": "Legend of Nightmare Moon",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01A-C05.webp",
+   "status": "chinese-exclusive",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, draw 1 card."
+    }
+   ]
+  },
+  {
+   "number": "TR01A-C06",
+   "copyKey": "TR01A-C06",
+   "name": "Legend of Nightmare Moon – Journey to Ponyville",
+   "type": "story",
+   "set": "TR01",
+   "rarity": "C",
+   "keywords": [],
+   "text": "When promoted to this stage, you win the game.",
+   "stage": 4,
+   "storyTitle": "Legend of Nightmare Moon",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01A-C06.webp",
+   "status": "chinese-exclusive",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, you win the game."
+    }
+   ]
+  },
+  {
+   "number": "TR01A-RR01",
+   "copyKey": "TR01A-RR01",
+   "name": "Twilight Sparkle",
+   "type": "main_character",
+   "set": "TR01",
+   "rarity": "RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01A-RR01.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01A-U01",
+   "copyKey": "TR01A-U01",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "TR01",
+   "rarity": "U",
+   "cost": 4,
+   "inspiration": 6,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01A-U01.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01A-U02",
+   "copyKey": "TR01A-U02",
+   "name": "Spike",
+   "type": "character",
+   "set": "TR01",
+   "rarity": "U",
+   "cost": 5,
+   "inspiration": 7,
+   "keywords": [
+    "Dragon",
+    "Spike"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01A-U02.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01A-U03",
+   "copyKey": "TR01A-U03",
+   "name": "Spike",
+   "type": "character",
+   "set": "TR01",
+   "rarity": "U",
+   "cost": 3,
+   "inspiration": 5,
+   "keywords": [
+    "Dragon",
+    "Spike"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01A-U03.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01A-U04",
+   "copyKey": "TR01A-U04",
+   "name": "Owlowiscious",
+   "type": "character",
+   "set": "TR01",
+   "rarity": "U",
+   "cost": 2,
+   "inspiration": 4,
+   "keywords": [
+    "Pet",
+    "Owl",
+    "Owlowiscious"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01A-U04.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01B-C01",
+   "copyKey": "TR01B-C01",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "TR01",
+   "rarity": "C",
+   "cost": 5,
+   "inspiration": 7,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01B-C01.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01B-C02",
+   "copyKey": "TR01B-C02",
+   "name": "Angel",
+   "type": "character",
+   "set": "TR01",
+   "rarity": "C",
+   "cost": 3,
+   "inspiration": 5,
+   "keywords": [
+    "Pet",
+    "Angel",
+    "Rabbit"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01B-C02.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01B-C03",
+   "copyKey": "TR01B-C03",
+   "name": "Philomena",
+   "type": "character",
+   "set": "TR01",
+   "rarity": "C",
+   "cost": 3,
+   "inspiration": 5,
+   "keywords": [
+    "Pet",
+    "Phoenix",
+    "Philomena"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01B-C03.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01B-C04",
+   "copyKey": "TR01B-C04",
+   "name": "A Wondrous Encounter – The Bird Chorus",
+   "type": "story",
+   "set": "TR01",
+   "rarity": "C",
+   "keywords": [],
+   "text": "",
+   "stage": 1,
+   "storyTitle": "A Wondrous Encounter",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01B-C04.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01B-C05",
+   "copyKey": "TR01B-C05",
+   "name": "A Wondrous Encounter – Introductions",
+   "type": "story",
+   "set": "TR01",
+   "rarity": "C",
+   "keywords": [],
+   "text": "",
+   "stage": 2,
+   "storyTitle": "A Wondrous Encounter",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01B-C05.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01B-C06",
+   "copyKey": "TR01B-C06",
+   "name": "A Wondrous Encounter – Excited Fluttershy",
+   "type": "story",
+   "set": "TR01",
+   "rarity": "C",
+   "keywords": [],
+   "text": "When promoted to this stage, draw 1 card.",
+   "stage": 3,
+   "storyTitle": "A Wondrous Encounter",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01B-C06.webp",
+   "status": "chinese-exclusive",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, draw 1 card."
+    }
+   ]
+  },
+  {
+   "number": "TR01B-C07",
+   "copyKey": "TR01B-C07",
+   "name": "A Wondrous Encounter – Lulling the Dragon to Sleep",
+   "type": "story",
+   "set": "TR01",
+   "rarity": "C",
+   "keywords": [],
+   "text": "When promoted to this stage, you win the game.",
+   "stage": 4,
+   "storyTitle": "A Wondrous Encounter",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01B-C07.webp",
+   "status": "chinese-exclusive",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, you win the game."
+    }
+   ]
+  },
+  {
+   "number": "TR01B-RR01",
+   "copyKey": "TR01B-RR01",
+   "name": "Fluttershy",
+   "type": "main_character",
+   "set": "TR01",
+   "rarity": "RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01B-RR01.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01B-U01",
+   "copyKey": "TR01B-U01",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "TR01",
+   "rarity": "U",
+   "cost": 1,
+   "inspiration": 2,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01B-U01.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01B-U02",
+   "copyKey": "TR01B-U02",
+   "name": "Angel",
+   "type": "character",
+   "set": "TR01",
+   "rarity": "U",
+   "cost": 5,
+   "inspiration": 7,
+   "keywords": [
+    "Pet",
+    "Angel",
+    "Rabbit"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01B-U02.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01B-U03",
+   "copyKey": "TR01B-U03",
+   "name": "Philomena",
+   "type": "character",
+   "set": "TR01",
+   "rarity": "U",
+   "cost": 2,
+   "inspiration": 4,
+   "keywords": [
+    "Pet",
+    "Phoenix",
+    "Philomena"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01B-U03.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01C-C01",
+   "copyKey": "TR01C-C01",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "TR01",
+   "rarity": "C",
+   "cost": 4,
+   "inspiration": 6,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01C-C01.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01C-C02",
+   "copyKey": "TR01C-C02",
+   "name": "Mrs.Cake",
+   "type": "character",
+   "set": "TR01",
+   "rarity": "C",
+   "cost": 5,
+   "inspiration": 7,
+   "keywords": [
+    "Earth Pony",
+    "Mrs.Cake"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01C-C02.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01C-C03",
+   "copyKey": "TR01C-C03",
+   "name": "Surprise Party Night – Meeting Twilight",
+   "type": "story",
+   "set": "TR01",
+   "rarity": "C",
+   "keywords": [],
+   "text": "",
+   "stage": 1,
+   "storyTitle": "Surprise Party Night",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01C-C03.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01C-C04",
+   "copyKey": "TR01C-C04",
+   "name": "Surprise Party Night – A Warm Welcome",
+   "type": "story",
+   "set": "TR01",
+   "rarity": "C",
+   "keywords": [],
+   "text": "",
+   "stage": 2,
+   "storyTitle": "Surprise Party Night",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01C-C04.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01C-C05",
+   "copyKey": "TR01C-C05",
+   "name": "Surprise Party Night – The Wrong Hot Sauce",
+   "type": "story",
+   "set": "TR01",
+   "rarity": "C",
+   "keywords": [],
+   "text": "When promoted to this stage, draw 1 card.",
+   "stage": 3,
+   "storyTitle": "Surprise Party Night",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01C-C05.webp",
+   "status": "chinese-exclusive",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, draw 1 card."
+    }
+   ]
+  },
+  {
+   "number": "TR01C-C06",
+   "copyKey": "TR01C-C06",
+   "name": "Surprise Party Night – A Delightful Misunderstanding",
+   "type": "story",
+   "set": "TR01",
+   "rarity": "C",
+   "keywords": [],
+   "text": "When promoted to this stage, you win the game.",
+   "stage": 4,
+   "storyTitle": "Surprise Party Night",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01C-C06.webp",
+   "status": "chinese-exclusive",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, you win the game."
+    }
+   ]
+  },
+  {
+   "number": "TR01C-RR01",
+   "copyKey": "TR01C-RR01",
+   "name": "Pinkie Pie",
+   "type": "main_character",
+   "set": "TR01",
+   "rarity": "RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01C-RR01.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01C-U01",
+   "copyKey": "TR01C-U01",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "TR01",
+   "rarity": "U",
+   "cost": 1,
+   "inspiration": 2,
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01C-U01.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01C-U02",
+   "copyKey": "TR01C-U02",
+   "name": "Gummy",
+   "type": "character",
+   "set": "TR01",
+   "rarity": "U",
+   "cost": 2,
+   "inspiration": 4,
+   "keywords": [
+    "Pet",
+    "Crocodile",
+    "Gummy"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01C-U02.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01C-U03",
+   "copyKey": "TR01C-U03",
+   "name": "Gummy",
+   "type": "character",
+   "set": "TR01",
+   "rarity": "U",
+   "cost": 5,
+   "inspiration": 7,
+   "keywords": [
+    "Pet",
+    "Crocodile",
+    "Gummy"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01C-U03.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01C-U04",
+   "copyKey": "TR01C-U04",
+   "name": "Mrs.Cake",
+   "type": "character",
+   "set": "TR01",
+   "rarity": "U",
+   "cost": 3,
+   "inspiration": 5,
+   "keywords": [
+    "Earth Pony",
+    "Mrs.Cake"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01C-U04.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01D-C01",
+   "copyKey": "TR01D-C01",
+   "name": "Applejack",
+   "type": "character",
+   "set": "TR01",
+   "rarity": "C",
+   "cost": 1,
+   "inspiration": 2,
+   "keywords": [
+    "Earth Pony",
+    "Applejack"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01D-C01.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01D-C02",
+   "copyKey": "TR01D-C02",
+   "name": "Apple Bloom",
+   "type": "character",
+   "set": "TR01",
+   "rarity": "C",
+   "cost": 4,
+   "inspiration": 6,
+   "keywords": [
+    "Earth Pony",
+    "Apple Bloom"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01D-C02.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01D-C03",
+   "copyKey": "TR01D-C03",
+   "name": "First Visit to the Orchard – Harvest Time",
+   "type": "story",
+   "set": "TR01",
+   "rarity": "C",
+   "keywords": [],
+   "text": "",
+   "stage": 1,
+   "storyTitle": "First Visit to the Orchard",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01D-C03.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01D-C04",
+   "copyKey": "TR01D-C04",
+   "name": "First Visit to the Orchard – Enthusiastic Applejack",
+   "type": "story",
+   "set": "TR01",
+   "rarity": "C",
+   "keywords": [],
+   "text": "",
+   "stage": 2,
+   "storyTitle": "First Visit to the Orchard",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01D-C04.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01D-C05",
+   "copyKey": "TR01D-C05",
+   "name": "First Visit to the Orchard – The Food Tasting",
+   "type": "story",
+   "set": "TR01",
+   "rarity": "C",
+   "keywords": [],
+   "text": "When promoted to this stage, draw 1 card.",
+   "stage": 3,
+   "storyTitle": "First Visit to the Orchard",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01D-C05.webp",
+   "status": "chinese-exclusive",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, draw 1 card."
+    }
+   ]
+  },
+  {
+   "number": "TR01D-C06",
+   "copyKey": "TR01D-C06",
+   "name": "First Visit to the Orchard – Too Kind to Refuse",
+   "type": "story",
+   "set": "TR01",
+   "rarity": "C",
+   "keywords": [],
+   "text": "When promoted to this stage, you win the game.",
+   "stage": 4,
+   "storyTitle": "First Visit to the Orchard",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01D-C06.webp",
+   "status": "chinese-exclusive",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, you win the game."
+    }
+   ]
+  },
+  {
+   "number": "TR01D-RR01",
+   "copyKey": "TR01D-RR01",
+   "name": "Applejack",
+   "type": "main_character",
+   "set": "TR01",
+   "rarity": "RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01D-RR01.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01D-U01",
+   "copyKey": "TR01D-U01",
+   "name": "Applejack",
+   "type": "character",
+   "set": "TR01",
+   "rarity": "U",
+   "cost": 2,
+   "inspiration": 4,
+   "keywords": [
+    "Earth Pony",
+    "Applejack"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01D-U01.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01D-U02",
+   "copyKey": "TR01D-U02",
+   "name": "Apple Bloom",
+   "type": "character",
+   "set": "TR01",
+   "rarity": "U",
+   "cost": 2,
+   "inspiration": 4,
+   "keywords": [
+    "Earth Pony",
+    "Apple Bloom"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01D-U02.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01D-U03",
+   "copyKey": "TR01D-U03",
+   "name": "Winona",
+   "type": "character",
+   "set": "TR01",
+   "rarity": "U",
+   "cost": 3,
+   "inspiration": 5,
+   "keywords": [
+    "Pet",
+    "Dog",
+    "Winona"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01D-U03.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01D-U04",
+   "copyKey": "TR01D-U04",
+   "name": "Winona",
+   "type": "character",
+   "set": "TR01",
+   "rarity": "U",
+   "cost": 5,
+   "inspiration": 7,
+   "keywords": [
+    "Pet",
+    "Dog",
+    "Winona"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01D-U04.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01E-C01",
+   "copyKey": "TR01E-C01",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "TR01",
+   "rarity": "C",
+   "cost": 6,
+   "inspiration": 8,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01E-C01.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01E-C02",
+   "copyKey": "TR01E-C02",
+   "name": "Scootaloo",
+   "type": "character",
+   "set": "TR01",
+   "rarity": "C",
+   "cost": 1,
+   "inspiration": 2,
+   "keywords": [
+    "Pegasus",
+    "Scootaloo"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01E-C02.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01E-C03",
+   "copyKey": "TR01E-C03",
+   "name": "Clearing the Sky – A Training Interlude",
+   "type": "story",
+   "set": "TR01",
+   "rarity": "C",
+   "keywords": [],
+   "text": "",
+   "stage": 1,
+   "storyTitle": "Clearing the Sky",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01E-C03.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01E-C04",
+   "copyKey": "TR01E-C04",
+   "name": "Clearing the Sky – Rain Cloud Shower",
+   "type": "story",
+   "set": "TR01",
+   "rarity": "C",
+   "keywords": [],
+   "text": "",
+   "stage": 2,
+   "storyTitle": "Clearing the Sky",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01E-C04.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01E-C05",
+   "copyKey": "TR01E-C05",
+   "name": "Clearing the Sky – Blowing the Rain Dry",
+   "type": "story",
+   "set": "TR01",
+   "rarity": "C",
+   "keywords": [],
+   "text": "When promoted to this stage, draw 1 card.",
+   "stage": 3,
+   "storyTitle": "Clearing the Sky",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01E-C05.webp",
+   "status": "chinese-exclusive",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, draw 1 card."
+    }
+   ]
+  },
+  {
+   "number": "TR01E-C06",
+   "copyKey": "TR01E-C06",
+   "name": "Clearing the Sky – Ten Seconds Flat",
+   "type": "story",
+   "set": "TR01",
+   "rarity": "C",
+   "keywords": [],
+   "text": "When promoted to this stage, you win the game.",
+   "stage": 4,
+   "storyTitle": "Clearing the Sky",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01E-C06.webp",
+   "status": "chinese-exclusive",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, you win the game."
+    }
+   ]
+  },
+  {
+   "number": "TR01E-RR01",
+   "copyKey": "TR01E-RR01",
+   "name": "Rainbow Dash",
+   "type": "main_character",
+   "set": "TR01",
+   "rarity": "RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01E-RR01.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01E-U01",
+   "copyKey": "TR01E-U01",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "TR01",
+   "rarity": "U",
+   "cost": 5,
+   "inspiration": 7,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01E-U01.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01E-U02",
+   "copyKey": "TR01E-U02",
+   "name": "Scootaloo",
+   "type": "character",
+   "set": "TR01",
+   "rarity": "U",
+   "cost": 4,
+   "inspiration": 6,
+   "keywords": [
+    "Pegasus",
+    "Scootaloo"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01E-U02.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01E-U03",
+   "copyKey": "TR01E-U03",
+   "name": "Tank",
+   "type": "character",
+   "set": "TR01",
+   "rarity": "U",
+   "cost": 5,
+   "inspiration": 7,
+   "keywords": [
+    "Pet",
+    "Turtle",
+    "Tank"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01E-U03.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01E-U04",
+   "copyKey": "TR01E-U04",
+   "name": "Tank",
+   "type": "character",
+   "set": "TR01",
+   "rarity": "U",
+   "cost": 2,
+   "inspiration": 4,
+   "keywords": [
+    "Pet",
+    "Turtle",
+    "Tank"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01E-U04.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01F-C01",
+   "copyKey": "TR01F-C01",
+   "name": "Rarity",
+   "type": "character",
+   "set": "TR01",
+   "rarity": "C",
+   "cost": 2,
+   "inspiration": 4,
+   "keywords": [
+    "Unicorn",
+    "Rarity"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01F-C01.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01F-C02",
+   "copyKey": "TR01F-C02",
+   "name": "Sweetie Belle",
+   "type": "character",
+   "set": "TR01",
+   "rarity": "C",
+   "cost": 4,
+   "inspiration": 6,
+   "keywords": [
+    "Unicorn",
+    "Sweetie Belle"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01F-C02.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01F-C03",
+   "copyKey": "TR01F-C03",
+   "name": "Decorating the Hall – Picking and Choosing",
+   "type": "story",
+   "set": "TR01",
+   "rarity": "C",
+   "keywords": [],
+   "text": "",
+   "stage": 1,
+   "storyTitle": "Decorating the Hall",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01F-C03.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01F-C04",
+   "copyKey": "TR01F-C04",
+   "name": "Decorating the Hall – Surprised Rarity",
+   "type": "story",
+   "set": "TR01",
+   "rarity": "C",
+   "keywords": [],
+   "text": "",
+   "stage": 2,
+   "storyTitle": "Decorating the Hall",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01F-C04.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01F-C05",
+   "copyKey": "TR01F-C05",
+   "name": "Decorating the Hall – Sprucing Up",
+   "type": "story",
+   "set": "TR01",
+   "rarity": "C",
+   "keywords": [],
+   "text": "When promoted to this stage, draw 1 card.",
+   "stage": 3,
+   "storyTitle": "Decorating the Hall",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01F-C05.webp",
+   "status": "chinese-exclusive",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, draw 1 card."
+    }
+   ]
+  },
+  {
+   "number": "TR01F-C06",
+   "copyKey": "TR01F-C06",
+   "name": "Decorating the Hall – A New Friend",
+   "type": "story",
+   "set": "TR01",
+   "rarity": "C",
+   "keywords": [],
+   "text": "When promoted to this stage, you win the game.",
+   "stage": 4,
+   "storyTitle": "Decorating the Hall",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01F-C06.webp",
+   "status": "chinese-exclusive",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, you win the game."
+    }
+   ]
+  },
+  {
+   "number": "TR01F-RR01",
+   "copyKey": "TR01F-RR01",
+   "name": "Rarity",
+   "type": "main_character",
+   "set": "TR01",
+   "rarity": "RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01F-RR01.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01F-U01",
+   "copyKey": "TR01F-U01",
+   "name": "Rarity",
+   "type": "character",
+   "set": "TR01",
+   "rarity": "U",
+   "cost": 3,
+   "inspiration": 5,
+   "keywords": [
+    "Unicorn",
+    "Rarity"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01F-U01.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01F-U02",
+   "copyKey": "TR01F-U02",
+   "name": "Sweetie Belle",
+   "type": "character",
+   "set": "TR01",
+   "rarity": "U",
+   "cost": 3,
+   "inspiration": 5,
+   "keywords": [
+    "Unicorn",
+    "Sweetie Belle"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01F-U02.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01F-U03",
+   "copyKey": "TR01F-U03",
+   "name": "Opal",
+   "type": "character",
+   "set": "TR01",
+   "rarity": "U",
+   "cost": 5,
+   "inspiration": 7,
+   "keywords": [
+    "Pet",
+    "Opal",
+    "Cat"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01F-U03.webp",
+   "status": "chinese-exclusive"
+  },
+  {
+   "number": "TR01F-U04",
+   "copyKey": "TR01F-U04",
+   "name": "Opal",
+   "type": "character",
+   "set": "TR01",
+   "rarity": "U",
+   "cost": 3,
+   "inspiration": 5,
+   "keywords": [
+    "Pet",
+    "Opal",
+    "Cat"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/TR01/TR01F-U04.webp",
+   "status": "chinese-exclusive"
+  }
+ ]
+}

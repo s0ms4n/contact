@@ -1,0 +1,3959 @@
+{
+ "set": "BP01",
+ "cards": [
+  {
+   "number": "※BP01-CR01",
+   "copyKey": "BP01-CR01",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "※CR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle"
+   ],
+   "text": "[Appear] If there is any Event in your Retirement Area, choose 1 Character in Rival's Adventure Area, it gets -3 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xCR-001.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] If there is any Event in your Retirement Area, choose 1 Character in Rival's Adventure Area, it gets -3 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "※BP01-CR02",
+   "copyKey": "BP01-CR02",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "※CR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy",
+    "Pet"
+   ],
+   "text": "[Appear] Choose 1 ｢Pet｣ in your Adventure Area, it gets +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xCR-002.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Choose 1 ｢Pet｣ in your Adventure Area, it gets +2 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "※BP01-CR03",
+   "copyKey": "BP01-CR03",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "※CR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Earth Pony"
+   ],
+   "text": "[Appear] Reveal the top 3 cards of your Deck, choose 1 Item from them, add it to Hand, move the rest to Retirement Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xCR-003.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Reveal the top 3 cards of your Deck, choose 1 Item from them, add it to Hand, move the rest to Retirement Area."
+    }
+   ]
+  },
+  {
+   "number": "※BP01-CR04",
+   "copyKey": "BP01-CR04",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "※CR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Earth Pony",
+    "Applejack"
+   ],
+   "text": "[Farewell] If there is any untapped Scene in your Scene Area, choose 1 Character with Inspiration 4 or less in Rival's Adventure Area to Retire.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xCR-004.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "farewell",
+     "text": "[Farewell] If there is any untapped Scene in your Scene Area, choose 1 Character with Inspiration 4 or less in Rival's Adventure Area to Retire."
+    }
+   ]
+  },
+  {
+   "number": "※BP01-CR04P",
+   "copyKey": "BP01-CR04",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "※CR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Earth Pony",
+    "Applejack"
+   ],
+   "text": "[Farewell] If there is any untapped Scene in your Scene Area, choose 1 Character with Inspiration 4 or less in Rival's Adventure Area to Retire.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xCR04P.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "farewell",
+     "text": "[Farewell] If there is any untapped Scene in your Scene Area, choose 1 Character with Inspiration 4 or less in Rival's Adventure Area to Retire."
+    }
+   ]
+  },
+  {
+   "number": "※BP01-CR05",
+   "copyKey": "BP01-CR05",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "※CR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash"
+   ],
+   "text": "[Farewell] Choose 1 Character with Inspiration 2 or less in Rival's Adventure Area to Retire.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xCR-005.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "farewell",
+     "text": "[Farewell] Choose 1 Character with Inspiration 2 or less in Rival's Adventure Area to Retire."
+    }
+   ]
+  },
+  {
+   "number": "※BP01-CR05P",
+   "copyKey": "BP01-CR05",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "※CR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash"
+   ],
+   "text": "[Farewell] Choose 1 Character with Inspiration 2 or less in Rival's Adventure Area to Retire.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xCR05P.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "farewell",
+     "text": "[Farewell] Choose 1 Character with Inspiration 2 or less in Rival's Adventure Area to Retire."
+    }
+   ]
+  },
+  {
+   "number": "※BP01-CR06",
+   "copyKey": "BP01-CR06",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "※CR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Unicorn",
+    "Rarity"
+   ],
+   "text": "[Farewell] Choose 1 ｢Rarity｣ with Cost of Force of Harmony 3 or less in your Retirement Area, add it to Hand.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xCR-006.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "farewell",
+     "text": "[Farewell] Choose 1 ｢Rarity｣ with Cost of Force of Harmony 3 or less in your Retirement Area, add it to Hand."
+    }
+   ]
+  },
+  {
+   "number": "※BP01-CR07",
+   "copyKey": "BP01-CR07",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "※CR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle"
+   ],
+   "text": "[Adventure] While there is any Event in your Retirement Area, this Character gets +2 Inspiration in your turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xCR-007.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] While there is any Event in your Retirement Area, this Character gets +2 Inspiration in your turn."
+    }
+   ]
+  },
+  {
+   "number": "※BP01-CR07P",
+   "copyKey": "BP01-CR07",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "※CR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle"
+   ],
+   "text": "[Adventure] While there is any Event in your Retirement Area, this Character gets +2 Inspiration in your turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xCR07P.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] While there is any Event in your Retirement Area, this Character gets +2 Inspiration in your turn."
+    }
+   ]
+  },
+  {
+   "number": "※BP01-CR08",
+   "copyKey": "BP01-CR08",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "※CR",
+   "cost": 3,
+   "inspiration": 5,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy",
+    "Pet"
+   ],
+   "text": "[Farewell] Choose 1 ｢Pet｣ in your Adventure Area, it gets +1 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xCR-008.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "farewell",
+     "text": "[Farewell] Choose 1 ｢Pet｣ in your Adventure Area, it gets +1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "※BP01-CR08P",
+   "copyKey": "BP01-CR08",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "※CR",
+   "cost": 3,
+   "inspiration": 5,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy",
+    "Pet"
+   ],
+   "text": "[Farewell] Choose 1 ｢Pet｣ in your Adventure Area, it gets +1 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xCR08P.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "farewell",
+     "text": "[Farewell] Choose 1 ｢Pet｣ in your Adventure Area, it gets +1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "※BP01-CR09",
+   "copyKey": "BP01-CR09",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "※CR",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie"
+   ],
+   "text": "[Adventure][Tap] Choose 1 Item with Cost of Force of Harmony 2 or less in your Retirement Area, add it to Hand.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xCR-009.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "activated",
+     "text": "[Adventure][Tap] Choose 1 Item with Cost of Force of Harmony 2 or less in your Retirement Area, add it to Hand."
+    }
+   ]
+  },
+  {
+   "number": "※BP01-CR09P",
+   "copyKey": "BP01-CR09",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "※CR",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie"
+   ],
+   "text": "[Adventure][Tap] Choose 1 Item with Cost of Force of Harmony 2 or less in your Retirement Area, add it to Hand.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xCR09P.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "activated",
+     "text": "[Adventure][Tap] Choose 1 Item with Cost of Force of Harmony 2 or less in your Retirement Area, add it to Hand."
+    }
+   ]
+  },
+  {
+   "number": "※BP01-CR10",
+   "copyKey": "BP01-CR10",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "※CR",
+   "cost": 3,
+   "inspiration": 3,
+   "keywords": [
+    "Earth Pony",
+    "Applejack"
+   ],
+   "text": "[Appear] Choose 2 Scenes in your Scene Area, untap them.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xCR-010.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Choose 2 Scenes in your Scene Area, untap them."
+    }
+   ]
+  },
+  {
+   "number": "※BP01-CR10P",
+   "copyKey": "BP01-CR10",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "※CR",
+   "cost": 3,
+   "inspiration": 3,
+   "keywords": [
+    "Earth Pony",
+    "Applejack"
+   ],
+   "text": "[Appear] Choose 2 Scenes in your Scene Area, untap them.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xCR10P.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Choose 2 Scenes in your Scene Area, untap them."
+    }
+   ]
+  },
+  {
+   "number": "※BP01-CR11",
+   "copyKey": "BP01-CR11",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "※CR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash"
+   ],
+   "text": "[Adventure][Tap] Choose 1 other ｢Pegasus｣ in your Adventure Area, it gets +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xCR-011.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "activated",
+     "text": "[Adventure][Tap] Choose 1 other ｢Pegasus｣ in your Adventure Area, it gets +2 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "※BP01-CR11P",
+   "copyKey": "BP01-CR11",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "※CR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash"
+   ],
+   "text": "[Adventure][Tap] Choose 1 other ｢Pegasus｣ in your Adventure Area, it gets +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xCR11P.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "activated",
+     "text": "[Adventure][Tap] Choose 1 other ｢Pegasus｣ in your Adventure Area, it gets +2 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "※BP01-CR12",
+   "copyKey": "BP01-CR12",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "※CR",
+   "cost": 2,
+   "inspiration": 4,
+   "keywords": [
+    "Unicorn",
+    "Rarity"
+   ],
+   "text": "[Appear] If there is any other ｢Rarity｣ in your Adventure Area, choose 1 Character in Rival's Adventure Area, it gets -1 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xCR-012.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] If there is any other ｢Rarity｣ in your Adventure Area, choose 1 Character in Rival's Adventure Area, it gets -1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "※BP01-CR12P",
+   "copyKey": "BP01-CR12",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "※CR",
+   "cost": 2,
+   "inspiration": 4,
+   "keywords": [
+    "Unicorn",
+    "Rarity"
+   ],
+   "text": "[Appear] If there is any other ｢Rarity｣ in your Adventure Area, choose 1 Character in Rival's Adventure Area, it gets -1 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xCR12P.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] If there is any other ｢Rarity｣ in your Adventure Area, choose 1 Character in Rival's Adventure Area, it gets -1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "※BP01-GR01",
+   "copyKey": "BP01-GR01",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "※GR",
+   "cost": 3,
+   "inspiration": 5,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle",
+    "Spike"
+   ],
+   "text": "[Appear] If there is any Event in your Retirement Area, choose 1 ｢Spike｣ in your Adventure Area, it gets +1 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xGR-001.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] If there is any Event in your Retirement Area, choose 1 ｢Spike｣ in your Adventure Area, it gets +1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "※BP01-GR02",
+   "copyKey": "BP01-GR02",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "※GR",
+   "cost": 4,
+   "inspiration": 6,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy",
+    "Pet"
+   ],
+   "text": "[Pre-plan] If there is any ｢Pet｣ in your Adventure Area, draw 2 cards.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xGR-002.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "preplan",
+     "text": "[Pre-plan] If there is any ｢Pet｣ in your Adventure Area, draw 2 cards."
+    }
+   ]
+  },
+  {
+   "number": "※BP01-GR03",
+   "copyKey": "BP01-GR03",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "※GR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie"
+   ],
+   "text": "[Appear] If there is any Item in your Retirement Area, draw 1 card.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xGR-003.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] If there is any Item in your Retirement Area, draw 1 card."
+    }
+   ]
+  },
+  {
+   "number": "※BP01-GR04",
+   "copyKey": "BP01-GR04",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "※GR",
+   "cost": 4,
+   "inspiration": 6,
+   "keywords": [
+    "Earth Pony",
+    "Applejack"
+   ],
+   "text": "[Pre-plan] Draw 1 card.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xGR-004.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "preplan",
+     "text": "[Pre-plan] Draw 1 card."
+    }
+   ]
+  },
+  {
+   "number": "※BP01-GR05",
+   "copyKey": "BP01-GR05",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "※GR",
+   "cost": 7,
+   "inspiration": 9,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash"
+   ],
+   "text": "While there is no Character in your Adventure Area, this Character gets -1 Cost of Force of Harmony when played from Hand.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xGR-005.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP01-GR06",
+   "copyKey": "BP01-GR06",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "※GR",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Unicorn",
+    "Rarity"
+   ],
+   "text": "[Adventure][Tap] Choose 1 ｢Rarity｣ in your Adventure Area, it gets +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xGR-006.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "activated",
+     "text": "[Adventure][Tap] Choose 1 ｢Rarity｣ in your Adventure Area, it gets +2 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "※BP01-RR01",
+   "copyKey": "BP01-RR01",
+   "name": "Twilight Sparkle",
+   "type": "main_character",
+   "set": "BP01",
+   "rarity": "※RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xRR-001.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP01-RR02",
+   "copyKey": "BP01-RR02",
+   "name": "Fluttershy",
+   "type": "main_character",
+   "set": "BP01",
+   "rarity": "※RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xRR-002.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP01-RR03",
+   "copyKey": "BP01-RR03",
+   "name": "Pinkie Pie",
+   "type": "main_character",
+   "set": "BP01",
+   "rarity": "※RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xRR-003.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP01-RR04",
+   "copyKey": "BP01-RR04",
+   "name": "Applejack",
+   "type": "main_character",
+   "set": "BP01",
+   "rarity": "※RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xRR-004.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP01-RR05",
+   "copyKey": "BP01-RR05",
+   "name": "Rainbow Dash",
+   "type": "main_character",
+   "set": "BP01",
+   "rarity": "※RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xRR-005.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP01-RR06",
+   "copyKey": "BP01-RR06",
+   "name": "Rarity",
+   "type": "main_character",
+   "set": "BP01",
+   "rarity": "※RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xRR-006.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP01-SPR01",
+   "copyKey": "BP01-SPR01",
+   "name": "Sunlight in the Rain",
+   "type": "event",
+   "set": "BP01",
+   "rarity": "※SPR",
+   "cost": 2,
+   "keywords": [
+    "Rainbow Dash"
+   ],
+   "text": "Only use when there is any [Rainbow Dash] with Cost of Force of Harmony 3 or less in your Adventure Area. Draw 2 cards.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xSPR-001.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP01-SPR02",
+   "copyKey": "BP01-SPR02",
+   "name": "Time for Clean-up!",
+   "type": "event",
+   "set": "BP01",
+   "rarity": "※SPR",
+   "cost": 3,
+   "keywords": [],
+   "text": "Choose 1 Character with Inspiration 4 or less in Rival's Adventure Area to Retire.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xSPR-002.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP01-SPR03",
+   "copyKey": "BP01-SPR03",
+   "name": "Deliver letters",
+   "type": "event",
+   "set": "BP01",
+   "rarity": "※SPR",
+   "cost": 1,
+   "keywords": [
+    "Twilight Sparkle",
+    "Spike"
+   ],
+   "text": "Only use when there is any [Twilight Sparkle] or [Spike] in your Adventure Area.\nDraw 1 card.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xSPR-003.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP01-SPR05",
+   "copyKey": "BP01-SPR05",
+   "name": "Prepared to Go",
+   "type": "event",
+   "set": "BP01",
+   "rarity": "※SPR",
+   "cost": 2,
+   "keywords": [
+    "Pinkie Pie"
+   ],
+   "text": "Choose 1 [Pinkie Pie] in your Adventure Area, it gets +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xSPR-005.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP01-SPR07",
+   "copyKey": "BP01-SPR07",
+   "name": "Hair Curling",
+   "type": "event",
+   "set": "BP01",
+   "rarity": "※SPR",
+   "cost": 2,
+   "keywords": [],
+   "text": "Only use when there are 2 or more Characters in Rival's Adventure Area.\nDraw 2 cards.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xSPR-007.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP01-SPR08",
+   "copyKey": "BP01-SPR08",
+   "name": "Pillow Fight",
+   "type": "event",
+   "set": "BP01",
+   "rarity": "※SPR",
+   "cost": 2,
+   "keywords": [],
+   "text": "Choose 1 Character in Rival's Adventure Area, it gets -1 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xSPR-008.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP01-SPR09",
+   "copyKey": "BP01-SPR09",
+   "name": "Rain Under the Roof",
+   "type": "event",
+   "set": "BP01",
+   "rarity": "※SPR",
+   "cost": 3,
+   "keywords": [],
+   "text": "All Characters in Rival's Adventure Area get -1 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xSPR-009.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP01-SPR12",
+   "copyKey": "BP01-SPR12",
+   "name": "Hoof Power Test",
+   "type": "event",
+   "set": "BP01",
+   "rarity": "※SPR",
+   "cost": 3,
+   "keywords": [
+    "Applejack"
+   ],
+   "text": "Choose 1 [Applejack] in your Adventure Area, it gets +3 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xSPR-012.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP01-SPR13",
+   "copyKey": "BP01-SPR13",
+   "name": "Tense Competition",
+   "type": "event",
+   "set": "BP01",
+   "rarity": "※SPR",
+   "cost": 2,
+   "keywords": [
+    "Fluttershy"
+   ],
+   "text": "Choose 1 [Fluttershy] in your Adventure Area, it gets +1 Inspiration for each Character in your Adventure Area until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xSPR-013.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP01-SPR18",
+   "copyKey": "BP01-SPR18",
+   "name": "Accidentally Burnt Book",
+   "type": "event",
+   "set": "BP01",
+   "rarity": "※SPR",
+   "cost": 2,
+   "keywords": [],
+   "text": "Only use when there is any Event in your Retirement Area. Choose 1 Character in your Adventure Area, it gets +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xSPR-018.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP01-SPR21",
+   "copyKey": "BP01-SPR21",
+   "name": "Found Scroll",
+   "type": "event",
+   "set": "BP01",
+   "rarity": "※SPR",
+   "cost": 1,
+   "keywords": [
+    "Twilight Sparkle"
+   ],
+   "text": "Only use when there is any [Twilight Sparkle] in your Adventure Area.\nDraw 2 cards, discard 1 card.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xSPR-021.webp",
+   "status": "released"
+  },
+  {
+   "number": "※SD01-ER01D",
+   "copyKey": "SD01-ER01",
+   "name": "Golden Oak Library",
+   "type": "scene",
+   "set": "BP01",
+   "rarity": "※ER",
+   "keywords": [
+    "Twilight Sparkle"
+   ],
+   "text": "Your [Twilight Sparkle] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xER-001D.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Twilight Sparkle] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "※SD01-ER01N",
+   "copyKey": "SD01-ER01",
+   "name": "Golden Oak Library",
+   "type": "scene",
+   "set": "BP01",
+   "rarity": "※ER",
+   "keywords": [
+    "Twilight Sparkle"
+   ],
+   "text": "Your [Twilight Sparkle] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xER-001N.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Twilight Sparkle] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "※SD01-ER02D",
+   "copyKey": "SD01-ER02",
+   "name": "Fluttershy's Cottage",
+   "type": "scene",
+   "set": "BP01",
+   "rarity": "※ER",
+   "keywords": [
+    "Fluttershy"
+   ],
+   "text": "Your [Fluttershy] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xER-002D.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Fluttershy] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "※SD01-ER02N",
+   "copyKey": "SD01-ER02",
+   "name": "Fluttershy's Cottage",
+   "type": "scene",
+   "set": "BP01",
+   "rarity": "※ER",
+   "keywords": [
+    "Fluttershy"
+   ],
+   "text": "Your [Fluttershy] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xER-002N.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Fluttershy] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "※SD01-ER03D",
+   "copyKey": "SD01-ER03",
+   "name": "Sugarcube Corner",
+   "type": "scene",
+   "set": "BP01",
+   "rarity": "※ER",
+   "keywords": [
+    "Pinkie Pie"
+   ],
+   "text": "Your [Pinkie Pie] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xER-003D.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Pinkie Pie] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "※SD01-ER03N",
+   "copyKey": "SD01-ER03",
+   "name": "Sugarcube Corner",
+   "type": "scene",
+   "set": "BP01",
+   "rarity": "※ER",
+   "keywords": [
+    "Pinkie Pie"
+   ],
+   "text": "Your [Pinkie Pie] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xER-003N.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Pinkie Pie] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "※SD01-ER04D",
+   "copyKey": "SD01-ER04",
+   "name": "Sweet Apple Acres",
+   "type": "scene",
+   "set": "BP01",
+   "rarity": "※ER",
+   "keywords": [
+    "Applejack"
+   ],
+   "text": "Your [Applejack] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xER-004D.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Applejack] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "※SD01-ER04N",
+   "copyKey": "SD01-ER04",
+   "name": "Sweet Apple Acres",
+   "type": "scene",
+   "set": "BP01",
+   "rarity": "※ER",
+   "keywords": [
+    "Applejack"
+   ],
+   "text": "Your [Applejack] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xER-004N.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Applejack] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "※SD01-ER05D",
+   "copyKey": "SD01-ER05",
+   "name": "Cloudominium",
+   "type": "scene",
+   "set": "BP01",
+   "rarity": "※ER",
+   "keywords": [
+    "Rainbow Dash"
+   ],
+   "text": "Your [Rainbow Dash] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xER-005D.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Rainbow Dash] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "※SD01-ER05N",
+   "copyKey": "SD01-ER05",
+   "name": "Cloudominium",
+   "type": "scene",
+   "set": "BP01",
+   "rarity": "※ER",
+   "keywords": [
+    "Rainbow Dash"
+   ],
+   "text": "Your [Rainbow Dash] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xER-005N.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Rainbow Dash] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "※SD01-ER06D",
+   "copyKey": "SD01-ER06",
+   "name": "Carousel Boutique",
+   "type": "scene",
+   "set": "BP01",
+   "rarity": "※ER",
+   "keywords": [
+    "Rarity"
+   ],
+   "text": "Your [Rarity] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xER-006D.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Rarity] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "※SD01-ER06N",
+   "copyKey": "SD01-ER06",
+   "name": "Carousel Boutique",
+   "type": "scene",
+   "set": "BP01",
+   "rarity": "※ER",
+   "keywords": [
+    "Rarity"
+   ],
+   "text": "Your [Rarity] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-xER-006N.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Rarity] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "BP01-C01",
+   "copyKey": "BP01-C01",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "C",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle"
+   ],
+   "text": "[Farewell] Draw 1 card.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-001.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "farewell",
+     "text": "[Farewell] Draw 1 card."
+    }
+   ]
+  },
+  {
+   "number": "BP01-C02",
+   "copyKey": "BP01-C02",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "C",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle"
+   ],
+   "text": "[Appear] If there is any Event in your Retirement Area, draw 1 card.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-002.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] If there is any Event in your Retirement Area, draw 1 card."
+    }
+   ]
+  },
+  {
+   "number": "BP01-C03",
+   "copyKey": "BP01-C03",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "C",
+   "cost": 7,
+   "inspiration": 9,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-003.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-C04",
+   "copyKey": "BP01-C04",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "C",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy"
+   ],
+   "text": "[Adventure] While there are 5 or more Scenes in your Scene Area, this Character gets +2 Inspiration in your turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-004.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] While there are 5 or more Scenes in your Scene Area, this Character gets +2 Inspiration in your turn."
+    }
+   ]
+  },
+  {
+   "number": "BP01-C05",
+   "copyKey": "BP01-C05",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "C",
+   "cost": 6,
+   "inspiration": 8,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-005.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-C06",
+   "copyKey": "BP01-C06",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "C",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie"
+   ],
+   "text": "[Farewell] Draw 1 card.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-006.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "farewell",
+     "text": "[Farewell] Draw 1 card."
+    }
+   ]
+  },
+  {
+   "number": "BP01-C07",
+   "copyKey": "BP01-C07",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "C",
+   "cost": 1,
+   "inspiration": 2,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-007.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-C08",
+   "copyKey": "BP01-C08",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "C",
+   "cost": 6,
+   "inspiration": 8,
+   "keywords": [
+    "Earth Pony",
+    "Applejack"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-008.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-C09",
+   "copyKey": "BP01-C09",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "C",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Earth Pony",
+    "Applejack"
+   ],
+   "text": "[Adventure][Tap] Discard 1 card, draw 1 card.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-009.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "activated",
+     "text": "[Adventure][Tap] Discard 1 card, draw 1 card."
+    }
+   ]
+  },
+  {
+   "number": "BP01-C10",
+   "copyKey": "BP01-C10",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "C",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash"
+   ],
+   "text": "[Adventure] While there are 3 Characters in your Adventure Area, this Character gets +2 Inspiration.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-010.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] While there are 3 Characters in your Adventure Area, this Character gets +2 Inspiration."
+    }
+   ]
+  },
+  {
+   "number": "BP01-C11",
+   "copyKey": "BP01-C11",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "C",
+   "cost": 5,
+   "inspiration": 7,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-011.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-C12",
+   "copyKey": "BP01-C12",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "C",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Unicorn",
+    "Rarity"
+   ],
+   "text": "[Appear] Choose 1 Item in your Retirement Area, add it to Hand.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-012.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Choose 1 Item in your Retirement Area, add it to Hand."
+    }
+   ]
+  },
+  {
+   "number": "BP01-C13",
+   "copyKey": "BP01-C13",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "C",
+   "cost": 6,
+   "inspiration": 8,
+   "keywords": [
+    "Unicorn",
+    "Rarity"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-013.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-C14",
+   "copyKey": "BP01-C14",
+   "name": "Spike",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "C",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Twilight Sparkle",
+    "Dragon",
+    "Spike"
+   ],
+   "text": "[Adventure] While there is any ｢Twilight Sparkle｣ in your Retirement Area, this Character gets +2 Inspiration in your turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-014.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] While there is any ｢Twilight Sparkle｣ in your Retirement Area, this Character gets +2 Inspiration in your turn."
+    }
+   ]
+  },
+  {
+   "number": "BP01-C15",
+   "copyKey": "BP01-C15",
+   "name": "Apple Bloom",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "C",
+   "cost": 1,
+   "inspiration": 2,
+   "keywords": [
+    "Earth Pony",
+    "Apple Bloom"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-015.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-C16",
+   "copyKey": "BP01-C16",
+   "name": "Sweetie Belle",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "C",
+   "cost": 1,
+   "inspiration": 2,
+   "keywords": [
+    "Unicorn",
+    "Sweetie Belle"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-016.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-C17",
+   "copyKey": "BP01-C17",
+   "name": "Scootaloo",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "C",
+   "cost": 1,
+   "inspiration": 2,
+   "keywords": [
+    "Pegasus",
+    "Scootaloo"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-017.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-C18",
+   "copyKey": "BP01-C18",
+   "name": "Big McIntosh",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "C",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Earth Pony",
+    "Big McIntosh"
+   ],
+   "text": "[Appear] If there is any other ｢Earth Pony｣ in your Adventure Area, draw 1 card.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-018.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] If there is any other ｢Earth Pony｣ in your Adventure Area, draw 1 card."
+    }
+   ]
+  },
+  {
+   "number": "BP01-C19",
+   "copyKey": "BP01-C19",
+   "name": "Granny Smith",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "C",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Earth Pony",
+    "Granny Smith"
+   ],
+   "text": "[Appear] Choose 1 other ｢Earth Pony｣ in your Adventure Area, it gets +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-019.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Choose 1 other ｢Earth Pony｣ in your Adventure Area, it gets +2 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP01-C20",
+   "copyKey": "BP01-C20",
+   "name": "Trixie",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "C",
+   "cost": 1,
+   "inspiration": 2,
+   "keywords": [
+    "Unicorn",
+    "Trixie"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-020.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-C21",
+   "copyKey": "BP01-C21",
+   "name": "Gilda",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "C",
+   "cost": 3,
+   "inspiration": 5,
+   "keywords": [
+    "Griffon",
+    "Gilda"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-021.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-C22",
+   "copyKey": "BP01-C22",
+   "name": "Diamond Tiara",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "C",
+   "cost": 1,
+   "inspiration": 1,
+   "keywords": [
+    "Earth Pony",
+    "Diamond Tiara"
+   ],
+   "text": "[Appear] If there is any other ｢Earth Pony｣ in your Adventure Area, this Character gets +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-022.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] If there is any other ｢Earth Pony｣ in your Adventure Area, this Character gets +2 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP01-C23",
+   "copyKey": "BP01-C23",
+   "name": "Silver Spoon",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "C",
+   "cost": 7,
+   "inspiration": 9,
+   "keywords": [
+    "Earth Pony",
+    "Silver Spoon"
+   ],
+   "text": "While there is any ｢Earth Pony｣ in your Adventure Area, this Character gets -1 Cost of Force of Harmony when played from Hand.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-023.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-C24",
+   "copyKey": "BP01-C24",
+   "name": "Mayor Mare",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "C",
+   "cost": 2,
+   "inspiration": 4,
+   "keywords": [
+    "Earth Pony",
+    "Mayor Mare"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-024.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-C25",
+   "copyKey": "BP01-C25",
+   "name": "The Ticket Master – Two Tickets to the Gala",
+   "type": "story",
+   "set": "BP01",
+   "rarity": "C",
+   "keywords": [
+    "Twilight Sparkle"
+   ],
+   "text": "When promoted to this stage, draw 1 card.",
+   "stage": 1,
+   "storyTitle": "The Ticket Master",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-025.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, draw 1 card."
+    }
+   ]
+  },
+  {
+   "number": "BP01-C26",
+   "copyKey": "BP01-C26",
+   "name": "The Ticket Master – Friends Frenzy",
+   "type": "story",
+   "set": "BP01",
+   "rarity": "C",
+   "keywords": [
+    "Twilight Sparkle"
+   ],
+   "text": "When promoted to this stage, choose 1 [Twilight Sparkle] in your Adventure Area. It gets +2 Inspiration until the end of turn.",
+   "stage": 2,
+   "storyTitle": "The Ticket Master",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-026.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, choose 1 [Twilight Sparkle] in your Adventure Area. It gets +2 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP01-C27",
+   "copyKey": "BP01-C27",
+   "name": "The Ticket Master – All or None",
+   "type": "story",
+   "set": "BP01",
+   "rarity": "C",
+   "keywords": [
+    "Twilight Sparkle"
+   ],
+   "text": "When promoted to this stage, add 1 scene.",
+   "stage": 3,
+   "storyTitle": "The Ticket Master",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-027.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, add 1 scene."
+    }
+   ]
+  },
+  {
+   "number": "BP01-C28",
+   "copyKey": "BP01-C28",
+   "name": "The Ticket Master –  Wish Granted",
+   "type": "story",
+   "set": "BP01",
+   "rarity": "C",
+   "keywords": [
+    "Twilight Sparkle"
+   ],
+   "text": "When promoted to this stage, you win the game.",
+   "stage": 4,
+   "storyTitle": "The Ticket Master",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-028.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, you win the game."
+    }
+   ]
+  },
+  {
+   "number": "BP01-C29",
+   "copyKey": "BP01-C29",
+   "name": "Curing Philomena – A Very Sick Patient",
+   "type": "story",
+   "set": "BP01",
+   "rarity": "C",
+   "keywords": [
+    "Fluttershy",
+    "Pet"
+   ],
+   "text": "When promoted to this stage, draw 1 card.",
+   "stage": 1,
+   "storyTitle": "Curing Philomena",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-029.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, draw 1 card."
+    }
+   ]
+  },
+  {
+   "number": "BP01-C30",
+   "copyKey": "BP01-C30",
+   "name": "Curing Philomena – Immersive Care",
+   "type": "story",
+   "set": "BP01",
+   "rarity": "C",
+   "keywords": [
+    "Fluttershy",
+    "Pet"
+   ],
+   "text": "When promoted to this stage, choose 1 [Fluttershy] In your Adventure Area, it gets +2 inspiration until the end of turn.",
+   "stage": 2,
+   "storyTitle": "Curing Philomena",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-030.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, choose 1 [Fluttershy] In your Adventure Area, it gets +2 inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP01-C31",
+   "copyKey": "BP01-C31",
+   "name": "Curing Philomena – Turning to Ash",
+   "type": "story",
+   "set": "BP01",
+   "rarity": "C",
+   "keywords": [
+    "Fluttershy",
+    "Pet"
+   ],
+   "text": "When promoted to this stage, if there is any [Pet] in your Adventure Area, reveal the top 3 cards of the Deck, choose 2 Characters from them, add them to Hand, move the rest to Retirement Area.",
+   "stage": 3,
+   "storyTitle": "Curing Philomena",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-031.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, if there is any [Pet] in your Adventure Area, reveal the top 3 cards of the Deck, choose 2 Characters from them, add them to Hand, move the rest to Retirement Area."
+    }
+   ]
+  },
+  {
+   "number": "BP01-C32",
+   "copyKey": "BP01-C32",
+   "name": "Curing Philomena – Rebirth",
+   "type": "story",
+   "set": "BP01",
+   "rarity": "C",
+   "keywords": [
+    "Fluttershy",
+    "Pet"
+   ],
+   "text": "When promoted to this stage, you win the game.",
+   "stage": 4,
+   "storyTitle": "Curing Philomena",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-032.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, you win the game."
+    }
+   ]
+  },
+  {
+   "number": "BP01-C33",
+   "copyKey": "BP01-C33",
+   "name": "Party of One – Invitation Declined",
+   "type": "story",
+   "set": "BP01",
+   "rarity": "C",
+   "keywords": [
+    "Pinkie Pie"
+   ],
+   "text": "When promoted to this stage, draw 1 card.",
+   "stage": 1,
+   "storyTitle": "Party of One",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-033.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, draw 1 card."
+    }
+   ]
+  },
+  {
+   "number": "BP01-C34",
+   "copyKey": "BP01-C34",
+   "name": "Party of One – Something Fishy",
+   "type": "story",
+   "set": "BP01",
+   "rarity": "C",
+   "keywords": [
+    "Pinkie Pie"
+   ],
+   "text": "When promoted to this stage, reveal the top 3 cards of the Deck, choose 1 Item from them, add it to Hand, move the rest to Retirement Area.",
+   "stage": 2,
+   "storyTitle": "Party of One",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-034.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, reveal the top 3 cards of the Deck, choose 1 Item from them, add it to Hand, move the rest to Retirement Area."
+    }
+   ]
+  },
+  {
+   "number": "BP01-C35",
+   "copyKey": "BP01-C35",
+   "name": "Party of One – Sad & Lonely Pinkie",
+   "type": "story",
+   "set": "BP01",
+   "rarity": "C",
+   "keywords": [
+    "Pinkie Pie"
+   ],
+   "text": "When promoted to this stage, choose 1 Character in Rival's Adventure Area, it gets -3 Inspiration until the end of turn.",
+   "stage": 3,
+   "storyTitle": "Party of One",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-035.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, choose 1 Character in Rival's Adventure Area, it gets -3 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP01-C36",
+   "copyKey": "BP01-C36",
+   "name": "Party of One – Surprise Birthday Party",
+   "type": "story",
+   "set": "BP01",
+   "rarity": "C",
+   "keywords": [
+    "Pinkie Pie"
+   ],
+   "text": "When promoted to this stage, you win the game.",
+   "stage": 4,
+   "storyTitle": "Party of One",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-036.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, you win the game."
+    }
+   ]
+  },
+  {
+   "number": "BP01-C37",
+   "copyKey": "BP01-C37",
+   "name": "Over a Barrel – Bedtime Story",
+   "type": "story",
+   "set": "BP01",
+   "rarity": "C",
+   "keywords": [
+    "Applejack"
+   ],
+   "text": "When promoted to this stage, draw 1 card.",
+   "stage": 1,
+   "storyTitle": "Over a Barrel",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-037.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, draw 1 card."
+    }
+   ]
+  },
+  {
+   "number": "BP01-C38",
+   "copyKey": "BP01-C38",
+   "name": "Over a Barrel – Train Heist",
+   "type": "story",
+   "set": "BP01",
+   "rarity": "C",
+   "keywords": [
+    "Applejack"
+   ],
+   "text": "When promoted to this stage, all Characters in Rival's Adventure area get -1 Inspiration until the end of turn.",
+   "stage": 2,
+   "storyTitle": "Over a Barrel",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-038.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, all Characters in Rival's Adventure area get -1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP01-C39",
+   "copyKey": "BP01-C39",
+   "name": "Over a Barrel – Tit for Tat",
+   "type": "story",
+   "set": "BP01",
+   "rarity": "C",
+   "keywords": [
+    "Applejack"
+   ],
+   "text": "When promoted to this stage, choose 1 [Applejack] in your Adventure Area, it gets +4 inspiration until the end of turn.",
+   "stage": 3,
+   "storyTitle": "Over a Barrel",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-039.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, choose 1 [Applejack] in your Adventure Area, it gets +4 inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP01-C40",
+   "copyKey": "BP01-C40",
+   "name": "Over a Barrel – Bury the Hatchet",
+   "type": "story",
+   "set": "BP01",
+   "rarity": "C",
+   "keywords": [
+    "Applejack"
+   ],
+   "text": "When promoted to this stage, you win the game.",
+   "stage": 4,
+   "storyTitle": "Over a Barrel",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-040.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, you win the game."
+    }
+   ]
+  },
+  {
+   "number": "BP01-C41",
+   "copyKey": "BP01-C41",
+   "name": "Griffon the Brush Off – Old Pal Here",
+   "type": "story",
+   "set": "BP01",
+   "rarity": "C",
+   "keywords": [
+    "Rainbow Dash"
+   ],
+   "text": "When promoted to this stage, draw 1 card.",
+   "stage": 1,
+   "storyTitle": "Griffon the Brush Off",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-041.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, draw 1 card."
+    }
+   ]
+  },
+  {
+   "number": "BP01-C42",
+   "copyKey": "BP01-C42",
+   "name": "Griffon the Brush Off – Welcome Party",
+   "type": "story",
+   "set": "BP01",
+   "rarity": "C",
+   "keywords": [
+    "Rainbow Dash"
+   ],
+   "text": "When promoted to this stage, choose 1 Character with Inspiration 6 or more in Rival's Adventure Area, It gets -3 Inspiration until the end of turn.",
+   "stage": 2,
+   "storyTitle": "Griffon the Brush Off",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-042.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, choose 1 Character with Inspiration 6 or more in Rival's Adventure Area, It gets -3 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP01-C43",
+   "copyKey": "BP01-C43",
+   "name": "Griffon the Brush Off – Losing Her Temper",
+   "type": "story",
+   "set": "BP01",
+   "rarity": "C",
+   "keywords": [
+    "Rainbow Dash"
+   ],
+   "text": "When promoted to this stage, choose 1 [Rainbow Dash] in your Adventure Area, it gets +4 Inspiration until the end of turn.",
+   "stage": 3,
+   "storyTitle": "Griffon the Brush Off",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-043.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, choose 1 [Rainbow Dash] in your Adventure Area, it gets +4 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP01-C44",
+   "copyKey": "BP01-C44",
+   "name": "Griffon the Brush Off – The Party Goes On",
+   "type": "story",
+   "set": "BP01",
+   "rarity": "C",
+   "keywords": [
+    "Rainbow Dash"
+   ],
+   "text": "When promoted to this stage, you win the game.",
+   "stage": 4,
+   "storyTitle": "Griffon the Brush Off",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-044.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, you win the game."
+    }
+   ]
+  },
+  {
+   "number": "BP01-C45",
+   "copyKey": "BP01-C45",
+   "name": "Suited For Success – Too Much Advice",
+   "type": "story",
+   "set": "BP01",
+   "rarity": "C",
+   "keywords": [
+    "Rarity"
+   ],
+   "text": "When promoted to this stage, draw 1 card.",
+   "stage": 1,
+   "storyTitle": "Suited For Success",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-045.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, draw 1 card."
+    }
+   ]
+  },
+  {
+   "number": "BP01-C46",
+   "copyKey": "BP01-C46",
+   "name": "Suited For Success – Fashion Flops",
+   "type": "story",
+   "set": "BP01",
+   "rarity": "C",
+   "keywords": [
+    "Rarity"
+   ],
+   "text": "When promoted to this stage, choose 1 [Rarity] in Your Retirement Area add it to hand.",
+   "stage": 2,
+   "storyTitle": "Suited For Success",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-046.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, choose 1 [Rarity] in Your Retirement Area add it to hand."
+    }
+   ]
+  },
+  {
+   "number": "BP01-C47",
+   "copyKey": "BP01-C47",
+   "name": "Suited For Success – First Edition",
+   "type": "story",
+   "set": "BP01",
+   "rarity": "C",
+   "keywords": [
+    "Rarity"
+   ],
+   "text": "When promoted to this stage, choose 1 Character with Inspiration 4 or less in Rival's Adventure Area to Retire.",
+   "stage": 3,
+   "storyTitle": "Suited For Success",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-047.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, choose 1 Character with Inspiration 4 or less in Rival's Adventure Area to Retire."
+    }
+   ]
+  },
+  {
+   "number": "BP01-C48",
+   "copyKey": "BP01-C48",
+   "name": "Suited For Success – Suited Up!",
+   "type": "story",
+   "set": "BP01",
+   "rarity": "C",
+   "keywords": [
+    "Rarity"
+   ],
+   "text": "When promoted to this stage, you win the game.",
+   "stage": 4,
+   "storyTitle": "Suited For Success",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-C-048.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, you win the game."
+    }
+   ]
+  },
+  {
+   "number": "BP01-CR01",
+   "copyKey": "BP01-CR01",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "CR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle"
+   ],
+   "text": "[Appear] If there is any Event in your Retirement Area, choose 1 Character in Rival's Adventure Area, it gets -3 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-CR-001.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] If there is any Event in your Retirement Area, choose 1 Character in Rival's Adventure Area, it gets -3 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP01-CR02",
+   "copyKey": "BP01-CR02",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "CR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy",
+    "Pet"
+   ],
+   "text": "[Appear] Choose 1 ｢Pet｣ in your Adventure Area, it gets +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-CR-002.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Choose 1 ｢Pet｣ in your Adventure Area, it gets +2 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP01-CR03",
+   "copyKey": "BP01-CR03",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "CR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie"
+   ],
+   "text": "[Appear] Reveal the top 3 cards of your Deck, choose 1 Item from them, add it to Hand, move the rest to Retirement Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-CR-003.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Reveal the top 3 cards of your Deck, choose 1 Item from them, add it to Hand, move the rest to Retirement Area."
+    }
+   ]
+  },
+  {
+   "number": "BP01-CR04",
+   "copyKey": "BP01-CR04",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "CR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Earth Pony",
+    "Applejack"
+   ],
+   "text": "[Farewell] If there is any untapped Scene in your Scene Area, choose 1 Character with Inspiration 4 or less in Rival's Adventure Area to Retire.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-CR-004.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "farewell",
+     "text": "[Farewell] If there is any untapped Scene in your Scene Area, choose 1 Character with Inspiration 4 or less in Rival's Adventure Area to Retire."
+    }
+   ]
+  },
+  {
+   "number": "BP01-CR05",
+   "copyKey": "BP01-CR05",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "CR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash"
+   ],
+   "text": "[Farewell] Choose 1 Character with Inspiration 2 or less in Rival's Adventure Area to Retire.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-CR-005.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "farewell",
+     "text": "[Farewell] Choose 1 Character with Inspiration 2 or less in Rival's Adventure Area to Retire."
+    }
+   ]
+  },
+  {
+   "number": "BP01-CR06",
+   "copyKey": "BP01-CR06",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "CR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Unicorn",
+    "Rarity"
+   ],
+   "text": "[Farewell] Choose 1 ｢Rarity｣ with Cost of Force of Harmony 3 or less in your Retirement Area, add it to Hand.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-CR-006.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "farewell",
+     "text": "[Farewell] Choose 1 ｢Rarity｣ with Cost of Force of Harmony 3 or less in your Retirement Area, add it to Hand."
+    }
+   ]
+  },
+  {
+   "number": "BP01-CR07",
+   "copyKey": "BP01-CR07",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "CR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle"
+   ],
+   "text": "[Adventure] While there is any Event in your Retirement Area, this Character gets +2 Inspiration in your turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-CR-007.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] While there is any Event in your Retirement Area, this Character gets +2 Inspiration in your turn."
+    }
+   ]
+  },
+  {
+   "number": "BP01-CR08",
+   "copyKey": "BP01-CR08",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "CR",
+   "cost": 3,
+   "inspiration": 5,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy",
+    "Pet"
+   ],
+   "text": "[Farewell] Choose 1 ｢Pet｣ in your Adventure Area, it gets +1 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-CR-008.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "farewell",
+     "text": "[Farewell] Choose 1 ｢Pet｣ in your Adventure Area, it gets +1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP01-CR09",
+   "copyKey": "BP01-CR09",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "CR",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie"
+   ],
+   "text": "[Adventure][Tap] Choose 1 Item with Cost of Force of Harmony 2 or less in your Retirement Area, add it to Hand.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-CR-009.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "activated",
+     "text": "[Adventure][Tap] Choose 1 Item with Cost of Force of Harmony 2 or less in your Retirement Area, add it to Hand."
+    }
+   ]
+  },
+  {
+   "number": "BP01-CR10",
+   "copyKey": "BP01-CR10",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "CR",
+   "cost": 3,
+   "inspiration": 3,
+   "keywords": [
+    "Earth Pony",
+    "Applejack"
+   ],
+   "text": "[Appear] Choose 2 Scenes in your Scene Area, untap them.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-CR-010.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Choose 2 Scenes in your Scene Area, untap them."
+    }
+   ]
+  },
+  {
+   "number": "BP01-CR11",
+   "copyKey": "BP01-CR11",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "CR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash"
+   ],
+   "text": "[Adventure][Tap] Choose 1 other ｢Pegasus｣ in your Adventure Area, it gets +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-CR-011.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "activated",
+     "text": "[Adventure][Tap] Choose 1 other ｢Pegasus｣ in your Adventure Area, it gets +2 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP01-CR12",
+   "copyKey": "BP01-CR12",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "CR",
+   "cost": 2,
+   "inspiration": 4,
+   "keywords": [
+    "Unicorn",
+    "Rarity"
+   ],
+   "text": "[Appear] If there is any other ｢Rarity｣ in your Adventure Area, choose 1 Character in Rival's Adventure Area, it gets -1 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-CR-012.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] If there is any other ｢Rarity｣ in your Adventure Area, choose 1 Character in Rival's Adventure Area, it gets -1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP01-GR01",
+   "copyKey": "BP01-GR01",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "GR",
+   "cost": 3,
+   "inspiration": 5,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle",
+    "Spike"
+   ],
+   "text": "[Appear] If there is any Event in your Retirement Area, choose 1 ｢Spike｣ in your Adventure Area, it gets +1 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-GR-001.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] If there is any Event in your Retirement Area, choose 1 ｢Spike｣ in your Adventure Area, it gets +1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP01-GR02",
+   "copyKey": "BP01-GR02",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "GR",
+   "cost": 4,
+   "inspiration": 6,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy",
+    "Pet"
+   ],
+   "text": "[Pre-plan] If there is any ｢Pet｣ in your Adventure Area, draw 2 cards.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-GR-002.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "preplan",
+     "text": "[Pre-plan] If there is any ｢Pet｣ in your Adventure Area, draw 2 cards."
+    }
+   ]
+  },
+  {
+   "number": "BP01-GR03",
+   "copyKey": "BP01-GR03",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "GR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie"
+   ],
+   "text": "[Appear] If there is any Item in your Retirement Area, draw 1 card.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-GR-003.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] If there is any Item in your Retirement Area, draw 1 card."
+    }
+   ]
+  },
+  {
+   "number": "BP01-GR04",
+   "copyKey": "BP01-GR04",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "GR",
+   "cost": 4,
+   "inspiration": 6,
+   "keywords": [
+    "Earth Pony",
+    "Applejack"
+   ],
+   "text": "[Pre-plan] Draw 1 card.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-GR-004.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "preplan",
+     "text": "[Pre-plan] Draw 1 card."
+    }
+   ]
+  },
+  {
+   "number": "BP01-GR05",
+   "copyKey": "BP01-GR05",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "GR",
+   "cost": 7,
+   "inspiration": 9,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash"
+   ],
+   "text": "While there is no Character in your Adventure Area, this Character gets -1 Cost of Force of Harmony when played from Hand.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-GR-005.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-GR06",
+   "copyKey": "BP01-GR06",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "GR",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Unicorn",
+    "Rarity"
+   ],
+   "text": "[Adventure][Tap] Choose 1 ｢Rarity｣ in your Adventure Area, it gets +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-GR-006.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "activated",
+     "text": "[Adventure][Tap] Choose 1 ｢Rarity｣ in your Adventure Area, it gets +2 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP01-GR07",
+   "copyKey": "BP01-GR07",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "GR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle",
+    "Spike"
+   ],
+   "text": "[Appear] Choose 1 ｢Spike｣ with Cost of Force of Harmony 3 or less in your Retirement Area, add it to Hand.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-GR-007.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Choose 1 ｢Spike｣ with Cost of Force of Harmony 3 or less in your Retirement Area, add it to Hand."
+    }
+   ]
+  },
+  {
+   "number": "BP01-GR08",
+   "copyKey": "BP01-GR08",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "GR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy",
+    "Angel"
+   ],
+   "text": "[Appear] Reveal the top 3 cards of your Deck, choose 1 ｢Angel｣ from them, add it to Hand, move the rest to Retirement Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-GR-008.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Reveal the top 3 cards of your Deck, choose 1 ｢Angel｣ from them, add it to Hand, move the rest to Retirement Area."
+    }
+   ]
+  },
+  {
+   "number": "BP01-GR09",
+   "copyKey": "BP01-GR09",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "GR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie"
+   ],
+   "text": "[Adventure] While this Character is adorned with Item, all Characters in your Adventure Area get +1 Inspiration in your turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-GR-009.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] While this Character is adorned with Item, all Characters in your Adventure Area get +1 Inspiration in your turn."
+    }
+   ]
+  },
+  {
+   "number": "BP01-GR10",
+   "copyKey": "BP01-GR10",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "GR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Earth Pony",
+    "Applejack"
+   ],
+   "text": "[Adventure][Tap] Choose 1 Scene in your Scene Area, untap it.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-GR-010.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "activated",
+     "text": "[Adventure][Tap] Choose 1 Scene in your Scene Area, untap it."
+    }
+   ]
+  },
+  {
+   "number": "BP01-GR11",
+   "copyKey": "BP01-GR11",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "GR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash"
+   ],
+   "text": "While there is any Character in Rival's Adventure Area and no Character in your Adventure Area, this Character gets -1 Cost of Force of Harmony when played from Hand.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-GR-011.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-GR12",
+   "copyKey": "BP01-GR12",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "GR",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Unicorn",
+    "Rarity"
+   ],
+   "text": "[Pre-plan] Choose 1 Character in your Adventure Area, it gets +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-GR-012.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "preplan",
+     "text": "[Pre-plan] Choose 1 Character in your Adventure Area, it gets +2 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP01-RR01",
+   "copyKey": "BP01-RR01",
+   "name": "Twilight Sparkle",
+   "type": "main_character",
+   "set": "BP01",
+   "rarity": "RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-RR-001.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-RR02",
+   "copyKey": "BP01-RR02",
+   "name": "Fluttershy",
+   "type": "main_character",
+   "set": "BP01",
+   "rarity": "RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-RR-002.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-RR03",
+   "copyKey": "BP01-RR03",
+   "name": "Pinkie Pie",
+   "type": "main_character",
+   "set": "BP01",
+   "rarity": "RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-RR-003.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-RR04",
+   "copyKey": "BP01-RR04",
+   "name": "Applejack",
+   "type": "main_character",
+   "set": "BP01",
+   "rarity": "RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-RR-004.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-RR05",
+   "copyKey": "BP01-RR05",
+   "name": "Rainbow Dash",
+   "type": "main_character",
+   "set": "BP01",
+   "rarity": "RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-RR-005.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-RR06",
+   "copyKey": "BP01-RR06",
+   "name": "Rarity",
+   "type": "main_character",
+   "set": "BP01",
+   "rarity": "RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-RR-006.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-SPR01",
+   "copyKey": "BP01-SPR01",
+   "name": "Sunlight in the Rain",
+   "type": "event",
+   "set": "BP01",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [
+    "Rainbow Dash"
+   ],
+   "text": "Only use when there is any [Rainbow Dash] with Cost of Force of Harmony 3 or less in your Adventure Area. Draw 2 cards.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-SPR-001.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-SPR02",
+   "copyKey": "BP01-SPR02",
+   "name": "Time for Clean-up!",
+   "type": "event",
+   "set": "BP01",
+   "rarity": "SPR",
+   "cost": 3,
+   "keywords": [],
+   "text": "Choose 1 Character with Inspiration 4 or less in Rival's Adventure Area to Retire.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-SPR-002.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-SPR03",
+   "copyKey": "BP01-SPR03",
+   "name": "Deliver letters",
+   "type": "event",
+   "set": "BP01",
+   "rarity": "SPR",
+   "cost": 1,
+   "keywords": [
+    "Twilight Sparkle",
+    "Spike"
+   ],
+   "text": "Only use when there is any [Twilight Sparkle] or [Spike] in your Adventure Area.\nDraw 1 card.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-SPR-003.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-SPR04",
+   "copyKey": "BP01-SPR04",
+   "name": "Award Ceremony",
+   "type": "event",
+   "set": "BP01",
+   "rarity": "SPR",
+   "cost": 3,
+   "keywords": [],
+   "text": "All Characters in your Adventure Area get +1 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-SPR-004.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-SPR05",
+   "copyKey": "BP01-SPR05",
+   "name": "Prepared to Go",
+   "type": "event",
+   "set": "BP01",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [
+    "Pinkie Pie"
+   ],
+   "text": "Choose 1 [Pinkie Pie] in your Adventure Area, it gets +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-SPR-005.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-SPR06",
+   "copyKey": "BP01-SPR06",
+   "name": "Overspeed Warning!",
+   "type": "event",
+   "set": "BP01",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [
+    "Pet"
+   ],
+   "text": "Only use when there is any [Pet] in your Adventure Area. Draw 2 cards.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-SPR-006.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-SPR07",
+   "copyKey": "BP01-SPR07",
+   "name": "Hair Curling",
+   "type": "event",
+   "set": "BP01",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [],
+   "text": "Only use when there are 2 or more Characters in Rival's Adventure Area.\nDraw 2 cards.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-SPR-007.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-SPR08",
+   "copyKey": "BP01-SPR08",
+   "name": "Pillow Fight",
+   "type": "event",
+   "set": "BP01",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [],
+   "text": "Choose 1 Character in Rival's Adventure Area, it gets -1 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-SPR-008.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-SPR09",
+   "copyKey": "BP01-SPR09",
+   "name": "Rain Under the Roof",
+   "type": "event",
+   "set": "BP01",
+   "rarity": "SPR",
+   "cost": 3,
+   "keywords": [],
+   "text": "All Characters in Rival's Adventure Area get -1 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-SPR-009.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-SPR10",
+   "copyKey": "BP01-SPR10",
+   "name": "Wire Accident",
+   "type": "event",
+   "set": "BP01",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [],
+   "text": "Only use when Rival has more Plans than you in Story Area. Choose 1 Character with Cost of Force of Harmony 3 or less in Rival's Adventure Area to Retire.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-SPR-010.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-SPR11",
+   "copyKey": "BP01-SPR11",
+   "name": "Make a Cake",
+   "type": "event",
+   "set": "BP01",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [],
+   "text": "Choose 1 Character with Cost of Force of Harmony 3 or less in your Retirement Area, add it to Hand.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-SPR-011.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-SPR12",
+   "copyKey": "BP01-SPR12",
+   "name": "Hoof Power Test",
+   "type": "event",
+   "set": "BP01",
+   "rarity": "SPR",
+   "cost": 3,
+   "keywords": [
+    "Applejack"
+   ],
+   "text": "Choose 1 [Applejack] in your Adventure Area, it gets +3 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-SPR-012.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-SPR13",
+   "copyKey": "BP01-SPR13",
+   "name": "Tense Competition",
+   "type": "event",
+   "set": "BP01",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [
+    "Fluttershy"
+   ],
+   "text": "Choose 1 [Fluttershy] in your Adventure Area, it gets +1 Inspiration for each Character in your Adventure Area until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-SPR-013.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-SPR14",
+   "copyKey": "BP01-SPR14",
+   "name": "Messy Henhouse",
+   "type": "event",
+   "set": "BP01",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [],
+   "text": "Only use when there is any tapped Character in your Adventure Area.\nDraw 2 cards.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-SPR-014.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-SPR15",
+   "copyKey": "BP01-SPR15",
+   "name": "Washing Day",
+   "type": "event",
+   "set": "BP01",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [],
+   "text": "Choose 1 Character with Inspiration 6 or more in Rival's Adventure Area, it gets -2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-SPR-015.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-SPR16",
+   "copyKey": "BP01-SPR16",
+   "name": "Dig for Gems",
+   "type": "event",
+   "set": "BP01",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [
+    "Rarity"
+   ],
+   "text": "Only use when there is any [Rarity] in your Adventure Area. Draw 2 cards.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-SPR-016.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-SPR17",
+   "copyKey": "BP01-SPR17",
+   "name": "Attend to Cure",
+   "type": "event",
+   "set": "BP01",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [
+    "Pet"
+   ],
+   "text": "Choose 1 [Pet] with Cost of Force of Harmony 2 or less in your Retirement Area, move it to Adventure Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-SPR-017.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-SPR18",
+   "copyKey": "BP01-SPR18",
+   "name": "Accidentally Burnt Book",
+   "type": "event",
+   "set": "BP01",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [],
+   "text": "Only use when there is any Event in your Retirement Area. Choose 1 Character in your Adventure Area, it gets +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-SPR-018.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-SPR19",
+   "copyKey": "BP01-SPR19",
+   "name": "Cycling for Friends",
+   "type": "event",
+   "set": "BP01",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [
+    "Applejack"
+   ],
+   "text": "Only use when there is any [Applejack] in your Adventure Area.\nChoose 2 Characters in your Adventure Area, they get +1 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-SPR-019.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-SPR20",
+   "copyKey": "BP01-SPR20",
+   "name": "Head Up to the Night Sky",
+   "type": "event",
+   "set": "BP01",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [
+    "Twilight Sparkle"
+   ],
+   "text": "Only use when there is any Event in your Retirement Area. Choose 1 [Twilight Sparkle] with Cost of Force of Harmony 3 or less in your Adventure Area, it gets +3 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-SPR-020.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-SPR21",
+   "copyKey": "BP01-SPR21",
+   "name": "Found Scroll",
+   "type": "event",
+   "set": "BP01",
+   "rarity": "SPR",
+   "cost": 1,
+   "keywords": [
+    "Twilight Sparkle"
+   ],
+   "text": "Only use when there is any [Twilight Sparkle] in your Adventure Area.\nDraw 2 cards, discard 1 card.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-SPR-021.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-SPR22",
+   "copyKey": "BP01-SPR22",
+   "name": "Super Spicy Sauce",
+   "type": "item",
+   "set": "BP01",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [
+    "Twilight Sparkle"
+   ],
+   "text": "Only adorn [Twilight Sparkle]. While there is any Event in your Retirement Area, adorned Character gets +2 Inspiration.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-SPR-022.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-SPR23",
+   "copyKey": "BP01-SPR23",
+   "name": "Soda",
+   "type": "item",
+   "set": "BP01",
+   "rarity": "SPR",
+   "cost": 3,
+   "keywords": [
+    "Applejack"
+   ],
+   "text": "Only adorn [Applejack]. When adorned Character Retires in Contact, move this Item to Retirement Area instead.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-SPR-023.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-SPR24",
+   "copyKey": "BP01-SPR24",
+   "name": "Horseshoe",
+   "type": "item",
+   "set": "BP01",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [
+    "Rainbow Dash"
+   ],
+   "text": "Only adorn [Rainbow Dash]. Adorned Character with Cost of Force of Harmony 2 or less gets +2 Inspiration.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-SPR-024.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-SPR25",
+   "copyKey": "BP01-SPR25",
+   "name": "Pinkie Pie's Flying Device",
+   "type": "item",
+   "set": "BP01",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [
+    "Pinkie Pie"
+   ],
+   "text": "Only adorn [Pinkie Pie]. Other Characters in your Adventure Area get +1 Inspiration.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-SPR-025.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-SPR26",
+   "copyKey": "BP01-SPR26",
+   "name": "Thimble Pack",
+   "type": "item",
+   "set": "BP01",
+   "rarity": "SPR",
+   "cost": 3,
+   "keywords": [
+    "Rarity"
+   ],
+   "text": "Only adorn [Rarity]. Adorned Character gets +2 Inspiration.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-SPR-026.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-SPR27",
+   "copyKey": "BP01-SPR27",
+   "name": "Fluttershy's Bell",
+   "type": "item",
+   "set": "BP01",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [
+    "Fluttershy"
+   ],
+   "text": "Only adorn [Fluttershy]. Adorned Character with Cost of Force of Harmony 4 or more gets +2 Inspiration.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-SPR-027.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-SPR28",
+   "copyKey": "BP01-SPR28",
+   "name": "Recorder",
+   "type": "item",
+   "set": "BP01",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [
+    "Pinkie Pie"
+   ],
+   "text": "Only adorn [Pinkie Pie]. Adorned Character gains \"{Farewell} Choose 1 [Pinkie Pie] with Cost of Force of Harmony 4 or less in your Retirement Area, add it to Hand.\"",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-SPR-028.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-SR01",
+   "copyKey": "BP01-SR01",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "SR",
+   "cost": 1,
+   "inspiration": 2,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle",
+    "Spike"
+   ],
+   "text": "[Pre-plan] If there is any ｢Spike｣ in your Retirement Area, draw 2 cards, discard 1 card.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-SR-001.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "preplan",
+     "text": "[Pre-plan] If there is any ｢Spike｣ in your Retirement Area, draw 2 cards, discard 1 card."
+    }
+   ]
+  },
+  {
+   "number": "BP01-SR02",
+   "copyKey": "BP01-SR02",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "SR",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy",
+    "Pet",
+    "Angel"
+   ],
+   "text": "[Appear] If there is any ｢Angel｣ in your Adventure Area, choose 1 ｢Pet｣ in your Retirement Area, add it to Hand.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-SR-002.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] If there is any ｢Angel｣ in your Adventure Area, choose 1 ｢Pet｣ in your Retirement Area, add it to Hand."
+    }
+   ]
+  },
+  {
+   "number": "BP01-SR03",
+   "copyKey": "BP01-SR03",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "SR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie"
+   ],
+   "text": "[Appear] Draw 1 card, discard 1 card.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-SR-003.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Draw 1 card, discard 1 card."
+    }
+   ]
+  },
+  {
+   "number": "BP01-SR04",
+   "copyKey": "BP01-SR04",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "SR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Earth Pony",
+    "Applejack"
+   ],
+   "text": "[Adventure] While there is any untapped Scene in your Scene Area, this Character gets +2 Inspiration.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-SR-004.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] While there is any untapped Scene in your Scene Area, this Character gets +2 Inspiration."
+    }
+   ]
+  },
+  {
+   "number": "BP01-SR05",
+   "copyKey": "BP01-SR05",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "SR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash"
+   ],
+   "text": "[Appear] If there is any other ｢Rainbow Dash｣ in your Adventure Area, choose 1 Character with Inspiration 2 or less in Rival's Adventure Area to Retire.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-SR-005.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] If there is any other ｢Rainbow Dash｣ in your Adventure Area, choose 1 Character with Inspiration 2 or less in Rival's Adventure Area to Retire."
+    }
+   ]
+  },
+  {
+   "number": "BP01-SR06",
+   "copyKey": "BP01-SR06",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "SR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Unicorn",
+    "Rarity",
+    "Opal"
+   ],
+   "text": "[Appear] If there is any ｢Opal｣ in your Adventure Area, draw 1 card.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-SR-006.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] If there is any ｢Opal｣ in your Adventure Area, draw 1 card."
+    }
+   ]
+  },
+  {
+   "number": "BP01-SR07",
+   "copyKey": "BP01-SR07",
+   "name": "Owlowiscious",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "SR",
+   "cost": 1,
+   "inspiration": 2,
+   "keywords": [
+    "Twilight Sparkle",
+    "Pet",
+    "Owl",
+    "Owlowiscious"
+   ],
+   "text": "[Appear] If there is any ｢Twilight Sparkle｣ in your Adventure Area, this Character gets +1 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-SR-007.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] If there is any ｢Twilight Sparkle｣ in your Adventure Area, this Character gets +1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP01-SR08",
+   "copyKey": "BP01-SR08",
+   "name": "Angel",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "SR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Fluttershy",
+    "Pet",
+    "Angel",
+    "Rabbit"
+   ],
+   "text": "[Pre-plan] Choose 1 ｢Fluttershy｣ in your Adventure Area, it gets +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-SR-008.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "preplan",
+     "text": "[Pre-plan] Choose 1 ｢Fluttershy｣ in your Adventure Area, it gets +2 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP01-SR09",
+   "copyKey": "BP01-SR09",
+   "name": "Gummy",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "SR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Pet",
+    "Crocodile",
+    "Gummy"
+   ],
+   "text": "[Farewell] Draw 2 cards, discard 1 card.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-SR-009.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "farewell",
+     "text": "[Farewell] Draw 2 cards, discard 1 card."
+    }
+   ]
+  },
+  {
+   "number": "BP01-SR10",
+   "copyKey": "BP01-SR10",
+   "name": "Winona",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "SR",
+   "cost": 7,
+   "inspiration": 9,
+   "keywords": [
+    "Applejack",
+    "Pet",
+    "Dog",
+    "Winona"
+   ],
+   "text": "While there is any ｢Applejack｣ in your Retirement Area, this Character gets -1 Cost of Force of Harmony when played from Hand.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-SR-010.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-SR11",
+   "copyKey": "BP01-SR11",
+   "name": "Tank",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "SR",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Rainbow Dash",
+    "Pet",
+    "Turtle",
+    "Tank"
+   ],
+   "text": "[Adventure][Tap] All ｢Rainbow Dash｣ in your Adventure Area get +1 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-SR-011.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "activated",
+     "text": "[Adventure][Tap] All ｢Rainbow Dash｣ in your Adventure Area get +1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP01-SR12",
+   "copyKey": "BP01-SR12",
+   "name": "Opal",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "SR",
+   "cost": 5,
+   "inspiration": 5,
+   "keywords": [
+    "Rarity",
+    "Pet",
+    "Opal",
+    "Cat"
+   ],
+   "text": "[Adventure] While there is any ｢Rarity｣ in your Adventure Area, all Characters in Rival's Adventure Area get -1 Inspiration in Rival's turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-SR-012.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] While there is any ｢Rarity｣ in your Adventure Area, all Characters in Rival's Adventure Area get -1 Inspiration in Rival's turn."
+    }
+   ]
+  },
+  {
+   "number": "BP01-SR13",
+   "copyKey": "BP01-SR13",
+   "name": "Zecora",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "SR",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Zebra",
+    "Zecora"
+   ],
+   "text": "[Appear] If Rival has more Plans than you in Story Area,&#91;1&#93; choose 1 Character with Inspiration 5 or less in Rival's Adventure Area to Retire.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-SR-013.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] If Rival has more Plans than you in Story Area,&#91;1&#93; choose 1 Character with Inspiration 5 or less in Rival's Adventure Area to Retire."
+    }
+   ]
+  },
+  {
+   "number": "BP01-SR14",
+   "copyKey": "BP01-SR14",
+   "name": "Trixie",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "SR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Unicorn",
+    "Trixie"
+   ],
+   "text": "[Pre-plan] Choose 1 Character with Cost of Force of Harmony 3 or less in Rival's Adventure Area to Retire.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-SR-014.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "preplan",
+     "text": "[Pre-plan] Choose 1 Character with Cost of Force of Harmony 3 or less in Rival's Adventure Area to Retire."
+    }
+   ]
+  },
+  {
+   "number": "BP01-U01",
+   "copyKey": "BP01-U01",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "U",
+   "cost": 1,
+   "inspiration": 1,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle"
+   ],
+   "text": "[Farewell] Draw 1 card.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-U-001.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "farewell",
+     "text": "[Farewell] Draw 1 card."
+    }
+   ]
+  },
+  {
+   "number": "BP01-U02",
+   "copyKey": "BP01-U02",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "U",
+   "cost": 5,
+   "inspiration": 7,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-U-002.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-U03",
+   "copyKey": "BP01-U03",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "U",
+   "cost": 7,
+   "inspiration": 9,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy",
+    "Pet"
+   ],
+   "text": "While there is any ｢Pet｣ in your Adventure Area, this Character gets -1 Cost of Force of Harmony when played from Hand.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-U-003.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-U04",
+   "copyKey": "BP01-U04",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "U",
+   "cost": 5,
+   "inspiration": 7,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-U-004.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-U05",
+   "copyKey": "BP01-U05",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "U",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie"
+   ],
+   "text": "[Adventure] While there are 2 or more Items in your Retirement Area, this Character gets +2 Inspiration in Rival's turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-U-005.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] While there are 2 or more Items in your Retirement Area, this Character gets +2 Inspiration in Rival's turn."
+    }
+   ]
+  },
+  {
+   "number": "BP01-U06",
+   "copyKey": "BP01-U06",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "U",
+   "cost": 5,
+   "inspiration": 7,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-U-006.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-U07",
+   "copyKey": "BP01-U07",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "U",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Earth Pony",
+    "Applejack",
+    "Apple Bloom"
+   ],
+   "text": "[Appear] If there is any ｢Apple Bloom｣ in your Adventure Area, draw 1 card.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-U-007.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] If there is any ｢Apple Bloom｣ in your Adventure Area, draw 1 card."
+    }
+   ]
+  },
+  {
+   "number": "BP01-U08",
+   "copyKey": "BP01-U08",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "U",
+   "cost": 2,
+   "inspiration": 4,
+   "keywords": [
+    "Earth Pony",
+    "Applejack"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-U-008.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-U09",
+   "copyKey": "BP01-U09",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "U",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash"
+   ],
+   "text": "[Adventure] While there is no other Character in your Adventure Area, this Character gets +2 Inspiration.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-U-009.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] While there is no other Character in your Adventure Area, this Character gets +2 Inspiration."
+    }
+   ]
+  },
+  {
+   "number": "BP01-U10",
+   "copyKey": "BP01-U10",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "U",
+   "cost": 2,
+   "inspiration": 4,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-U-010.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-U11",
+   "copyKey": "BP01-U11",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "U",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Unicorn",
+    "Rarity",
+    "Opal"
+   ],
+   "text": "[Appear] Choose 1 ｢Opal｣ in your Adventure Area, it gets +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-U-011.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Choose 1 ｢Opal｣ in your Adventure Area, it gets +2 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP01-U12",
+   "copyKey": "BP01-U12",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "U",
+   "cost": 1,
+   "inspiration": 2,
+   "keywords": [
+    "Unicorn",
+    "Rarity"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-U-012.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP01-U13",
+   "copyKey": "BP01-U13",
+   "name": "Spike",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "U",
+   "cost": 1,
+   "inspiration": 1,
+   "keywords": [
+    "Dragon",
+    "Spike"
+   ],
+   "text": "[Appear] Discard 1 card, draw 1 card.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-U-013.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Discard 1 card, draw 1 card."
+    }
+   ]
+  },
+  {
+   "number": "BP01-U14",
+   "copyKey": "BP01-U14",
+   "name": "Spike",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "U",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Dragon",
+    "Spike"
+   ],
+   "text": "[Farewell] Draw 1 card, discard 1 card.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-U-014.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "farewell",
+     "text": "[Farewell] Draw 1 card, discard 1 card."
+    }
+   ]
+  },
+  {
+   "number": "BP01-U15",
+   "copyKey": "BP01-U15",
+   "name": "Apple Bloom",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "U",
+   "cost": 1,
+   "inspiration": 1,
+   "keywords": [
+    "Earth Pony",
+    "Apple Bloom",
+    "Sweetie Belle",
+    "Scootaloo"
+   ],
+   "text": "[Adventure] While there is any ｢Sweetie Belle｣ or ｢Scootaloo｣ in your Adventure Area, this Character gets +2 Inspiration in your turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-U-015.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] While there is any ｢Sweetie Belle｣ or ｢Scootaloo｣ in your Adventure Area, this Character gets +2 Inspiration in your turn."
+    }
+   ]
+  },
+  {
+   "number": "BP01-U16",
+   "copyKey": "BP01-U16",
+   "name": "Sweetie Belle",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "U",
+   "cost": 1,
+   "inspiration": 1,
+   "keywords": [
+    "Unicorn",
+    "Apple Bloom",
+    "Sweetie Belle",
+    "Scootaloo"
+   ],
+   "text": "[Adventure] While there is any ｢Apple Bloom｣ or ｢Scootaloo｣ in your Adventure Area, this Character gets +2 Inspiration in your turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-U-016.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] While there is any ｢Apple Bloom｣ or ｢Scootaloo｣ in your Adventure Area, this Character gets +2 Inspiration in your turn."
+    }
+   ]
+  },
+  {
+   "number": "BP01-U17",
+   "copyKey": "BP01-U17",
+   "name": "Scootaloo",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "U",
+   "cost": 1,
+   "inspiration": 1,
+   "keywords": [
+    "Pegasus",
+    "Apple Bloom",
+    "Sweetie Belle",
+    "Scootaloo"
+   ],
+   "text": "[Adventure] While there is any ｢Apple Bloom｣ or ｢Sweetie Belle｣ in your Adventure Area, this Character gets +2 Inspiration in your turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-U-017.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] While there is any ｢Apple Bloom｣ or ｢Sweetie Belle｣ in your Adventure Area, this Character gets +2 Inspiration in your turn."
+    }
+   ]
+  },
+  {
+   "number": "BP01-U18",
+   "copyKey": "BP01-U18",
+   "name": "Trixie",
+   "type": "character",
+   "set": "BP01",
+   "rarity": "U",
+   "cost": 2,
+   "inspiration": 4,
+   "keywords": [
+    "Unicorn",
+    "Trixie"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-U-018.webp",
+   "status": "released"
+  },
+  {
+   "number": "SD01-ER07",
+   "copyKey": "SD01-ER07",
+   "name": "Canterlot Tower",
+   "type": "scene",
+   "set": "BP01",
+   "rarity": "ER",
+   "keywords": [
+    "Twilight Sparkle"
+   ],
+   "text": "Your [Twilight Sparkle] gets +1 Inspiration until the end of this Contract.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-ER-007.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Twilight Sparkle] gets +1 Inspiration until the end of this Contract."
+    }
+   ]
+  },
+  {
+   "number": "SD01-ER08",
+   "copyKey": "SD01-ER08",
+   "name": "Ponyville Suburb",
+   "type": "scene",
+   "set": "BP01",
+   "rarity": "ER",
+   "keywords": [
+    "Fluttershy"
+   ],
+   "text": "Your [Fluttershy] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-ER-008.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Fluttershy] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "SD01-ER09",
+   "copyKey": "SD01-ER09",
+   "name": "Ponyville Street",
+   "type": "scene",
+   "set": "BP01",
+   "rarity": "ER",
+   "keywords": [
+    "Pinkie Pie"
+   ],
+   "text": "Your [Pinkie Pie] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-ER-009.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Pinkie Pie] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "SD01-ER10",
+   "copyKey": "SD01-ER10",
+   "name": "Road at Sweet Apple Acres",
+   "type": "scene",
+   "set": "BP01",
+   "rarity": "ER",
+   "keywords": [
+    "Applejack"
+   ],
+   "text": "Your [Applejack] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-ER-010.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Applejack] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "SD01-ER11",
+   "copyKey": "SD01-ER11",
+   "name": "Stairs of Cloudsdale",
+   "type": "scene",
+   "set": "BP01",
+   "rarity": "ER",
+   "keywords": [
+    "Rainbow Dash"
+   ],
+   "text": "Your [Rainbow Dash] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-ER-011.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Rainbow Dash] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "SD01-ER12",
+   "copyKey": "SD01-ER12",
+   "name": "Manehattan Streets",
+   "type": "scene",
+   "set": "BP01",
+   "rarity": "ER",
+   "keywords": [
+    "Rarity"
+   ],
+   "text": "Your [Rarity] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP01/BP01-ER-012.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Rarity] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  }
+ ]
+}

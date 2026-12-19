@@ -37,6 +37,8 @@ function row(html: string, label: string): string | undefined {
 
 export interface WikiCard {
   url: string;
+  /** The page returned 404; PonyRec's link is stale. */
+  missing?: boolean;
   revision?: number;
   ability?: string;
   cost?: string;
@@ -67,7 +69,12 @@ if (process.argv[1]?.endsWith('crawl-wiki.ts')) {
   for (const t of todo.slice(0, limit)) {
     const r = await cached(`.cache/wiki/${t.number}.json`, async () => {
       await sleep(DELAY_MS);
-      return parseWikiPage(t.url, await politeFetch(t.url));
+      try {
+        return parseWikiPage(t.url, await politeFetch(t.url));
+      } catch (e) {
+        if (String(e).includes('Error: 404')) return { url: t.url, missing: true } as WikiCard;
+        throw e;
+      }
     });
     done++;
     if (!r.fromCache || done % 50 === 0)

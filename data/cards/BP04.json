@@ -1,0 +1,4204 @@
+{
+ "set": "BP04",
+ "cards": [
+  {
+   "number": "※BP04-CR01",
+   "copyKey": "BP04-CR01",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "※CR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle",
+    "Hearth's Warming Eve"
+   ],
+   "text": "[Open Gift][Adventure][Tap] Open 1 Present in your Adventure Area.\n[Give Gift][Appear] Place 1 Twilight's Gift on each Character in your Adventure Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xCR01.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP04-CR01JP",
+   "copyKey": "BP04-CR01",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "※CR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle",
+    "Hearth's Warming Eve"
+   ],
+   "text": "Unwrap Present [Adventure][Tap] Unwrap 1 Present in your Adventure Area.\nDeliver Present [Appear] Place 1 [Twilight Sparkle's Present] on each Character in your Adventure Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xCR01JP.webp",
+   "status": "released",
+   "variant": "art"
+  },
+  {
+   "number": "※BP04-CR01P",
+   "copyKey": "BP04-CR01",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "※CR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle",
+    "Hearth's Warming Eve"
+   ],
+   "text": "Unwrap Present [Adventure][Tap] Unwrap 1 Present in your Adventure Area.\nDeliver Present [Appear] Place 1 [Twilight Sparkle's Present] on each Character in your Adventure Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xCR01P.webp",
+   "status": "released",
+   "variant": "art"
+  },
+  {
+   "number": "※BP04-CR01P2",
+   "copyKey": "BP04-CR01",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "※CR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle",
+    "Hearth's Warming Eve"
+   ],
+   "text": "Unwrap Present [Adventure][Tap] Unwrap 1 Present in your Adventure Area.\nDeliver Present [Appear] Place 1 [Twilight Sparkle's Present] on each Character in your Adventure Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xCR01P2.webp",
+   "status": "released",
+   "variant": "art"
+  },
+  {
+   "number": "※BP04-CR01P3",
+   "copyKey": "BP04-CR01",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "※CR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle",
+    "Hearth's Warming Eve"
+   ],
+   "text": "Unwrap Present [Adventure][Tap] Unwrap 1 Present in your Adventure Area.\nDeliver Present [Appear] Place 1 [Twilight Sparkle's Present] on each Character in your Adventure Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xCR01P3.webp",
+   "status": "released",
+   "variant": "art"
+  },
+  {
+   "number": "※BP04-CR02",
+   "copyKey": "BP04-CR02",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "※CR",
+   "cost": 6,
+   "inspiration": 7,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy",
+    "Hearth's Warming Eve"
+   ],
+   "text": "[Adventure] Whenever a Gift is opened, this Character gets +1 Inspiration until the end of turn.\n[Give Gift][Adventure] Whenever you play a Character from your Hand to the Adventure Area, place 1 Fluttershy's Gift on that Character.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xCR02.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] Whenever a Gift is opened, this Character gets +1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "※BP04-CR02JP",
+   "copyKey": "BP04-CR02",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "※CR",
+   "cost": 6,
+   "inspiration": 7,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy",
+    "Hearth's Warming Eve"
+   ],
+   "text": "[Adventure] Whenever a Present is opened, this Character gets +1 Inspiration until the end of turn.\nDeliver Present [Adventure] Whenever you play a Character from Hand to the Adventure Area, place 1 [Fluttershy's Present] on that Character.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xCR02JP.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] Whenever a Present is opened, this Character gets +1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "※BP04-CR02P",
+   "copyKey": "BP04-CR02",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "※CR",
+   "cost": 6,
+   "inspiration": 7,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy",
+    "Hearth's Warming Eve"
+   ],
+   "text": "[Adventure] Whenever a Present is opened, this Character gets +1 Inspiration until the end of turn.\nDeliver Present [Adventure] Whenever you play a Character from Hand to the Adventure Area, place 1 [Fluttershy's Present] on that Character.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xCR02P.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] Whenever a Present is opened, this Character gets +1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "※BP04-CR02P3",
+   "copyKey": "BP04-CR02",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "※CR",
+   "cost": 6,
+   "inspiration": 7,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy",
+    "Hearth's Warming Eve"
+   ],
+   "text": "[Adventure] Whenever a Present is opened, this Character gets +1 Inspiration until the end of turn.\nDeliver Present [Adventure] Whenever you play a Character from Hand to the Adventure Area, place 1 [Fluttershy's Present] on that Character.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xCR02P3.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] Whenever a Present is opened, this Character gets +1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "※BP04-CR03",
+   "copyKey": "BP04-CR03",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "※CR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie",
+    "Hearth's Warming Eve"
+   ],
+   "text": "[Adventure] When this Character opens a Gift, it gets +2 Inspiration until the end of turn.\n[Give Gift][Adventure] Whenever you adorn a Character with an Item from your Hand, place 1 Pinkie Pie's Gift on that Character.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xCR03.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] When this Character opens a Gift, it gets +2 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "※BP04-CR03JP",
+   "copyKey": "BP04-CR03",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "※CR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie",
+    "Hearth's Warming Eve"
+   ],
+   "text": "[Adventure] When this Character opens a Present, it gets +1 Inspiration until the end of turn.\nDeliver Present [Adventure] Whenever you adorn a Character with Item from your Hand, place 1 [Pinkie Pie's Present] on that Character.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xCR03JP.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] When this Character opens a Present, it gets +1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "※BP04-CR03P",
+   "copyKey": "BP04-CR03",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "※CR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie",
+    "Hearth's Warming Eve"
+   ],
+   "text": "[Adventure] When this Character opens a Present, it gets +1 Inspiration until the end of turn.\nDeliver Present [Adventure] Whenever you adorn a Character with Item from your Hand, place 1 [Pinkie Pie's Present] on that Character.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xCR03P.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] When this Character opens a Present, it gets +1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "※BP04-CR03P2",
+   "copyKey": "BP04-CR03",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "※CR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie",
+    "Hearth's Warming Eve"
+   ],
+   "text": "[Adventure] When this Character opens a Present, it gets +1 Inspiration until the end of turn.\nDeliver Present [Adventure] Whenever you adorn a Character with Item from your Hand, place 1 [Pinkie Pie's Present] on that Character.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xCR03P2.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] When this Character opens a Present, it gets +1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "※BP04-CR03P3",
+   "copyKey": "BP04-CR03",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "※CR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie",
+    "Hearth's Warming Eve"
+   ],
+   "text": "[Adventure] When this Character opens a Present, it gets +1 Inspiration until the end of turn.\nDeliver Present [Adventure] Whenever you adorn a Character with Item from your Hand, place 1 [Pinkie Pie's Present] on that Character.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xCR03P3.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] When this Character opens a Present, it gets +1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "※BP04-CR04",
+   "copyKey": "BP04-CR04",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "※CR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Earth Pony",
+    "Applejack",
+    "Hearth's Warming Eve"
+   ],
+   "text": "[Adventure] Whenever you untap a Scene card from an effect, this Character gets +1 Inspiration until the end of turn.\n[Give Gift][Appear] Place 1 Applejack's Gift on 1 Character in your Adventure Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xCR04.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] Whenever you untap a Scene card from an effect, this Character gets +1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "※BP04-CR04JP",
+   "copyKey": "BP04-CR04",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "※CR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Earth Pony",
+    "Applejack",
+    "Hearth's Warming Eve"
+   ],
+   "text": "[Adventure] Whenever you untap a Scene card due to a card's effect, this Character gets +1 Inspiration until the end of turn.\nDeliver Present [Adventure][Tap 1 Scene] Place 1 [Applejack's Present] on 1 Character in your Adventure Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xCR04JP.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] Whenever you untap a Scene card due to a card's effect, this Character gets +1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "※BP04-CR04P",
+   "copyKey": "BP04-CR04",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "※CR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Earth Pony",
+    "Applejack",
+    "Hearth's Warming Eve"
+   ],
+   "text": "[Adventure] Whenever you untap a Scene card due to a card's effect, this Character gets +1 Inspiration until the end of turn.\nDeliver Present [Adventure][Tap 1 Scene] Place 1 [Applejack's Present] on 1 Character in your Adventure Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xCR04P.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] Whenever you untap a Scene card due to a card's effect, this Character gets +1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "※BP04-CR04P3",
+   "copyKey": "BP04-CR04",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "※CR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Earth Pony",
+    "Applejack",
+    "Hearth's Warming Eve"
+   ],
+   "text": "[Adventure] Whenever you untap a Scene card due to a card's effect, this Character gets +1 Inspiration until the end of turn.\nDeliver Present [Adventure][Tap 1 Scene] Place 1 [Applejack's Present] on 1 Character in your Adventure Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xCR04P3.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] Whenever you untap a Scene card due to a card's effect, this Character gets +1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "※BP04-CR05",
+   "copyKey": "BP04-CR05",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "※CR",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash",
+    "Hearth's Warming Eve"
+   ],
+   "text": "[Adventure] When this Character opens a Gift, it gets +2 Inspiration until the end of turn.\n[Adventure][Tap] Swap positions with 1 Character in your Adventure Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xCR05.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] When this Character opens a Gift, it gets +2 Inspiration until the end of turn."
+    },
+    {
+     "trigger": "activated",
+     "text": "[Adventure][Tap] Swap positions with 1 Character in your Adventure Area."
+    }
+   ]
+  },
+  {
+   "number": "※BP04-CR05JP",
+   "copyKey": "BP04-CR05",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "※CR",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash",
+    "Hearth's Warming Eve"
+   ],
+   "text": "[Adventure] When this Character unwraps a Present, it gets +2 Inspiration until the end of turn.\n[Adventure][Tap] Swap positions with 1 Character in your Adventure Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xCR05JP.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] When this Character unwraps a Present, it gets +2 Inspiration until the end of turn."
+    },
+    {
+     "trigger": "activated",
+     "text": "[Adventure][Tap] Swap positions with 1 Character in your Adventure Area."
+    }
+   ]
+  },
+  {
+   "number": "※BP04-CR05P",
+   "copyKey": "BP04-CR05",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "※CR",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash",
+    "Hearth's Warming Eve"
+   ],
+   "text": "[Adventure] When this Character unwraps a Present, it gets +2 Inspiration until the end of turn.\n[Adventure][Tap] Swap positions with 1 Character in your Adventure Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xCR05P.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] When this Character unwraps a Present, it gets +2 Inspiration until the end of turn."
+    },
+    {
+     "trigger": "activated",
+     "text": "[Adventure][Tap] Swap positions with 1 Character in your Adventure Area."
+    }
+   ]
+  },
+  {
+   "number": "※BP04-CR05P3",
+   "copyKey": "BP04-CR05",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "※CR",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash",
+    "Hearth's Warming Eve"
+   ],
+   "text": "[Adventure] When this Character unwraps a Present, it gets +2 Inspiration until the end of turn.\n[Adventure][Tap] Swap positions with 1 Character in your Adventure Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xCR05P3.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] When this Character unwraps a Present, it gets +2 Inspiration until the end of turn."
+    },
+    {
+     "trigger": "activated",
+     "text": "[Adventure][Tap] Swap positions with 1 Character in your Adventure Area."
+    }
+   ]
+  },
+  {
+   "number": "※BP04-CR06",
+   "copyKey": "BP04-CR06",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "※CR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Unicorn",
+    "Rarity",
+    "Hearth's Warming Eve"
+   ],
+   "text": "[Appear] Send the top 2 cards of your Deck to the Retirement Area, return 1 ｢Hearth's Warming｣ Character from your Retirement Area to your Hand.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xCR06.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Send the top 2 cards of your Deck to the Retirement Area, return 1 ｢Hearth's Warming｣ Character from your Retirement Area to your Hand."
+    }
+   ]
+  },
+  {
+   "number": "※BP04-CR06JP",
+   "copyKey": "BP04-CR06",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "※CR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Unicorn",
+    "Rarity",
+    "Hearth's Warming Eve"
+   ],
+   "text": "[Appear] Reveal the top 2 cards of the Deck, send them to the Retirement Area, choose 1 ｢Hearth's Warming｣ in your Retirement Area, move it to Hand.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xCR06JP.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Reveal the top 2 cards of the Deck, send them to the Retirement Area, choose 1 ｢Hearth's Warming｣ in your Retirement Area, move it to Hand."
+    }
+   ]
+  },
+  {
+   "number": "※BP04-CR06P",
+   "copyKey": "BP04-CR06",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "※CR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Unicorn",
+    "Rarity",
+    "Hearth's Warming Eve"
+   ],
+   "text": "[Appear] Reveal the top 2 cards of the Deck, send them to the Retirement Area, choose 1 ｢Hearth's Warming｣ in your Retirement Area, move it to Hand.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xCR06P.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Reveal the top 2 cards of the Deck, send them to the Retirement Area, choose 1 ｢Hearth's Warming｣ in your Retirement Area, move it to Hand."
+    }
+   ]
+  },
+  {
+   "number": "※BP04-CR06P2",
+   "copyKey": "BP04-CR06",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "※CR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Unicorn",
+    "Rarity",
+    "Hearth's Warming Eve"
+   ],
+   "text": "[Appear] Reveal the top 2 cards of the Deck, send them to the Retirement Area, choose 1 ｢Hearth's Warming｣ in your Retirement Area, move it to Hand.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xCR06P2.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Reveal the top 2 cards of the Deck, send them to the Retirement Area, choose 1 ｢Hearth's Warming｣ in your Retirement Area, move it to Hand."
+    }
+   ]
+  },
+  {
+   "number": "※BP04-CR06P3",
+   "copyKey": "BP04-CR06",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "※CR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Unicorn",
+    "Rarity",
+    "Hearth's Warming Eve"
+   ],
+   "text": "[Appear] Reveal the top 2 cards of the Deck, send them to the Retirement Area, choose 1 ｢Hearth's Warming｣ in your Retirement Area, move it to Hand.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xCR06P3.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Reveal the top 2 cards of the Deck, send them to the Retirement Area, choose 1 ｢Hearth's Warming｣ in your Retirement Area, move it to Hand."
+    }
+   ]
+  },
+  {
+   "number": "※BP04-CR07",
+   "copyKey": "BP04-CR07",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "※CR",
+   "cost": 6,
+   "inspiration": 7,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle",
+    "Hearth's Warming Eve"
+   ],
+   "text": "[Give Gift][Appear] Choose 1 Character in your Adventure Area to get 1 Twilight's Gift and +3 Inspiration until the end of turn.\n[Give Gift][Pre-plan] Choose 1 Character in your Adventure Area to get 1 Twilight's Gift and +3 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xCR07.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP04-CR08",
+   "copyKey": "BP04-CR08",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "※CR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy",
+    "Hearth's Warming Eve"
+   ],
+   "text": "[Open Gift][Adventure][Tap] Discard 1 card, choose 1 Character in your Adventure Area to open 1 Gift it has and to get +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xCR08.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP04-CR09",
+   "copyKey": "BP04-CR09",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "※CR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie",
+    "Hearth's Warming Eve"
+   ],
+   "text": "[Give Gift][Farewell] Give a Gift this Character has to another Character in your Adventure Area, that Character gets +1 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xCR09.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP04-CR10",
+   "copyKey": "BP04-CR10",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "※CR",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Earth Pony",
+    "Applejack",
+    "Hearth's Warming Eve"
+   ],
+   "text": "[Give Gift][Appear] Choose 1 Character in Rival's Adventure Area without a Gift to get 1 Applejack's Gift, then untap 1 of your Scenes.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xCR10.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP04-CR11",
+   "copyKey": "BP04-CR11",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "※CR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash",
+    "Hearth's Warming Eve"
+   ],
+   "text": "[Open Gift][Adventure][Tap] If there is an empty Adventure Area, get +3 Inspiration until the end of turn and open 1 Gift this Character has.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xCR11.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP04-CR12",
+   "copyKey": "BP04-CR12",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "※CR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Unicorn",
+    "Rarity",
+    "Hearth's Warming Eve"
+   ],
+   "text": "[Adventure] When this Character's Inspiration is reduced by Rival's card effect, it gets +1 Inspiration until the end of turn.\n[Give Gift][Appear] Place 1 Rarity's Gift on each Character in your Adventure Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xCR12.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] When this Character's Inspiration is reduced by Rival's card effect, it gets +1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "※BP04-ER01D",
+   "copyKey": "BP04-ER01",
+   "name": "Hearth's Warming Eve Show Stage",
+   "type": "scene",
+   "set": "BP04",
+   "rarity": "※ER",
+   "keywords": [
+    "Hearth's Warming Eve"
+   ],
+   "text": "Your [Hearth's Warming Eve] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xER01D.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Hearth's Warming Eve] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "※BP04-ER01N",
+   "copyKey": "BP04-ER01",
+   "name": "Hearth's Warming Eve Show Stage",
+   "type": "scene",
+   "set": "BP04",
+   "rarity": "※ER",
+   "keywords": [
+    "Hearth's Warming Eve"
+   ],
+   "text": "Your [Hearth's Warming Eve] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xER01N.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Hearth's Warming Eve] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "※BP04-ER02D",
+   "copyKey": "BP04-ER02",
+   "name": "Hearth's Warming Eve Show Backstage",
+   "type": "scene",
+   "set": "BP04",
+   "rarity": "※ER",
+   "keywords": [
+    "Hearth's Warming Eve"
+   ],
+   "text": "Your [Hearth's Warming Eve] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xER02D.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Hearth's Warming Eve] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "※BP04-ER02N",
+   "copyKey": "BP04-ER02",
+   "name": "Hearth's Warming Eve Show Backstage",
+   "type": "scene",
+   "set": "BP04",
+   "rarity": "※ER",
+   "keywords": [
+    "Hearth's Warming Eve"
+   ],
+   "text": "Your [Hearth's Warming Eve] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xER02N.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Hearth's Warming Eve] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "※BP04-ER03D",
+   "copyKey": "BP04-ER03",
+   "name": "Unicorns' Hearth's Warming Eve Present",
+   "type": "scene",
+   "set": "BP04",
+   "rarity": "※ER",
+   "keywords": [
+    "Hearth's Warming Eve"
+   ],
+   "text": "You can turn down this Scene in your Main Phase to use the {Explore} effect. {Deliver Present} {Explore} Choose 1 Character in your Adventure Area, it gets +1 Inspiration until the end of turn, put 1 <Twilight Sparkle's Present> or <Rarity's Present> on it.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xER03D.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "You can turn down this Scene in your Main Phase to use the {Explore} effect. {Deliver Present} {Explore} Choose 1 Character in your Adventure Area, it gets +1 Inspiration until the end of turn, put 1 <Twilight Sparkle's Present> or <Rarity's Present> on it."
+    }
+   ]
+  },
+  {
+   "number": "※BP04-ER03N",
+   "copyKey": "BP04-ER03",
+   "name": "Unicorns' Hearth's Warming Eve Present",
+   "type": "scene",
+   "set": "BP04",
+   "rarity": "※ER",
+   "keywords": [
+    "Hearth's Warming Eve"
+   ],
+   "text": "You can turn down this Scene in your Main Phase to use the {Explore} effect. {Deliver Present} {Explore} Choose 1 Character in your Adventure Area, it gets +1 Inspiration until the end of turn, put 1 <Twilight Sparkle's Present> or <Rarity's Present> on it.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xER03N.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "You can turn down this Scene in your Main Phase to use the {Explore} effect. {Deliver Present} {Explore} Choose 1 Character in your Adventure Area, it gets +1 Inspiration until the end of turn, put 1 <Twilight Sparkle's Present> or <Rarity's Present> on it."
+    }
+   ]
+  },
+  {
+   "number": "※BP04-ER04D",
+   "copyKey": "BP04-ER04",
+   "name": "Earth Ponies' Hearth's Warming Eve Present",
+   "type": "scene",
+   "set": "BP04",
+   "rarity": "※ER",
+   "keywords": [
+    "Hearth's Warming Eve"
+   ],
+   "text": "You can turn down this Scene in your Main Phase to use the {Explore} effect. {Deliver Present} {Explore} Choose 1 Character in your Adventure Area, it gets +1 Inspiration until the end of turn, put 1 <Pinkie Pie's Present> or <Applejack's Present> on it.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xER04D.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "You can turn down this Scene in your Main Phase to use the {Explore} effect. {Deliver Present} {Explore} Choose 1 Character in your Adventure Area, it gets +1 Inspiration until the end of turn, put 1 <Pinkie Pie's Present> or <Applejack's Present> on it."
+    }
+   ]
+  },
+  {
+   "number": "※BP04-ER04N",
+   "copyKey": "BP04-ER04",
+   "name": "Earth Ponies' Hearth's Warming Eve Present",
+   "type": "scene",
+   "set": "BP04",
+   "rarity": "※ER",
+   "keywords": [
+    "Hearth's Warming Eve"
+   ],
+   "text": "You can turn down this Scene in your Main Phase to use the {Explore} effect. {Deliver Present} {Explore} Choose 1 Character in your Adventure Area, it gets +1 Inspiration until the end of turn, put 1 <Pinkie Pie's Present> or <Applejack's Present> on it.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xER04N.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "You can turn down this Scene in your Main Phase to use the {Explore} effect. {Deliver Present} {Explore} Choose 1 Character in your Adventure Area, it gets +1 Inspiration until the end of turn, put 1 <Pinkie Pie's Present> or <Applejack's Present> on it."
+    }
+   ]
+  },
+  {
+   "number": "※BP04-ER05D",
+   "copyKey": "BP04-ER05",
+   "name": "Pegasi's Hearth's Warming Eve Present",
+   "type": "scene",
+   "set": "BP04",
+   "rarity": "※ER",
+   "keywords": [
+    "Hearth's Warming Eve"
+   ],
+   "text": "You can turn down this Scene in your Main Phase to use the {Explore} effect. {Deliver Present} {Explore} Choose 1 Character in your Adventure Area, it gets +1 Inspiration until the end of turn, put 1 <Fluttershy's Present> or <Rainbow Dash's Present> on it.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xER05D.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "You can turn down this Scene in your Main Phase to use the {Explore} effect. {Deliver Present} {Explore} Choose 1 Character in your Adventure Area, it gets +1 Inspiration until the end of turn, put 1 <Fluttershy's Present> or <Rainbow Dash's Present> on it."
+    }
+   ]
+  },
+  {
+   "number": "※BP04-ER05N",
+   "copyKey": "BP04-ER05",
+   "name": "Pegasi's Hearth's Warming Eve Present",
+   "type": "scene",
+   "set": "BP04",
+   "rarity": "※ER",
+   "keywords": [
+    "Hearth's Warming Eve"
+   ],
+   "text": "You can turn down this Scene in your Main Phase to use the {Explore} effect. {Deliver Present} {Explore} Choose 1 Character in your Adventure Area, it gets +1 Inspiration until the end of turn, put 1 <Fluttershy's Present> or <Rainbow Dash's Present> on it.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xER05N.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "You can turn down this Scene in your Main Phase to use the {Explore} effect. {Deliver Present} {Explore} Choose 1 Character in your Adventure Area, it gets +1 Inspiration until the end of turn, put 1 <Fluttershy's Present> or <Rainbow Dash's Present> on it."
+    }
+   ]
+  },
+  {
+   "number": "※BP04-ER06D",
+   "copyKey": "BP04-ER06",
+   "name": "Unwrap the Hearth's Warming Eve Present",
+   "type": "scene",
+   "set": "BP04",
+   "rarity": "※ER",
+   "keywords": [
+    "Hearth's Warming Eve"
+   ],
+   "text": "You can turn down this Scene in your Main Phase to use the {Explore} effect. {Unwrap Present} {Explore} Choose 1 Character that has a Present in your Adventure Area, it gets +1 Inspiration until the end of turn, choose 1 Present on this Character, Unwrap it. (Trigger the Present's effect, then Remove it.)",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xER06D.webp",
+   "status": "released",
+   "variant": "art",
+   "errata": "\"Has had\" now reads \"has\": only a Character that currently has a Present counts.",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "You can turn down this Scene in your Main Phase to use the {Explore} effect. {Unwrap Present} {Explore} Choose 1 Character that has a Present in your Adventure Area, it gets +1 Inspiration until the end of turn, choose 1 Present on this Character, Unwrap it. (Trigger the Present's effect, then Remove it.)"
+    }
+   ]
+  },
+  {
+   "number": "※BP04-ER06N",
+   "copyKey": "BP04-ER06",
+   "name": "Unwrap the Hearth's Warming Eve Present",
+   "type": "scene",
+   "set": "BP04",
+   "rarity": "※ER",
+   "keywords": [
+    "Hearth's Warming Eve"
+   ],
+   "text": "You can turn down this Scene in your Main Phase to use the {Explore} effect. {Unwrap Present} {Explore} Choose 1 Character that has a Present in your Adventure Area, it gets +1 Inspiration until the end of turn, choose 1 Present on this Character, Unwrap it. (Trigger the Present's effect, then Remove it.)",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xER06N.webp",
+   "status": "released",
+   "variant": "art",
+   "errata": "\"Has had\" now reads \"has\": only a Character that currently has a Present counts.",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "You can turn down this Scene in your Main Phase to use the {Explore} effect. {Unwrap Present} {Explore} Choose 1 Character that has a Present in your Adventure Area, it gets +1 Inspiration until the end of turn, choose 1 Present on this Character, Unwrap it. (Trigger the Present's effect, then Remove it.)"
+    }
+   ]
+  },
+  {
+   "number": "※BP04-GR07",
+   "copyKey": "BP04-GR07",
+   "name": "Star Swirl the Bearded",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "※GR",
+   "cost": 1,
+   "inspiration": 2,
+   "keywords": [
+    "Unicorn",
+    "Star Swirl the Bearded"
+   ],
+   "text": "[Adventure] Whenever an Event is returned from the Retirement Area to your Hand, choose 1 Character to get +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xGR07.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] Whenever an Event is returned from the Retirement Area to your Hand, choose 1 Character to get +2 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "※BP04-GR08",
+   "copyKey": "BP04-GR08",
+   "name": "Mistmane",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "※GR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Unicorn",
+    "Mistmane"
+   ],
+   "text": "[Adventure][Tap] Choose 1 Character to get +2 Inspiration while this Character gets -2 Inspiration, until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xGR08.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "activated",
+     "text": "[Adventure][Tap] Choose 1 Character to get +2 Inspiration while this Character gets -2 Inspiration, until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "※BP04-GR09",
+   "copyKey": "BP04-GR09",
+   "name": "Rockhoof",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "※GR",
+   "cost": 6,
+   "inspiration": 4,
+   "keywords": [
+    "Earth Pony",
+    "Rockhoof"
+   ],
+   "text": "[Adventure] While this Character is adorned with an Item, it gets +5 Inspiration.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xGR09.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] While this Character is adorned with an Item, it gets +5 Inspiration."
+    }
+   ]
+  },
+  {
+   "number": "※BP04-GR10",
+   "copyKey": "BP04-GR10",
+   "name": "Flash Magnus",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "※GR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Pegasus",
+    "Flash Magnus"
+   ],
+   "text": "[Adventure] Whenever this Character moves, draw 1 card.\n[Adventure][Tap] Swap positions with another Character.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xGR10.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] Whenever this Character moves, draw 1 card."
+    },
+    {
+     "trigger": "activated",
+     "text": "[Adventure][Tap] Swap positions with another Character."
+    }
+   ]
+  },
+  {
+   "number": "※BP04-GR11",
+   "copyKey": "BP04-GR11",
+   "name": "Somnambula",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "※GR",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Pegasus",
+    "Somnambula"
+   ],
+   "text": "[Adventure][Tap] Look at 1 of your Rival's cards in Hand, if you discard the same type of card[card type or keyword?][immediate choice or result of card effect?], this Character gets +4 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xGR11.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "activated",
+     "text": "[Adventure][Tap] Look at 1 of your Rival's cards in Hand, if you discard the same type of card[card type or keyword?][immediate choice or result of card effect?], this Character gets +4 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "※BP04-GR12",
+   "copyKey": "BP04-GR12",
+   "name": "Mage Meadowbrook",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "※GR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Earth Pony",
+    "Mage Meadowbrook"
+   ],
+   "text": "[Adventure] Whenever your[this or any?] Character would leave the Adventure Area due to Contact, return it to your Hand instead.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xGR12.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] Whenever your[this or any?] Character would leave the Adventure Area due to Contact, return it to your Hand instead."
+    }
+   ]
+  },
+  {
+   "number": "※BP04-RR01",
+   "copyKey": "BP04-RR01",
+   "name": "Twilight Sparkle",
+   "type": "main_character",
+   "set": "BP04",
+   "rarity": "※RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xRR01.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP04-RR02",
+   "copyKey": "BP04-RR02",
+   "name": "Fluttershy",
+   "type": "main_character",
+   "set": "BP04",
+   "rarity": "※RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xRR02.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP04-RR03",
+   "copyKey": "BP04-RR03",
+   "name": "Pinkie Pie",
+   "type": "main_character",
+   "set": "BP04",
+   "rarity": "※RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xRR03.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP04-RR04",
+   "copyKey": "BP04-RR04",
+   "name": "Applejack",
+   "type": "main_character",
+   "set": "BP04",
+   "rarity": "※RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xRR04.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP04-RR05",
+   "copyKey": "BP04-RR05",
+   "name": "Rainbow Dash",
+   "type": "main_character",
+   "set": "BP04",
+   "rarity": "※RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xRR05.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP04-RR06",
+   "copyKey": "BP04-RR06",
+   "name": "Rarity",
+   "type": "main_character",
+   "set": "BP04",
+   "rarity": "※RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xRR06.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP04-SPR02",
+   "copyKey": "BP04-SPR02",
+   "name": "Build a Snowpony",
+   "type": "event",
+   "set": "BP04",
+   "rarity": "※SPR",
+   "cost": 2,
+   "keywords": [],
+   "text": "Choose 1 Character that has a Present in your Adventure Area, it gets +3 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xSPR02.webp",
+   "status": "released",
+   "errata": "\"Has had\" now reads \"has\": only a Character that currently has a Present counts."
+  },
+  {
+   "number": "※BP04-SPR03",
+   "copyKey": "BP04-SPR03",
+   "name": "Hearth's Warming Doll",
+   "type": "event",
+   "set": "BP04",
+   "rarity": "※SPR",
+   "cost": 3,
+   "keywords": [],
+   "text": "Choose 1:\nFabric Doll: Choose 1 Character that has a Present in your Adventure Area, it gets +3 Inspiration until the end of turn.\nStone Doll: Choose 1 Character that has no Present in Rival's Adventure Area, it gets -3 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xSPR03.webp",
+   "status": "released",
+   "errata": "\"Has had\" now reads \"has\": only a Character that currently has a Present counts."
+  },
+  {
+   "number": "※BP04-SPR04",
+   "copyKey": "BP04-SPR04",
+   "name": "The Birth of Equestria",
+   "type": "event",
+   "set": "BP04",
+   "rarity": "※SPR",
+   "cost": 6,
+   "keywords": [
+    "Unicorn",
+    "Pegasus",
+    "Earth Pony"
+   ],
+   "text": "Only use when there are [Unicorn], [Pegasus] and [Earth Pony] in your Adventure Area at the same time. Each Character in your Adventure Area gets +6 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xSPR04.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP04-SPR06",
+   "copyKey": "BP04-SPR06",
+   "name": "Decorate the House",
+   "type": "event",
+   "set": "BP04",
+   "rarity": "※SPR",
+   "cost": 1,
+   "keywords": [
+    "Hearth's Warming Eve"
+   ],
+   "text": "Only use when there is any [Hearth's Warming Eve] in your Adventure Area.\nChoose 1 face-down Scene without \"Everyday\" Mark in your Scene Area, turn it up.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xSPR06.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP04-SPR09",
+   "copyKey": "BP04-SPR09",
+   "name": "Baking Lesson",
+   "type": "event",
+   "set": "BP04",
+   "rarity": "※SPR",
+   "cost": 1,
+   "keywords": [],
+   "text": "Draw 1 card, Rival can draw 1 card, if Rival does so, you draw 1 more card.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xSPR09.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP04-SPR11",
+   "copyKey": "BP04-SPR11",
+   "name": "Muted",
+   "type": "event",
+   "set": "BP04",
+   "rarity": "※SPR",
+   "cost": 5,
+   "keywords": [],
+   "text": "Characters in your and your Rival's Adventure Areas won't Retire in Contact this turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xSPR11.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP04-SPR17",
+   "copyKey": "BP04-SPR17",
+   "name": "Upside Down",
+   "type": "event",
+   "set": "BP04",
+   "rarity": "※SPR",
+   "cost": 1,
+   "keywords": [],
+   "text": "Choose 2 Characters in Rival's Adventure Area, they Switch Positions.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xSPR17.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP04-SPR25",
+   "copyKey": "BP04-SPR25",
+   "name": "Holder's Boulder",
+   "type": "item",
+   "set": "BP04",
+   "rarity": "※SPR",
+   "cost": 3,
+   "keywords": [
+    "Hearth's Warming Eve"
+   ],
+   "text": "Only Adorn [Hearth's Warming Eve].\nAdorned Character gains \"{Adventure} Each Character that has a Present in your Adventure Area gets +2 Inspiration.\"",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xSPR25.webp",
+   "status": "released",
+   "errata": "\"Has had\" now reads \"has\": only a Character that currently has a Present counts."
+  },
+  {
+   "number": "※BP04-SPR26",
+   "copyKey": "BP04-SPR26",
+   "name": "Alicorn Amulet",
+   "type": "item",
+   "set": "BP04",
+   "rarity": "※SPR",
+   "cost": 2,
+   "keywords": [
+    "Unicorn"
+   ],
+   "text": "Only Adorn [Unicorn].\nAdorned Character gains \"{Adventure} Each time you discard a card, this Character gets +1 Inspiration until the end of turn.\"",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xSPR26.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP04-SPR27",
+   "copyKey": "BP04-SPR27",
+   "name": "\"Magic Emblem\"",
+   "type": "item",
+   "set": "BP04",
+   "rarity": "※SPR",
+   "cost": 3,
+   "keywords": [],
+   "text": "Adorned Character gains \"{Adventure} Each time Rival discards a card, this Character gets +1 Inspiration until the end of turn.\"",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xSPR27.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP04-SPR28",
+   "copyKey": "BP04-SPR28",
+   "name": "Rarity's Tent",
+   "type": "item",
+   "set": "BP04",
+   "rarity": "※SPR",
+   "cost": 4,
+   "keywords": [
+    "Rarity"
+   ],
+   "text": "Only Adorn [Rarity].\nIf Adorned Character would Retire, move this Item to your Retirement Area, choose 1 Character in your Adventure Area, it gets +3 Inspiration until the end of turn instead.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-xSPR28.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-C01",
+   "copyKey": "BP04-C01",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "C",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle"
+   ],
+   "text": "[Appear] If there is 3 or more Event in your Retirement Area, choose 1 Character in your Adventure Area, it gets +3 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C01.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] If there is 3 or more Event in your Retirement Area, choose 1 Character in your Adventure Area, it gets +3 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP04-C02",
+   "copyKey": "BP04-C02",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "C",
+   "cost": 6,
+   "inspiration": 8,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle"
+   ],
+   "text": "(None)",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C02.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-C03",
+   "copyKey": "BP04-C03",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "C",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy"
+   ],
+   "text": "[Appear] The next ｢Pet｣ played this turn gets -2 Cost of Force of Harmony.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C03.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] The next ｢Pet｣ played this turn gets -2 Cost of Force of Harmony."
+    }
+   ]
+  },
+  {
+   "number": "BP04-C04",
+   "copyKey": "BP04-C04",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "C",
+   "cost": 5,
+   "inspiration": 7,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy"
+   ],
+   "text": "(None)",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C04.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-C05",
+   "copyKey": "BP04-C05",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "C",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie"
+   ],
+   "text": "[Adventure] Whenever you adorn an Item to a Character, this Character gets +1 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C05.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] Whenever you adorn an Item to a Character, this Character gets +1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP04-C06",
+   "copyKey": "BP04-C06",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "C",
+   "cost": 4,
+   "inspiration": 6,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie"
+   ],
+   "text": "(None)",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C06.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-C07",
+   "copyKey": "BP04-C07",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "C",
+   "cost": 3,
+   "inspiration": 3,
+   "keywords": [
+    "Earth Pony",
+    "Applejack"
+   ],
+   "text": "[Appear] Draw 1 card, untap 1 Scene.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C07.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Draw 1 card, untap 1 Scene."
+    }
+   ]
+  },
+  {
+   "number": "BP04-C08",
+   "copyKey": "BP04-C08",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "C",
+   "cost": 3,
+   "inspiration": 5,
+   "keywords": [
+    "Earth Pony",
+    "Applejack"
+   ],
+   "text": "(None)",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C08.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-C09",
+   "copyKey": "BP04-C09",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "C",
+   "cost": 5,
+   "inspiration": 7,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash"
+   ],
+   "text": "[Appear] Swap positions with 1 ｢Pegasus｣.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C09.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Swap positions with 1 ｢Pegasus｣."
+    }
+   ]
+  },
+  {
+   "number": "BP04-C10",
+   "copyKey": "BP04-C10",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "C",
+   "cost": 2,
+   "inspiration": 4,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash"
+   ],
+   "text": "(None)",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C10.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-C11",
+   "copyKey": "BP04-C11",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "C",
+   "cost": 1,
+   "inspiration": 2,
+   "keywords": [
+    "Unicorn",
+    "Rarity"
+   ],
+   "text": "[Pre-plan] Look at 1 of Rival's Plans.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C11.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "preplan",
+     "text": "[Pre-plan] Look at 1 of Rival's Plans."
+    }
+   ]
+  },
+  {
+   "number": "BP04-C12",
+   "copyKey": "BP04-C12",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "C",
+   "cost": 7,
+   "inspiration": 9,
+   "keywords": [
+    "Unicorn",
+    "Rarity"
+   ],
+   "text": "(None)",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C12.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-C13",
+   "copyKey": "BP04-C13",
+   "name": "Spike",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "C",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Dragon",
+    "Spike"
+   ],
+   "text": "[Appear] Discard 1 card, draw 1 card. If there are 3 or more ｢Twilight Sparkle｣ cards in your Retirement Area, draw another card.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C13.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Discard 1 card, draw 1 card. If there are 3 or more ｢Twilight Sparkle｣ cards in your Retirement Area, draw another card."
+    }
+   ]
+  },
+  {
+   "number": "BP04-C14",
+   "copyKey": "BP04-C14",
+   "name": "Apple Bloom",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "C",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Earth Pony",
+    "Apple Bloom"
+   ],
+   "text": "[Appear] Move 1 ｢Scootaloo｣ or ｢Sweetie Belle｣ from your Adventure Area to your Retirement Area, choose 1 Character in your Adventure Area to get +3 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C14.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Move 1 ｢Scootaloo｣ or ｢Sweetie Belle｣ from your Adventure Area to your Retirement Area, choose 1 Character in your Adventure Area to get +3 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP04-C15",
+   "copyKey": "BP04-C15",
+   "name": "Sweetie Belle",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "C",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Unicorn",
+    "Sweetie Belle"
+   ],
+   "text": "[Appear] Move 1 ｢Scootaloo｣ or ｢Apple Bloom｣ from your Adventure Area to your Retirement Area, choose 1 Character in your Adventure Area to get +3 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C15.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Move 1 ｢Scootaloo｣ or ｢Apple Bloom｣ from your Adventure Area to your Retirement Area, choose 1 Character in your Adventure Area to get +3 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP04-C16",
+   "copyKey": "BP04-C16",
+   "name": "Scootaloo",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "C",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Pegasus",
+    "Scootaloo"
+   ],
+   "text": "[Appear] Move 1 ｢Apple Bloom｣ or ｢Sweetie Belle｣ from your Adventure Area to your Retirement Area, choose 1 Character in your Adventure Area to get +3 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C16.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Move 1 ｢Apple Bloom｣ or ｢Sweetie Belle｣ from your Adventure Area to your Retirement Area, choose 1 Character in your Adventure Area to get +3 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP04-C17",
+   "copyKey": "BP04-C17",
+   "name": "Babs Seed",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "C",
+   "cost": 1,
+   "inspiration": 2,
+   "keywords": [
+    "Earth Pony",
+    "Babs Seed"
+   ],
+   "text": "(None)",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C17.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-C18",
+   "copyKey": "BP04-C18",
+   "name": "Diamond Tiara",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "C",
+   "cost": 2,
+   "inspiration": 4,
+   "keywords": [
+    "Earth Pony",
+    "Diamond Tiara"
+   ],
+   "text": "(None)",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C18.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-C19",
+   "copyKey": "BP04-C19",
+   "name": "Silver Spoon",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "C",
+   "cost": 3,
+   "inspiration": 5,
+   "keywords": [
+    "Earth Pony",
+    "Silver Spoon"
+   ],
+   "text": "(None)",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C19.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-C20",
+   "copyKey": "BP04-C20",
+   "name": "Snips",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "C",
+   "cost": 4,
+   "inspiration": 6,
+   "keywords": [
+    "Unicorn",
+    "Snips"
+   ],
+   "text": "(None)",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C20.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-C21",
+   "copyKey": "BP04-C21",
+   "name": "Snails",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "C",
+   "cost": 5,
+   "inspiration": 7,
+   "keywords": [
+    "Unicorn",
+    "Snails"
+   ],
+   "text": "(None)",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C21.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-C22",
+   "copyKey": "BP04-C22",
+   "name": "Bulk Biceps",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "C",
+   "cost": 6,
+   "inspiration": 8,
+   "keywords": [
+    "Pegasus",
+    "Bulk Biceps"
+   ],
+   "text": "(None)",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C22.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-C23",
+   "copyKey": "BP04-C23",
+   "name": "Ms. Harshwhinny",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "C",
+   "cost": 7,
+   "inspiration": 9,
+   "keywords": [
+    "Earth Pony",
+    "Ms. Harshwhinny"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C23.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-C24",
+   "copyKey": "BP04-C24",
+   "name": "Ms. Peachbottom",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "C",
+   "cost": 1,
+   "inspiration": 2,
+   "keywords": [
+    "Earth Pony",
+    "Ms. Peachbottom"
+   ],
+   "text": "(None)",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C24.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-C25",
+   "copyKey": "BP04-C25",
+   "name": "Twilight Sparkle's New Tradition – Shining Shimmering Welcome",
+   "type": "story",
+   "set": "BP04",
+   "rarity": "C",
+   "keywords": [
+    "Hearth's Warming Eve"
+   ],
+   "text": "{Deliver Present} When promoted to this stage, choose 1 Character in your Adventure Area, put 1 <Twilight Sparkle's Present> on it.",
+   "stage": 1,
+   "storyTitle": "Twilight Sparkle's New Tradition",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C25.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "{Deliver Present} When promoted to this stage, choose 1 Character in your Adventure Area, put 1 <Twilight Sparkle's Present> on it."
+    }
+   ]
+  },
+  {
+   "number": "BP04-C26",
+   "copyKey": "BP04-C26",
+   "name": "Twilight Sparkle's New Tradition – Crystal Cutie Mark Tree",
+   "type": "story",
+   "set": "BP04",
+   "rarity": "C",
+   "keywords": [
+    "Hearth's Warming Eve"
+   ],
+   "text": "When promoted to this stage, if there is any [Hearth's Warming Eve] in your Adventure Area, draw 2 cards.",
+   "stage": 2,
+   "storyTitle": "Twilight Sparkle's New Tradition",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C26.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, if there is any [Hearth's Warming Eve] in your Adventure Area, draw 2 cards."
+    }
+   ]
+  },
+  {
+   "number": "BP04-C27",
+   "copyKey": "BP04-C27",
+   "name": "Twilight Sparkle's New Tradition – The Heart Shines Brighter",
+   "type": "story",
+   "set": "BP04",
+   "rarity": "C",
+   "keywords": [
+    "Hearth's Warming Eve"
+   ],
+   "text": "When promoted to this stage, choose 1 Character that has a Present in your Adventure Area, it gets +4 Inspiration until the end of turn.",
+   "stage": 3,
+   "storyTitle": "Twilight Sparkle's New Tradition",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C27.webp",
+   "status": "released",
+   "errata": "\"Has had\" now reads \"has\": only a Character that currently has a Present counts.",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, choose 1 Character that has a Present in your Adventure Area, it gets +4 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP04-C28",
+   "copyKey": "BP04-C28",
+   "name": "Twilight Sparkle's New Tradition – Joy Throughout the Empire",
+   "type": "story",
+   "set": "BP04",
+   "rarity": "C",
+   "keywords": [
+    "Hearth's Warming Eve"
+   ],
+   "text": "When promoted to this stage, you win the game.",
+   "stage": 4,
+   "storyTitle": "Twilight Sparkle's New Tradition",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C28.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, you win the game."
+    }
+   ]
+  },
+  {
+   "number": "BP04-C29",
+   "copyKey": "BP04-C29",
+   "name": "Fluttershy and the Discord Dinner – Discord at the Dinner Party",
+   "type": "story",
+   "set": "BP04",
+   "rarity": "C",
+   "keywords": [
+    "Pet"
+   ],
+   "text": "{Deliver Present} When promoted to this stage, choose 1 Character in your Adventure Area, put 1 <Fluttershy's Present> on it.",
+   "stage": 1,
+   "storyTitle": "Fluttershy and the Discord Dinner",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C29.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "{Deliver Present} When promoted to this stage, choose 1 Character in your Adventure Area, put 1 <Fluttershy's Present> on it."
+    }
+   ]
+  },
+  {
+   "number": "BP04-C30",
+   "copyKey": "BP04-C30",
+   "name": "Fluttershy and the Discord Dinner – Chaos in the Kitchen",
+   "type": "story",
+   "set": "BP04",
+   "rarity": "C",
+   "keywords": [
+    "Pet"
+   ],
+   "text": "When promoted to this stage, choose 1 Character that has a Present in your Adventure Area, it gets +2 Inspiration until the end of turn.",
+   "stage": 2,
+   "storyTitle": "Fluttershy and the Discord Dinner",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C30.webp",
+   "status": "released",
+   "errata": "\"Has had\" now reads \"has\": only a Character that currently has a Present counts.",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, choose 1 Character that has a Present in your Adventure Area, it gets +2 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP04-C31",
+   "copyKey": "BP04-C31",
+   "name": "Fluttershy and the Discord Dinner – The Snowflake Mistake",
+   "type": "story",
+   "set": "BP04",
+   "rarity": "C",
+   "keywords": [
+    "Pet"
+   ],
+   "text": "When promoted to this stage, choose 1 [Pet] with Inspiration 5 or less in your Retirement Area, move it to Adventure Area.",
+   "stage": 3,
+   "storyTitle": "Fluttershy and the Discord Dinner",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C31.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, choose 1 [Pet] with Inspiration 5 or less in your Retirement Area, move it to Adventure Area."
+    }
+   ]
+  },
+  {
+   "number": "BP04-C32",
+   "copyKey": "BP04-C32",
+   "name": "Fluttershy and the Discord Dinner – A Sprinkle of Kindness",
+   "type": "story",
+   "set": "BP04",
+   "rarity": "C",
+   "keywords": [
+    "Pet"
+   ],
+   "text": "When promoted to this stage, you win the game.",
+   "stage": 4,
+   "storyTitle": "Fluttershy and the Discord Dinner",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C32.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, you win the game."
+    }
+   ]
+  },
+  {
+   "number": "BP04-C33",
+   "copyKey": "BP04-C33",
+   "name": "Pinkie Pie's Warm Gummy Welcome – Gummy's Debut",
+   "type": "story",
+   "set": "BP04",
+   "rarity": "C",
+   "keywords": [],
+   "text": "{Deliver Present} When promoted to this stage, choose 1 Character in your Adventure Area, put 1 <Pinkie Pie's Present> on it.",
+   "stage": 1,
+   "storyTitle": "Pinkie Pie's Warm Gummy Welcome",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C33.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "{Deliver Present} When promoted to this stage, choose 1 Character in your Adventure Area, put 1 <Pinkie Pie's Present> on it."
+    }
+   ]
+  },
+  {
+   "number": "BP04-C34",
+   "copyKey": "BP04-C34",
+   "name": "Pinkie Pie's Warm Gummy Welcome – A Chip Off the Old Rock",
+   "type": "story",
+   "set": "BP04",
+   "rarity": "C",
+   "keywords": [],
+   "text": "When promoted to this stage, choose 1 Character Adorned with an Item in your Adventure Area, it gets +3 Inspiration until the end of turn.",
+   "stage": 2,
+   "storyTitle": "Pinkie Pie's Warm Gummy Welcome",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C34.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, choose 1 Character Adorned with an Item in your Adventure Area, it gets +3 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP04-C35",
+   "copyKey": "BP04-C35",
+   "name": "Pinkie Pie's Warm Gummy Welcome – The Rock Soup Problem",
+   "type": "story",
+   "set": "BP04",
+   "rarity": "C",
+   "keywords": [],
+   "text": "When promoted to this stage, choose 1 face-up Scene in Rival's Scene Area, turn it down, tap it.",
+   "stage": 3,
+   "storyTitle": "Pinkie Pie's Warm Gummy Welcome",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C35.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, choose 1 face-up Scene in Rival's Scene Area, turn it down, tap it."
+    }
+   ]
+  },
+  {
+   "number": "BP04-C36",
+   "copyKey": "BP04-C36",
+   "name": "Pinkie Pie's Warm Gummy Welcome – A Squishy Solution",
+   "type": "story",
+   "set": "BP04",
+   "rarity": "C",
+   "keywords": [],
+   "text": "When promoted to this stage, you win the game.",
+   "stage": 4,
+   "storyTitle": "Pinkie Pie's Warm Gummy Welcome",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C36.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, you win the game."
+    }
+   ]
+  },
+  {
+   "number": "BP04-C37",
+   "copyKey": "BP04-C37",
+   "name": "Applejack and the Very Fancy Feast – An Elegant Welcome",
+   "type": "story",
+   "set": "BP04",
+   "rarity": "C",
+   "keywords": [],
+   "text": "{Deliver Present} When promoted to this stage, choose 1 Character in your Adventure Area, put 1 <Applejack's Present> on it.",
+   "stage": 1,
+   "storyTitle": "Applejack and the Very Fancy Feast",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C37.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "{Deliver Present} When promoted to this stage, choose 1 Character in your Adventure Area, put 1 <Applejack's Present> on it."
+    }
+   ]
+  },
+  {
+   "number": "BP04-C38",
+   "copyKey": "BP04-C38",
+   "name": "Applejack and the Very Fancy Feast – Bedazzling the Barn",
+   "type": "story",
+   "set": "BP04",
+   "rarity": "C",
+   "keywords": [],
+   "text": "When promoted to this stage, choose 1 Character that has no Present in Rival's Adventure Area, it gets -2 Inspiration until the end of turn.",
+   "stage": 2,
+   "storyTitle": "Applejack and the Very Fancy Feast",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C38.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, choose 1 Character that has no Present in Rival's Adventure Area, it gets -2 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP04-C39",
+   "copyKey": "BP04-C39",
+   "name": "Applejack and the Very Fancy Feast – Confusion on the Farm",
+   "type": "story",
+   "set": "BP04",
+   "rarity": "C",
+   "keywords": [],
+   "text": "When promoted to this stage, choose 1 face-down tapped Scene in your Scene Area, turn it up, untap it.",
+   "stage": 3,
+   "storyTitle": "Applejack and the Very Fancy Feast",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C39.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, choose 1 face-down tapped Scene in your Scene Area, turn it up, untap it."
+    }
+   ]
+  },
+  {
+   "number": "BP04-C40",
+   "copyKey": "BP04-C40",
+   "name": "Applejack and the Very Fancy Feast – Honest to the Core",
+   "type": "story",
+   "set": "BP04",
+   "rarity": "C",
+   "keywords": [],
+   "text": "When promoted to this stage, you win the game.",
+   "stage": 4,
+   "storyTitle": "Applejack and the Very Fancy Feast",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C40.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, you win the game."
+    }
+   ]
+  },
+  {
+   "number": "BP04-C41",
+   "copyKey": "BP04-C41",
+   "name": "Rainbow Dash and the Snowfall Showdown – Race to Cloudsdale",
+   "type": "story",
+   "set": "BP04",
+   "rarity": "C",
+   "keywords": [],
+   "text": "{Deliver Present} When promoted to this stage, choose 1 Character in your Adventure Area, put 1 <Rainbow Dash's Present> on it.",
+   "stage": 1,
+   "storyTitle": "Rainbow Dash and the Snowfall Showdown",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C41.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "{Deliver Present} When promoted to this stage, choose 1 Character in your Adventure Area, put 1 <Rainbow Dash's Present> on it."
+    }
+   ]
+  },
+  {
+   "number": "BP04-C42",
+   "copyKey": "BP04-C42",
+   "name": "Rainbow Dash and the Snowfall Showdown – Cloudy Chaos",
+   "type": "story",
+   "set": "BP04",
+   "rarity": "C",
+   "keywords": [],
+   "text": "{Unwrap Present} When promoted to this stage, choose 1 Present in your Adventure Area, Unwrap it. (Trigger the Present's effect, then Remove it.)",
+   "stage": 2,
+   "storyTitle": "Rainbow Dash and the Snowfall Showdown",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C42.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "{Unwrap Present} When promoted to this stage, choose 1 Present in your Adventure Area, Unwrap it. (Trigger the Present's effect, then Remove it.)"
+    }
+   ]
+  },
+  {
+   "number": "BP04-C43",
+   "copyKey": "BP04-C43",
+   "name": "Rainbow Dash and the Snowfall Showdown – Hailstorm Heroes",
+   "type": "story",
+   "set": "BP04",
+   "rarity": "C",
+   "keywords": [],
+   "text": "When promoted to this stage, choose 1 Character that has no Present in Rival's Adventure Area, it gets -4 Inspiration until the end of turn.",
+   "stage": 3,
+   "storyTitle": "Rainbow Dash and the Snowfall Showdown",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C43.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, choose 1 Character that has no Present in Rival's Adventure Area, it gets -4 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP04-C44",
+   "copyKey": "BP04-C44",
+   "name": "Rainbow Dash and the Snowfall Showdown – The Spirit of Loyalty",
+   "type": "story",
+   "set": "BP04",
+   "rarity": "C",
+   "keywords": [],
+   "text": "When promoted to this stage, you win the game.",
+   "stage": 4,
+   "storyTitle": "Rainbow Dash and the Snowfall Showdown",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C44.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, you win the game."
+    }
+   ]
+  },
+  {
+   "number": "BP04-C45",
+   "copyKey": "BP04-C45",
+   "name": "Style with Heart – Season of Style",
+   "type": "story",
+   "set": "BP04",
+   "rarity": "C",
+   "keywords": [
+    "Rarity"
+   ],
+   "text": "{Deliver Present} When promoted to this stage, choose 1 Character in your Adventure Area, put 1 <Rarity's Present> on it.",
+   "stage": 1,
+   "storyTitle": "Style with Heart",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C45.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "{Deliver Present} When promoted to this stage, choose 1 Character in your Adventure Area, put 1 <Rarity's Present> on it."
+    }
+   ]
+  },
+  {
+   "number": "BP04-C46",
+   "copyKey": "BP04-C46",
+   "name": "Style with Heart – Sweater Weather",
+   "type": "story",
+   "set": "BP04",
+   "rarity": "C",
+   "keywords": [
+    "Rarity"
+   ],
+   "text": "When promoted to this stage, move the top 3 cards of your Deck to Retirement Area, choose 1 [Rarity] in your Retirement Area, add it to Hand.",
+   "stage": 2,
+   "storyTitle": "Style with Heart",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C46.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, move the top 3 cards of your Deck to Retirement Area, choose 1 [Rarity] in your Retirement Area, add it to Hand."
+    }
+   ]
+  },
+  {
+   "number": "BP04-C47",
+   "copyKey": "BP04-C47",
+   "name": "Style with Heart – Cozy Chic",
+   "type": "story",
+   "set": "BP04",
+   "rarity": "C",
+   "keywords": [
+    "Rarity"
+   ],
+   "text": "When promoted to this stage, choose 2 Characters in Rival's Adventure Area, they get -3 Inspiration until the end of turn.",
+   "stage": 3,
+   "storyTitle": "Style with Heart",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C47.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, choose 2 Characters in Rival's Adventure Area, they get -3 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP04-C48",
+   "copyKey": "BP04-C48",
+   "name": "Style with Heart – The Warmth We Share",
+   "type": "story",
+   "set": "BP04",
+   "rarity": "C",
+   "keywords": [
+    "Rarity"
+   ],
+   "text": "When promoted to this stage, you win the game.",
+   "stage": 4,
+   "storyTitle": "Style with Heart",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-C48.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, you win the game."
+    }
+   ]
+  },
+  {
+   "number": "BP04-CR01",
+   "copyKey": "BP04-CR01",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "CR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle",
+    "Hearth's Warming Eve"
+   ],
+   "text": "Unwrap Present [Adventure][Tap] Unwrap 1 Present in your Adventure Area.\nDeliver Present [Appear] Place 1 [Twilight Sparkle's Present] on each Character in your Adventure Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-CR01.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-CR02",
+   "copyKey": "BP04-CR02",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "CR",
+   "cost": 6,
+   "inspiration": 7,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy",
+    "Hearth's Warming Eve"
+   ],
+   "text": "[Adventure] Whenever a Present is opened, this Character gets +1 Inspiration until the end of turn.\nDeliver Present [Adventure] Whenever you play a Character from Hand to the Adventure Area, place 1 [Fluttershy's Present] on that Character.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-CR02.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] Whenever a Present is opened, this Character gets +1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP04-CR03",
+   "copyKey": "BP04-CR03",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "CR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie",
+    "Hearth's Warming Eve"
+   ],
+   "text": "[Adventure] When this Character opens a Present, it gets +1 Inspiration until the end of turn.\nDeliver Present [Adventure] Whenever you adorn a Character with Item from your Hand, place 1 [Pinkie Pie's Present] on that Character.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-CR03.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] When this Character opens a Present, it gets +1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP04-CR04",
+   "copyKey": "BP04-CR04",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "CR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Earth Pony",
+    "Applejack",
+    "Hearth's Warming Eve"
+   ],
+   "text": "[Adventure] Whenever you untap a Scene card due to a card's effect, this Character gets +1 Inspiration until the end of turn.\nDeliver Present [Adventure][Tap 1 Scene] Place 1 [Applejack's Present] on 1 Character in your Adventure Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-CR04.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] Whenever you untap a Scene card due to a card's effect, this Character gets +1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP04-CR05",
+   "copyKey": "BP04-CR05",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "CR",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash",
+    "Hearth's Warming Eve"
+   ],
+   "text": "[Adventure] When this Character unwraps a Present, it gets +2 Inspiration until the end of turn.\n[Adventure][Tap] Swap positions with 1 Character in your Adventure Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-CR05.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] When this Character unwraps a Present, it gets +2 Inspiration until the end of turn."
+    },
+    {
+     "trigger": "activated",
+     "text": "[Adventure][Tap] Swap positions with 1 Character in your Adventure Area."
+    }
+   ]
+  },
+  {
+   "number": "BP04-CR06",
+   "copyKey": "BP04-CR06",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "CR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Unicorn",
+    "Rarity",
+    "Hearth's Warming Eve"
+   ],
+   "text": "[Appear] Reveal the top 2 cards of the Deck, send them to the Retirement Area, choose 1 ｢Hearth's Warming｣ in your Retirement Area, move it to Hand.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-CR06.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Reveal the top 2 cards of the Deck, send them to the Retirement Area, choose 1 ｢Hearth's Warming｣ in your Retirement Area, move it to Hand."
+    }
+   ]
+  },
+  {
+   "number": "BP04-CR07",
+   "copyKey": "BP04-CR07",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "CR",
+   "cost": 6,
+   "inspiration": 7,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle",
+    "Hearth's Warming Eve"
+   ],
+   "text": "Deliver Present [Appear] Choose 1 Character in your Adventure Area to get 1 [Twilight Sparkle's Present] and +3 Inspiration until the end of turn.\n[Pre-plan] Deliver Present Choose 1 Character in your Adventure Area to get 1 [Twilight Sparkle's Present] and +3 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-CR07.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "preplan",
+     "text": "[Pre-plan] Deliver Present Choose 1 Character in your Adventure Area to get 1 [Twilight Sparkle's Present] and +3 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP04-CR08",
+   "copyKey": "BP04-CR08",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "CR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy",
+    "Hearth's Warming Eve"
+   ],
+   "text": "Unwrap Present [Adventure][Tap, discard 1 card] Choose 1 Character in your Adventure Area to unwrap 1 Present it has and to get +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-CR08.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-CR09",
+   "copyKey": "BP04-CR09",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "CR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie",
+    "Hearth's Warming Eve"
+   ],
+   "text": "Deliver Present [Farewell] Move 1 Present this Character has to another Character in your Adventure Area, that Character gets +1 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-CR09.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-CR10",
+   "copyKey": "BP04-CR10",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "CR",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Earth Pony",
+    "Applejack",
+    "Hearth's Warming Eve"
+   ],
+   "text": "Deliver Present [Appear] Choose 1 Character in Rival's Adventure Area without a Present, it gets 1 [Applejack's Present], choose 1 Scene in your Scene Area, untap it.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-CR10.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-CR11",
+   "copyKey": "BP04-CR11",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "CR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash",
+    "Hearth's Warming Eve"
+   ],
+   "text": "Unwrap Present [Adventure][Tap] If there is any empty Slot in your Adventure Area, this Character gets +3 Inspiration until the end of turn and unwrap 1 Present this Character has.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-CR11.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-CR12",
+   "copyKey": "BP04-CR12",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "CR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Unicorn",
+    "Rarity",
+    "Hearth's Warming Eve"
+   ],
+   "text": "[Adventure] When this Character's Inspiration is reduced by Rival's card effect, it gets +1 Inspiration until the end of turn.\nDeliver Present [Appear] Place 1 [Rarity's Present] on each Character in your Adventure Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-CR12.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] When this Character's Inspiration is reduced by Rival's card effect, it gets +1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP04-ER01",
+   "copyKey": "BP04-ER01",
+   "name": "Hearth's Warming Eve Show Stage",
+   "type": "scene",
+   "set": "BP04",
+   "rarity": "ER",
+   "keywords": [
+    "Hearth's Warming Eve"
+   ],
+   "text": "Your [Hearth's Warming Eve] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-ER01.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Hearth's Warming Eve] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "BP04-ER02",
+   "copyKey": "BP04-ER02",
+   "name": "Hearth's Warming Eve Show Backstage",
+   "type": "scene",
+   "set": "BP04",
+   "rarity": "ER",
+   "keywords": [
+    "Hearth's Warming Eve"
+   ],
+   "text": "Your [Hearth's Warming Eve] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-ER02.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Hearth's Warming Eve] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "BP04-ER03",
+   "copyKey": "BP04-ER03",
+   "name": "Unicorns' Hearth's Warming Eve Present",
+   "type": "scene",
+   "set": "BP04",
+   "rarity": "ER",
+   "keywords": [
+    "Hearth's Warming Eve"
+   ],
+   "text": "You can turn down this Scene in your Main Phase to use the {Explore} effect. {Deliver Present} {Explore} Choose 1 Character in your Adventure Area, it gets +1 Inspiration until the end of turn, put 1 <Twilight Sparkle's Present> or <Rarity's Present> on it.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-ER03.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "You can turn down this Scene in your Main Phase to use the {Explore} effect. {Deliver Present} {Explore} Choose 1 Character in your Adventure Area, it gets +1 Inspiration until the end of turn, put 1 <Twilight Sparkle's Present> or <Rarity's Present> on it."
+    }
+   ]
+  },
+  {
+   "number": "BP04-ER04",
+   "copyKey": "BP04-ER04",
+   "name": "Earth Ponies' Hearth's Warming Eve Present",
+   "type": "scene",
+   "set": "BP04",
+   "rarity": "ER",
+   "keywords": [
+    "Hearth's Warming Eve"
+   ],
+   "text": "You can turn down this Scene in your Main Phase to use the {Explore} effect. {Deliver Present} {Explore} Choose 1 Character in your Adventure Area, it gets +1 Inspiration until the end of turn, put 1 <Pinkie Pie's Present> or <Applejack's Present> on it.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-ER04.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "You can turn down this Scene in your Main Phase to use the {Explore} effect. {Deliver Present} {Explore} Choose 1 Character in your Adventure Area, it gets +1 Inspiration until the end of turn, put 1 <Pinkie Pie's Present> or <Applejack's Present> on it."
+    }
+   ]
+  },
+  {
+   "number": "BP04-ER05",
+   "copyKey": "BP04-ER05",
+   "name": "Pegasi's Hearth's Warming Eve Present",
+   "type": "scene",
+   "set": "BP04",
+   "rarity": "ER",
+   "keywords": [
+    "Hearth's Warming Eve"
+   ],
+   "text": "You can turn down this Scene in your Main Phase to use the {Explore} effect. {Deliver Present} {Explore} Choose 1 Character in your Adventure Area, it gets +1 Inspiration until the end of turn, put 1 <Fluttershy's Present> or <Rainbow Dash's Present> on it.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-ER05.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "You can turn down this Scene in your Main Phase to use the {Explore} effect. {Deliver Present} {Explore} Choose 1 Character in your Adventure Area, it gets +1 Inspiration until the end of turn, put 1 <Fluttershy's Present> or <Rainbow Dash's Present> on it."
+    }
+   ]
+  },
+  {
+   "number": "BP04-ER06",
+   "copyKey": "BP04-ER06",
+   "name": "Unwrap the Hearth's Warming Eve Present",
+   "type": "scene",
+   "set": "BP04",
+   "rarity": "ER",
+   "keywords": [
+    "Hearth's Warming Eve"
+   ],
+   "text": "You can turn down this Scene in your Main Phase to use the {Explore} effect. {Unwrap Present} {Explore} Choose 1 Character that has a Present in your Adventure Area, it gets +1 Inspiration until the end of turn, choose 1 Present on this Character, Unwrap it. (Trigger the Present's effect, then Remove it.)",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-ER06.webp",
+   "status": "released",
+   "errata": "\"Has had\" now reads \"has\": only a Character that currently has a Present counts.",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "You can turn down this Scene in your Main Phase to use the {Explore} effect. {Unwrap Present} {Explore} Choose 1 Character that has a Present in your Adventure Area, it gets +1 Inspiration until the end of turn, choose 1 Present on this Character, Unwrap it. (Trigger the Present's effect, then Remove it.)"
+    }
+   ]
+  },
+  {
+   "number": "BP04-GR01",
+   "copyKey": "BP04-GR01",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "GR",
+   "cost": 5,
+   "inspiration": 4,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle"
+   ],
+   "text": "[Adventure][Tap] Choose 1 of your Plans, move it to Retirement Area, choose 1 Character in Rival's Adventure Area to Retire.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-GR01.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "activated",
+     "text": "[Adventure][Tap] Choose 1 of your Plans, move it to Retirement Area, choose 1 Character in Rival's Adventure Area to Retire."
+    }
+   ]
+  },
+  {
+   "number": "BP04-GR02",
+   "copyKey": "BP04-GR02",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "GR",
+   "cost": 4,
+   "inspiration": 4,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy"
+   ],
+   "text": "[Appear] Draw 1 card, discard 1 card, if the discarded card is a ｢Fluttershy｣ or ｢Pet｣, this Character gets +4 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-GR02.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Draw 1 card, discard 1 card, if the discarded card is a ｢Fluttershy｣ or ｢Pet｣, this Character gets +4 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP04-GR03",
+   "copyKey": "BP04-GR03",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "GR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie"
+   ],
+   "text": "[Adventure] When an Item is adorned from your Hand, untap this card.\n[Adventure][Tap] Draw 1 card, discard 1 card.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-GR03.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] When an Item is adorned from your Hand, untap this card."
+    },
+    {
+     "trigger": "activated",
+     "text": "[Adventure][Tap] Draw 1 card, discard 1 card."
+    }
+   ]
+  },
+  {
+   "number": "BP04-GR04",
+   "copyKey": "BP04-GR04",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "GR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Earth Pony",
+    "Applejack"
+   ],
+   "text": "[Adventure][Tap] Choose 1 face-down Scene in your Scene Area, turn it up.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-GR04.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "activated",
+     "text": "[Adventure][Tap] Choose 1 face-down Scene in your Scene Area, turn it up."
+    }
+   ]
+  },
+  {
+   "number": "BP04-GR05",
+   "copyKey": "BP04-GR05",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "GR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash"
+   ],
+   "text": "[Adventure] Whenever a Character leaves the Adventure Area, this Character gets +1 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-GR05.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] Whenever a Character leaves the Adventure Area, this Character gets +1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP04-GR06",
+   "copyKey": "BP04-GR06",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "GR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Unicorn",
+    "Rarity"
+   ],
+   "text": "[Appear] Discard up to 2 cards, for each card discarded, draw 1 card.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-GR06.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Discard up to 2 cards, for each card discarded, draw 1 card."
+    }
+   ]
+  },
+  {
+   "number": "BP04-GR07",
+   "copyKey": "BP04-GR07",
+   "name": "Star Swirl the Bearded",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "GR",
+   "cost": 1,
+   "inspiration": 2,
+   "keywords": [
+    "Unicorn",
+    "Star Swirl the Bearded"
+   ],
+   "text": "[Adventure] Whenever an Event is returned from the Retirement Area to your Hand, choose 1 Character to get +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-GR07.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] Whenever an Event is returned from the Retirement Area to your Hand, choose 1 Character to get +2 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP04-GR08",
+   "copyKey": "BP04-GR08",
+   "name": "Mistmane",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "GR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Unicorn",
+    "Mistmane"
+   ],
+   "text": "[Adventure][Tap] Choose 1 Character in your Adventure Area, it gets +2 Inspiration until the end of turn, this Character gets -2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-GR08.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "activated",
+     "text": "[Adventure][Tap] Choose 1 Character in your Adventure Area, it gets +2 Inspiration until the end of turn, this Character gets -2 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP04-GR09",
+   "copyKey": "BP04-GR09",
+   "name": "Rockhoof",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "GR",
+   "cost": 6,
+   "inspiration": 4,
+   "keywords": [
+    "Earth Pony",
+    "Rockhoof"
+   ],
+   "text": "[Adventure] While this Character is adorned with Item, it gets +5 Inspiration.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-GR09.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] While this Character is adorned with Item, it gets +5 Inspiration."
+    }
+   ]
+  },
+  {
+   "number": "BP04-GR10",
+   "copyKey": "BP04-GR10",
+   "name": "Flash Magnus",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "GR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Pegasus",
+    "Flash Magnus"
+   ],
+   "text": "[Adventure] Whenever this Character moves, draw 1 card.\n[Adventure][Tap] Swap positions with another Character.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-GR10.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] Whenever this Character moves, draw 1 card."
+    },
+    {
+     "trigger": "activated",
+     "text": "[Adventure][Tap] Swap positions with another Character."
+    }
+   ]
+  },
+  {
+   "number": "BP04-GR11",
+   "copyKey": "BP04-GR11",
+   "name": "Somnambula",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "GR",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Pegasus",
+    "Somnambula"
+   ],
+   "text": "[Adventure][Tap] Look at 1 of Rival's Hand, if you discard 1 of the same type of card, this Character gets +4 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-GR11.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "activated",
+     "text": "[Adventure][Tap] Look at 1 of Rival's Hand, if you discard 1 of the same type of card, this Character gets +4 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP04-GR12",
+   "copyKey": "BP04-GR12",
+   "name": "Mage Meadowbrook",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "GR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Earth Pony",
+    "Mage Meadowbrook"
+   ],
+   "text": "[Adventure] Whenever one of your Characters would leave the Adventure Area due to Contact, return it to your Hand instead.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-GR12.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] Whenever one of your Characters would leave the Adventure Area due to Contact, return it to your Hand instead."
+    }
+   ]
+  },
+  {
+   "number": "BP04-RR01",
+   "copyKey": "BP04-RR01",
+   "name": "Twilight Sparkle",
+   "type": "main_character",
+   "set": "BP04",
+   "rarity": "RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-RR01.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-RR02",
+   "copyKey": "BP04-RR02",
+   "name": "Fluttershy",
+   "type": "main_character",
+   "set": "BP04",
+   "rarity": "RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-RR02.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-RR03",
+   "copyKey": "BP04-RR03",
+   "name": "Pinkie Pie",
+   "type": "main_character",
+   "set": "BP04",
+   "rarity": "RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-RR03.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-RR04",
+   "copyKey": "BP04-RR04",
+   "name": "Applejack",
+   "type": "main_character",
+   "set": "BP04",
+   "rarity": "RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-RR04.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-RR05",
+   "copyKey": "BP04-RR05",
+   "name": "Rainbow Dash",
+   "type": "main_character",
+   "set": "BP04",
+   "rarity": "RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-RR05.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-RR06",
+   "copyKey": "BP04-RR06",
+   "name": "Rarity",
+   "type": "main_character",
+   "set": "BP04",
+   "rarity": "RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-RR06.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-SPR01",
+   "copyKey": "BP04-SPR01",
+   "name": "Find Another Way",
+   "type": "event",
+   "set": "BP04",
+   "rarity": "SPR",
+   "cost": 1,
+   "keywords": [
+    "Hearth's Warming Eve"
+   ],
+   "text": "Only use when there is any [Hearth's Warming Eve] in your Adventure Area.\nThe next Item gets -2 Cost of Force of Harmony when played from Hand until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-SPR01.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-SPR02",
+   "copyKey": "BP04-SPR02",
+   "name": "Build a Snowpony",
+   "type": "event",
+   "set": "BP04",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [],
+   "text": "Choose 1 Character that has a Present in your Adventure Area, it gets +3 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-SPR02.webp",
+   "status": "released",
+   "errata": "\"Has had\" now reads \"has\": only a Character that currently has a Present counts."
+  },
+  {
+   "number": "BP04-SPR03",
+   "copyKey": "BP04-SPR03",
+   "name": "Hearth's Warming Doll",
+   "type": "event",
+   "set": "BP04",
+   "rarity": "SPR",
+   "cost": 3,
+   "keywords": [],
+   "text": "Choose 1:\nFabric Doll: Choose 1 Character that has a Present in your Adventure Area, it gets +3 Inspiration until the end of turn.\nStone Doll: Choose 1 Character that has no Present in Rival's Adventure Area, it gets -3 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-SPR03.webp",
+   "status": "released",
+   "errata": "\"Has had\" now reads \"has\": only a Character that currently has a Present counts."
+  },
+  {
+   "number": "BP04-SPR04",
+   "copyKey": "BP04-SPR04",
+   "name": "The Birth of Equestria",
+   "type": "event",
+   "set": "BP04",
+   "rarity": "SPR",
+   "cost": 6,
+   "keywords": [
+    "Unicorn",
+    "Pegasus",
+    "Earth Pony"
+   ],
+   "text": "Only use when there are [Unicorn], [Pegasus] and [Earth Pony] in your Adventure Area at the same time. Each Character in your Adventure Area gets +6 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-SPR04.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-SPR05",
+   "copyKey": "BP04-SPR05",
+   "name": "Stage Costume",
+   "type": "event",
+   "set": "BP04",
+   "rarity": "SPR",
+   "cost": 3,
+   "keywords": [],
+   "text": "Choose 1:\nUnicorn Costume: Draw 2 cards.\nPegasus Costume: Choose 1 Character in your Adventure Area, it gets +3 Inspiration until the end of turn.\nEarth Pony Costume: Choose 1 face-down Scene in your Scene Area, turn it up.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-SPR05.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-SPR06",
+   "copyKey": "BP04-SPR06",
+   "name": "Decorate the House",
+   "type": "event",
+   "set": "BP04",
+   "rarity": "SPR",
+   "cost": 1,
+   "keywords": [
+    "Hearth's Warming Eve"
+   ],
+   "text": "Only use when there is any [Hearth's Warming Eve] in your Adventure Area.\nChoose 1 face-down Scene without \"Everyday\" Mark in your Scene Area, turn it up.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-SPR06.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-SPR07",
+   "copyKey": "BP04-SPR07",
+   "name": "Icy Lick",
+   "type": "event",
+   "set": "BP04",
+   "rarity": "SPR",
+   "cost": 4,
+   "keywords": [],
+   "text": "Choose 1 Adorning Item in your Adventure Area, move it to Retirement Area, draw cards equal to the Cost of Force of Harmony of that Item.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-SPR07.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-SPR08",
+   "copyKey": "BP04-SPR08",
+   "name": "A Wholesome Embrace",
+   "type": "event",
+   "set": "BP04",
+   "rarity": "SPR",
+   "cost": 4,
+   "keywords": [],
+   "text": "Only use when cards in your Hand are less than the cards in Rival's Hand.\nDraw cards until you have as many cards in Hand as Rival.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-SPR08.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-SPR09",
+   "copyKey": "BP04-SPR09",
+   "name": "Baking Lesson",
+   "type": "event",
+   "set": "BP04",
+   "rarity": "SPR",
+   "cost": 1,
+   "keywords": [],
+   "text": "Draw 1 card, Rival can draw 1 card, if Rival does so, you draw 1 more card.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-SPR09.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-SPR10",
+   "copyKey": "BP04-SPR10",
+   "name": "Teatime!",
+   "type": "event",
+   "set": "BP04",
+   "rarity": "SPR",
+   "cost": 5,
+   "keywords": [],
+   "text": "Each Character with Cost of Force of Harmony 3 or less in your Adventure Area gets +3 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-SPR10.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-SPR11",
+   "copyKey": "BP04-SPR11",
+   "name": "Muted",
+   "type": "event",
+   "set": "BP04",
+   "rarity": "SPR",
+   "cost": 5,
+   "keywords": [],
+   "text": "Characters in your and your Rival's Adventure Areas won't Retire in Contact this turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-SPR11.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-SPR12",
+   "copyKey": "BP04-SPR12",
+   "name": "Rebuild the Barn",
+   "type": "event",
+   "set": "BP04",
+   "rarity": "SPR",
+   "cost": 4,
+   "keywords": [],
+   "text": "Discard all cards in your Hand, draw 4 cards.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-SPR12.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-SPR13",
+   "copyKey": "BP04-SPR13",
+   "name": "Sunbathe",
+   "type": "event",
+   "set": "BP04",
+   "rarity": "SPR",
+   "cost": 3,
+   "keywords": [],
+   "text": "Choose 1 Character in your Adventure Area, it gets +2 Inspiration until the end of turn, then if that Character has Inspiration 6 or more, draw 2 cards.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-SPR13.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-SPR14",
+   "copyKey": "BP04-SPR14",
+   "name": "Gather Lumber",
+   "type": "event",
+   "set": "BP04",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [],
+   "text": "Choose 1 Item in your Retirement Area, add it to Hand.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-SPR14.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-SPR15",
+   "copyKey": "BP04-SPR15",
+   "name": "Ponies in Disguise",
+   "type": "event",
+   "set": "BP04",
+   "rarity": "SPR",
+   "cost": 1,
+   "keywords": [],
+   "text": "Only use when there is any face-up Scene in your Scene Area. Choose 1 face-up Scene, turn it down, draw 2 cards.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-SPR15.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-SPR16",
+   "copyKey": "BP04-SPR16",
+   "name": "Camping Buddies",
+   "type": "event",
+   "set": "BP04",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [
+    "Apple Bloom",
+    "Sweetie Belle",
+    "Scootaloo"
+   ],
+   "text": "Each [Apple Bloom] [Sweetie Belle] and [Scootaloo] in your Adventure Area gets +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-SPR16.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-SPR17",
+   "copyKey": "BP04-SPR17",
+   "name": "Upside Down",
+   "type": "event",
+   "set": "BP04",
+   "rarity": "SPR",
+   "cost": 1,
+   "keywords": [],
+   "text": "Choose 2 Characters in Rival's Adventure Area, they Switch Positions.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-SPR17.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-SPR18",
+   "copyKey": "BP04-SPR18",
+   "name": "Deep Sleep",
+   "type": "event",
+   "set": "BP04",
+   "rarity": "SPR",
+   "cost": 5,
+   "keywords": [],
+   "text": "Choose 1 Character in Rival's Adventure Area to Retire.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-SPR18.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-SPR19",
+   "copyKey": "BP04-SPR19",
+   "name": "Cleaning up",
+   "type": "event",
+   "set": "BP04",
+   "rarity": "SPR",
+   "cost": 3,
+   "keywords": [],
+   "text": "Choose 1 Adorning Item in Rival's Adventure Area, move it to Retirement Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-SPR19.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-SPR20",
+   "copyKey": "BP04-SPR20",
+   "name": "Crisis Incoming",
+   "type": "event",
+   "set": "BP04",
+   "rarity": "SPR",
+   "cost": 3,
+   "keywords": [],
+   "text": "Only use when the number of Characters in your Adventure Area is less than the number of Characters in Rival's Adventure Area.\nChoose 1 Character with Inspiration 6 or less in Rival's Adventure Area to Retire.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-SPR20.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-SPR21",
+   "copyKey": "BP04-SPR21",
+   "name": "Obstacle Race",
+   "type": "event",
+   "set": "BP04",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [],
+   "text": "Choose 2 Characters that have the same Inspiration in your Adventure Area, they get +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-SPR21.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-SPR22",
+   "copyKey": "BP04-SPR22",
+   "name": "Gingerbread House",
+   "type": "item",
+   "set": "BP04",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [],
+   "text": "Adorned Character gets +1 Inspiration in Rival's turn. Adorned Character gains \"{Adventure} {Tap} Draw 1 card, discard 1 card.\"",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-SPR22.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-SPR23",
+   "copyKey": "BP04-SPR23",
+   "name": "Hearth's Warming Bell",
+   "type": "item",
+   "set": "BP04",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [
+    "Hearth's Warming Eve"
+   ],
+   "text": "Only Adorn [Hearth's Warming Eve].\nAdorned Character gets +2 Inspiration in Rival's turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-SPR23.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-SPR24",
+   "copyKey": "BP04-SPR24",
+   "name": "Heartwarming Gift",
+   "type": "item",
+   "set": "BP04",
+   "rarity": "SPR",
+   "cost": 4,
+   "keywords": [],
+   "text": "This Item gets -1 Cost of Force of Harmony when played from Hand for each Present in your and your Rival's Adventure Areas. Adorned Character gets +2 Inspiration in Rival's turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-SPR24.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-SPR25",
+   "copyKey": "BP04-SPR25",
+   "name": "Holder's Boulder",
+   "type": "item",
+   "set": "BP04",
+   "rarity": "SPR",
+   "cost": 3,
+   "keywords": [
+    "Hearth's Warming Eve"
+   ],
+   "text": "Only Adorn [Hearth's Warming Eve].\nAdorned Character gains \"{Adventure} Each Character that has a Present in your Adventure Area gets +2 Inspiration.\"",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-SPR25.webp",
+   "status": "released",
+   "errata": "\"Has had\" now reads \"has\": only a Character that currently has a Present counts."
+  },
+  {
+   "number": "BP04-SPR26",
+   "copyKey": "BP04-SPR26",
+   "name": "Alicorn Amulet",
+   "type": "item",
+   "set": "BP04",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [
+    "Unicorn"
+   ],
+   "text": "Only Adorn [Unicorn].\nAdorned Character gains \"{Adventure} Each time you discard a card, this Character gets +1 Inspiration until the end of turn.\"",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-SPR26.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-SPR27",
+   "copyKey": "BP04-SPR27",
+   "name": "\"Magic Emblem\"",
+   "type": "item",
+   "set": "BP04",
+   "rarity": "SPR",
+   "cost": 3,
+   "keywords": [],
+   "text": "Adorned Character gains \"{Adventure} Each time Rival discards a card, this Character gets +1 Inspiration until the end of turn.\"",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-SPR27.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-SPR28",
+   "copyKey": "BP04-SPR28",
+   "name": "Rarity's Tent",
+   "type": "item",
+   "set": "BP04",
+   "rarity": "SPR",
+   "cost": 4,
+   "keywords": [
+    "Rarity"
+   ],
+   "text": "Only Adorn [Rarity].\nIf Adorned Character would Retire, move this Item to your Retirement Area, choose 1 Character in your Adventure Area, it gets +3 Inspiration until the end of turn instead.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-SPR28.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-SR01",
+   "copyKey": "BP04-SR01",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "SR",
+   "cost": 6,
+   "inspiration": 7,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle",
+    "Hearth's Warming Eve"
+   ],
+   "text": "[Pre-plan] Deliver Present Choose 2 Characters in your Adventure Area, place 1 [Twilight Sparkle's Present] on each of them.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-SR01.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "preplan",
+     "text": "[Pre-plan] Deliver Present Choose 2 Characters in your Adventure Area, place 1 [Twilight Sparkle's Present] on each of them."
+    }
+   ]
+  },
+  {
+   "number": "BP04-SR02",
+   "copyKey": "BP04-SR02",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "SR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy",
+    "Hearth's Warming Eve"
+   ],
+   "text": "Deliver Present [Appear] Choose 1 Character in your Adventure Area, place 1 [Fluttershy's Present] on it.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-SR02.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-SR03",
+   "copyKey": "BP04-SR03",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "SR",
+   "cost": 2,
+   "inspiration": 4,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie",
+    "Hearth's Warming Eve"
+   ],
+   "text": "Deliver Present [Farewell] Place 1 [Pinkie Pie's Present] on every Character in both player's Adventure Areas.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-SR03.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-SR04",
+   "copyKey": "BP04-SR04",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "SR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Earth Pony",
+    "Applejack",
+    "Hearth's Warming Eve"
+   ],
+   "text": "Deliver Present [Adventure][Tap] Choose 1 Character in your Adventure Area, place 1 [Applejack's Present] on it.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-SR04.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-SR05",
+   "copyKey": "BP04-SR05",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "SR",
+   "cost": 1,
+   "inspiration": 2,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash",
+    "Hearth's Warming Eve"
+   ],
+   "text": "Deliver Present [Farewell] Choose 1 Character in your Adventure Area, place 1 [Rainbow Dash's Present] on it.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-SR05.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-SR06",
+   "copyKey": "BP04-SR06",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "SR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Unicorn",
+    "Rarity",
+    "Hearth's Warming Eve"
+   ],
+   "text": "Deliver Present [Adventure][Tap] Discard 1 card, choose 1 Character in your Adventure Area, place 1 [Rarity's Present] on it.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-SR06.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-SR07",
+   "copyKey": "BP04-SR07",
+   "name": "Spike",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "SR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Dragon",
+    "Spike",
+    "Hearth's Warming Eve"
+   ],
+   "text": "Unwrap Present [Adventure][Tap] This Character gets +1 Inspiration until the end of turn, open 1 Present this Character has.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-SR07.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-SR08",
+   "copyKey": "BP04-SR08",
+   "name": "Apple Bloom",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "SR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Earth Pony",
+    "Apple Bloom",
+    "Hearth's Warming Eve"
+   ],
+   "text": "[Adventure] When any ｢Earth Pony｣ opens a Present, choose 1 Character in your Adventure Area, it gets +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-SR08.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] When any ｢Earth Pony｣ opens a Present, choose 1 Character in your Adventure Area, it gets +2 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP04-SR09",
+   "copyKey": "BP04-SR09",
+   "name": "Scootaloo",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "SR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Pegasus",
+    "Scootaloo",
+    "Hearth's Warming Eve"
+   ],
+   "text": "[Adventure] When any ｢Pegasus｣ opens a Present, choose 1 Character in your Adventure Area, it gets +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-SR09.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] When any ｢Pegasus｣ opens a Present, choose 1 Character in your Adventure Area, it gets +2 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP04-SR10",
+   "copyKey": "BP04-SR10",
+   "name": "Sweetie Belle",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "SR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Unicorn",
+    "Sweetie Belle",
+    "Hearth's Warming Eve"
+   ],
+   "text": "[Adventure] When any ｢Unicorn｣ opens a Present, choose 1 Character in your Adventure Area, it gets +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-SR10.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] When any ｢Unicorn｣ opens a Present, choose 1 Character in your Adventure Area, it gets +2 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP04-SR11",
+   "copyKey": "BP04-SR11",
+   "name": "Princess Cadance",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "SR",
+   "cost": 4,
+   "inspiration": 4,
+   "keywords": [
+    "Alicorn",
+    "Princess Cadance"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-SR11.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-SR12",
+   "copyKey": "BP04-SR12",
+   "name": "Shining Armor",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "SR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Unicorn",
+    "Shining Armor"
+   ],
+   "text": "[Appear] Move the top 2 cards of your Deck to the Retirement Area, you may then discard 1 card, return 1 card from your Retirement Area to your Hand.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-SR12.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Move the top 2 cards of your Deck to the Retirement Area, you may then discard 1 card, return 1 card from your Retirement Area to your Hand."
+    }
+   ]
+  },
+  {
+   "number": "BP04-SR13",
+   "copyKey": "BP04-SR13",
+   "name": "Trixie",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "SR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Unicorn",
+    "Trixie"
+   ],
+   "text": "[Adventure][Discard 1 card] If this Character is adorned with Item, it gets +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-SR13.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure][Discard 1 card] If this Character is adorned with Item, it gets +2 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP04-SR14",
+   "copyKey": "BP04-SR14",
+   "name": "Spitfire",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "SR",
+   "cost": 6,
+   "inspiration": 6,
+   "keywords": [
+    "Pegasus",
+    "Spitfire"
+   ],
+   "text": "[Appear] Swap positions with 1 Character in your Adventure Area, both Characters get +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-SR14.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Swap positions with 1 Character in your Adventure Area, both Characters get +2 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP04-U01",
+   "copyKey": "BP04-U01",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "U",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle"
+   ],
+   "text": "[Pre-plan] Reveal the top 3 cards of your Deck, choose 1 card from them, add it to Hand, move the rest to your Retirement Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-U01.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "preplan",
+     "text": "[Pre-plan] Reveal the top 3 cards of your Deck, choose 1 card from them, add it to Hand, move the rest to your Retirement Area."
+    }
+   ]
+  },
+  {
+   "number": "BP04-U02",
+   "copyKey": "BP04-U02",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "U",
+   "cost": 4,
+   "inspiration": 4,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy"
+   ],
+   "text": "[Adventure] All ｢Pet｣ Characters in your Adventure Area get +2 Inspiration in Rival's turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-U02.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] All ｢Pet｣ Characters in your Adventure Area get +2 Inspiration in Rival's turn."
+    }
+   ]
+  },
+  {
+   "number": "BP04-U03",
+   "copyKey": "BP04-U03",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "U",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie"
+   ],
+   "text": "[Adventure][Tap] If there are 3 or more Items in your Retirement Area, choose 1 Character in your Adventure Area, it gets +3 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-U03.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "activated",
+     "text": "[Adventure][Tap] If there are 3 or more Items in your Retirement Area, choose 1 Character in your Adventure Area, it gets +3 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP04-U04",
+   "copyKey": "BP04-U04",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "U",
+   "cost": 6,
+   "inspiration": 7,
+   "keywords": [
+    "Earth Pony",
+    "Applejack"
+   ],
+   "text": "[Adventure][Tap] If you have 8 or more Scenes, choose 1 Character in your Adventure Area to get +3 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-U04.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "activated",
+     "text": "[Adventure][Tap] If you have 8 or more Scenes, choose 1 Character in your Adventure Area to get +3 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP04-U05",
+   "copyKey": "BP04-U05",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "U",
+   "cost": 7,
+   "inspiration": 8,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash"
+   ],
+   "text": "[Adventure] While there are no other Characters in your Adventure Area, this Character gets +2 Inspiration.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-U05.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] While there are no other Characters in your Adventure Area, this Character gets +2 Inspiration."
+    }
+   ]
+  },
+  {
+   "number": "BP04-U06",
+   "copyKey": "BP04-U06",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "U",
+   "cost": 6,
+   "inspiration": 7,
+   "keywords": [
+    "Unicorn",
+    "Rarity"
+   ],
+   "text": "[Adventure][Tap] Choose 1 of Rival's Characters to get -2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-U06.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "activated",
+     "text": "[Adventure][Tap] Choose 1 of Rival's Characters to get -2 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP04-U07",
+   "copyKey": "BP04-U07",
+   "name": "Owlowiscious",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "U",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Pet",
+    "Owl",
+    "Owlowiscious"
+   ],
+   "text": "[Appear] If there are 3 or more ｢Twilight Sparkle｣ in your Retirement Area, draw 2 cards, discard 1 card.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-U07.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] If there are 3 or more ｢Twilight Sparkle｣ in your Retirement Area, draw 2 cards, discard 1 card."
+    }
+   ]
+  },
+  {
+   "number": "BP04-U08",
+   "copyKey": "BP04-U08",
+   "name": "Angel",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "U",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Pet",
+    "Angel",
+    "Rabbit"
+   ],
+   "text": "[Farewell] If there are 3 or more ｢Fluttershy｣ cards in your Retirement Area, all of your Characters with Cost of Force of Harmony 5 or less get +3 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-U08.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "farewell",
+     "text": "[Farewell] If there are 3 or more ｢Fluttershy｣ cards in your Retirement Area, all of your Characters with Cost of Force of Harmony 5 or less get +3 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP04-U09",
+   "copyKey": "BP04-U09",
+   "name": "Gummy",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "U",
+   "cost": 7,
+   "inspiration": 8,
+   "keywords": [
+    "Pet",
+    "Crocodile",
+    "Gummy"
+   ],
+   "text": "[Adventure] While there are 3 or more ｢Pinkie Pie｣ in your Retirement Area, all Characters in your Adventure Area adorned with Item get +3 Inspiration.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-U09.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] While there are 3 or more ｢Pinkie Pie｣ in your Retirement Area, all Characters in your Adventure Area adorned with Item get +3 Inspiration."
+    }
+   ]
+  },
+  {
+   "number": "BP04-U10",
+   "copyKey": "BP04-U10",
+   "name": "Winona",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "U",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Pet",
+    "Dog",
+    "Winona"
+   ],
+   "text": "[Appear] If there are 3 or more ｢Applejack｣ in your Retirement Area, flip 1 Scene face up.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-U10.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] If there are 3 or more ｢Applejack｣ in your Retirement Area, flip 1 Scene face up."
+    }
+   ]
+  },
+  {
+   "number": "BP04-U11",
+   "copyKey": "BP04-U11",
+   "name": "Tank",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "U",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Pet",
+    "Turtle",
+    "Tank"
+   ],
+   "text": "[Adventure] While there are 3 or more ｢Rainbow Dash｣ in your Retirement Area, this Character gets +3 Inspiration in your turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-U11.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] While there are 3 or more ｢Rainbow Dash｣ in your Retirement Area, this Character gets +3 Inspiration in your turn."
+    }
+   ]
+  },
+  {
+   "number": "BP04-U12",
+   "copyKey": "BP04-U12",
+   "name": "Opal",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "U",
+   "cost": 6,
+   "inspiration": 4,
+   "keywords": [
+    "Pet",
+    "Opal",
+    "Cat"
+   ],
+   "text": "[Farewell] If there are 3 or more ｢Rarity｣ in your Retirement Area, choose 1 Plan in Rival's Story Area, Remove it.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-U12.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "farewell",
+     "text": "[Farewell] If there are 3 or more ｢Rarity｣ in your Retirement Area, choose 1 Plan in Rival's Story Area, Remove it."
+    }
+   ]
+  },
+  {
+   "number": "BP04-U13",
+   "copyKey": "BP04-U13",
+   "name": "Spike",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "U",
+   "cost": 1,
+   "inspiration": 1,
+   "keywords": [
+    "Dragon",
+    "Spike"
+   ],
+   "text": "[Pre-plan] Draw 2 cards, discard 1 card.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-U13.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "preplan",
+     "text": "[Pre-plan] Draw 2 cards, discard 1 card."
+    }
+   ]
+  },
+  {
+   "number": "BP04-U14",
+   "copyKey": "BP04-U14",
+   "name": "Trixie",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "U",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Unicorn",
+    "Trixie"
+   ],
+   "text": "[Appear] Move the top 2 cards of your Deck to your Retirement Area, choose 1 Item in your Retirement Area, move it to Hand.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-U14.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Move the top 2 cards of your Deck to your Retirement Area, choose 1 Item in your Retirement Area, move it to Hand."
+    }
+   ]
+  },
+  {
+   "number": "BP04-U15",
+   "copyKey": "BP04-U15",
+   "name": "Granny Smith",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "U",
+   "cost": 3,
+   "inspiration": 5,
+   "keywords": [
+    "Earth Pony",
+    "Granny Smith"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-U15.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-U16",
+   "copyKey": "BP04-U16",
+   "name": "Big McIntosh",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "U",
+   "cost": 4,
+   "inspiration": 6,
+   "keywords": [
+    "Earth Pony",
+    "Big McIntosh"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-U16.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP04-U17",
+   "copyKey": "BP04-U17",
+   "name": "Spitfire",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "U",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Pegasus",
+    "Spitfire"
+   ],
+   "text": "[Appear] Draw 1 card, swap positions with any ｢Lightning Dust｣ in your Adventure Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-U17.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Draw 1 card, swap positions with any ｢Lightning Dust｣ in your Adventure Area."
+    }
+   ]
+  },
+  {
+   "number": "BP04-U18",
+   "copyKey": "BP04-U18",
+   "name": "Lightning Dust",
+   "type": "character",
+   "set": "BP04",
+   "rarity": "U",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Pegasus",
+    "Lightning Dust"
+   ],
+   "text": "[Farewell] Draw 1 card, move 1 ｢Spitfire｣ to an empty Slot in your Adventure Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP04/BP04-U18.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "farewell",
+     "text": "[Farewell] Draw 1 card, move 1 ｢Spitfire｣ to an empty Slot in your Adventure Area."
+    }
+   ]
+  }
+ ]
+}

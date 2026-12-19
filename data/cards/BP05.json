@@ -1,0 +1,3475 @@
+{
+ "set": "BP05",
+ "cards": [
+  {
+   "number": "※BP05-CR01",
+   "copyKey": "BP05-CR01",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "※CR",
+   "cost": 7,
+   "inspiration": 6,
+   "keywords": [
+    "Twilight Sparkle",
+    "Alicorn"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xCR01.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "※BP05-CR02",
+   "copyKey": "BP05-CR02",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "※CR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy",
+    "Pet"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xCR02.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "※BP05-CR03",
+   "copyKey": "BP05-CR03",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "※CR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xCR03.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "※BP05-CR04",
+   "copyKey": "BP05-CR04",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "※CR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Earth Pony",
+    "Applejack"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xCR04.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "※BP05-CR05",
+   "copyKey": "BP05-CR05",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "※CR",
+   "cost": 5,
+   "inspiration": 5,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xCR05.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "※BP05-CR06",
+   "copyKey": "BP05-CR06",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "※CR",
+   "cost": 1,
+   "inspiration": 1,
+   "keywords": [
+    "Unicorn",
+    "Rarity"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xCR06.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "※BP05-CR07",
+   "copyKey": "BP05-CR07",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "※CR",
+   "cost": 7,
+   "inspiration": 7,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle",
+    "Alicorn"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xCR07.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "※BP05-CR08",
+   "copyKey": "BP05-CR08",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "※CR",
+   "cost": 7,
+   "inspiration": 8,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy",
+    "Pet"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xCR08.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "※BP05-CR09",
+   "copyKey": "BP05-CR09",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "※CR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xCR09.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "※BP05-CR10",
+   "copyKey": "BP05-CR10",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "※CR",
+   "cost": 3,
+   "inspiration": 3,
+   "keywords": [
+    "Earth Pony",
+    "Applejack"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xCR10.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "※BP05-CR11",
+   "copyKey": "BP05-CR11",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "※CR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xCR11.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "※BP05-CR12",
+   "copyKey": "BP05-CR12",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "※CR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Unicorn",
+    "Rarity"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xCR12.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "※BP05-ER01D",
+   "copyKey": "BP05-ER01",
+   "name": "Golden Oak Library, Second Floor",
+   "type": "scene",
+   "set": "BP05",
+   "rarity": "※ER",
+   "keywords": [
+    "Twilight Sparkle"
+   ],
+   "text": "Your [Twilight Sparkle] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xER01D.webp",
+   "status": "upcoming",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Twilight Sparkle] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "※BP05-ER01N",
+   "copyKey": "BP05-ER01",
+   "name": "Golden Oak Library, Second Floor",
+   "type": "scene",
+   "set": "BP05",
+   "rarity": "※ER",
+   "keywords": [
+    "Twilight Sparkle"
+   ],
+   "text": "Your [Twilight Sparkle] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xER01N.webp",
+   "status": "upcoming",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Twilight Sparkle] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "※BP05-ER02D",
+   "copyKey": "BP05-ER02",
+   "name": "Fluttershy's Cottage Living Room",
+   "type": "scene",
+   "set": "BP05",
+   "rarity": "※ER",
+   "keywords": [
+    "Fluttershy"
+   ],
+   "text": "Your [Fluttershy] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xER02D.webp",
+   "status": "upcoming",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Fluttershy] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "※BP05-ER02N",
+   "copyKey": "BP05-ER02",
+   "name": "Fluttershy's Cottage Living Room",
+   "type": "scene",
+   "set": "BP05",
+   "rarity": "※ER",
+   "keywords": [
+    "Fluttershy"
+   ],
+   "text": "Your [Fluttershy] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xER02N.webp",
+   "status": "upcoming",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Fluttershy] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "※BP05-ER03D",
+   "copyKey": "BP05-ER03",
+   "name": "Sugarcube Corner Storefront",
+   "type": "scene",
+   "set": "BP05",
+   "rarity": "※ER",
+   "keywords": [
+    "Pinkie Pie"
+   ],
+   "text": "Your [Pinkie Pie] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xER03D.webp",
+   "status": "upcoming",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Pinkie Pie] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "※BP05-ER03N",
+   "copyKey": "BP05-ER03",
+   "name": "Sugarcube Corner Storefront",
+   "type": "scene",
+   "set": "BP05",
+   "rarity": "※ER",
+   "keywords": [
+    "Pinkie Pie"
+   ],
+   "text": "Your [Pinkie Pie] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xER03N.webp",
+   "status": "upcoming",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Pinkie Pie] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "※BP05-ER04D",
+   "copyKey": "BP05-ER04",
+   "name": "Backyard of Sweet Apple Acres",
+   "type": "scene",
+   "set": "BP05",
+   "rarity": "※ER",
+   "keywords": [
+    "Applejack"
+   ],
+   "text": "Your [Applejack] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xER04D.webp",
+   "status": "upcoming",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Applejack] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "※BP05-ER04N",
+   "copyKey": "BP05-ER04",
+   "name": "Backyard of Sweet Apple Acres",
+   "type": "scene",
+   "set": "BP05",
+   "rarity": "※ER",
+   "keywords": [
+    "Applejack"
+   ],
+   "text": "Your [Applejack] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xER04N.webp",
+   "status": "upcoming",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Applejack] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "※BP05-ER05D",
+   "copyKey": "BP05-ER05",
+   "name": "Cloudsdale Rainbow Pool",
+   "type": "scene",
+   "set": "BP05",
+   "rarity": "※ER",
+   "keywords": [
+    "Rainbow Dash"
+   ],
+   "text": "Your [Rainbow Dash] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xER05D.webp",
+   "status": "upcoming",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Rainbow Dash] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "※BP05-ER05N",
+   "copyKey": "BP05-ER05",
+   "name": "Cloudsdale Rainbow Pool",
+   "type": "scene",
+   "set": "BP05",
+   "rarity": "※ER",
+   "keywords": [
+    "Rainbow Dash"
+   ],
+   "text": "Your [Rainbow Dash] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xER05N.webp",
+   "status": "upcoming",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Rainbow Dash] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "※BP05-ER06D",
+   "copyKey": "BP05-ER06",
+   "name": "Carousel Boutique Fitting Room",
+   "type": "scene",
+   "set": "BP05",
+   "rarity": "※ER",
+   "keywords": [
+    "Rarity"
+   ],
+   "text": "Your [Rarity] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xER06D.webp",
+   "status": "upcoming",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Rarity] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "※BP05-ER06N",
+   "copyKey": "BP05-ER06",
+   "name": "Carousel Boutique Fitting Room",
+   "type": "scene",
+   "set": "BP05",
+   "rarity": "※ER",
+   "keywords": [
+    "Rarity"
+   ],
+   "text": "Your [Rarity] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xER06N.webp",
+   "status": "upcoming",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Rarity] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "※BP05-ER07D",
+   "copyKey": "BP05-ER07",
+   "name": "Canterlot Castle Hall",
+   "type": "scene",
+   "set": "BP05",
+   "rarity": "※ER",
+   "keywords": [
+    "Alicorn"
+   ],
+   "text": "Your [Alicorn] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xER07D.webp",
+   "status": "upcoming",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Alicorn] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "※BP05-ER07N",
+   "copyKey": "BP05-ER07",
+   "name": "Canterlot Castle Hall",
+   "type": "scene",
+   "set": "BP05",
+   "rarity": "※ER",
+   "keywords": [
+    "Alicorn"
+   ],
+   "text": "Your [Alicorn] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xER07N.webp",
+   "status": "upcoming",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Alicorn] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "※BP05-ER08D",
+   "copyKey": "BP05-ER08",
+   "name": "Changeling Hive",
+   "type": "scene",
+   "set": "BP05",
+   "rarity": "※ER",
+   "keywords": [
+    "Villain"
+   ],
+   "text": "Flip this Scene face-down during your Main Phase to use its {Explore} effect. {Explore} Choose 1 [Villain] Character in your Adventure Area, it gets +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xER08D.webp",
+   "status": "upcoming",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Flip this Scene face-down during your Main Phase to use its {Explore} effect. {Explore} Choose 1 [Villain] Character in your Adventure Area, it gets +2 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "※BP05-ER08N",
+   "copyKey": "BP05-ER08",
+   "name": "Changeling Hive",
+   "type": "scene",
+   "set": "BP05",
+   "rarity": "※ER",
+   "keywords": [
+    "Villain"
+   ],
+   "text": "Flip this Scene face-down during your Main Phase to use its {Explore} effect. {Explore} Choose 1 [Villain] Character in your Adventure Area, it gets +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xER08N.webp",
+   "status": "upcoming",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Flip this Scene face-down during your Main Phase to use its {Explore} effect. {Explore} Choose 1 [Villain] Character in your Adventure Area, it gets +2 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "※BP05-ER09D",
+   "copyKey": "BP05-ER09",
+   "name": "Sweet Feather Sanctuary",
+   "type": "scene",
+   "set": "BP05",
+   "rarity": "※ER",
+   "keywords": [
+    "Pet"
+   ],
+   "text": "Flip this Scene face-down during your Main Phase to use its {Explore} effect. {Explore} Choose 1 [Pet] Character in your Adventure Area, it gets +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xER09D.webp",
+   "status": "upcoming",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Flip this Scene face-down during your Main Phase to use its {Explore} effect. {Explore} Choose 1 [Pet] Character in your Adventure Area, it gets +2 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "※BP05-ER09N",
+   "copyKey": "BP05-ER09",
+   "name": "Sweet Feather Sanctuary",
+   "type": "scene",
+   "set": "BP05",
+   "rarity": "※ER",
+   "keywords": [
+    "Pet"
+   ],
+   "text": "Flip this Scene face-down during your Main Phase to use its {Explore} effect. {Explore} Choose 1 [Pet] Character in your Adventure Area, it gets +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xER09N.webp",
+   "status": "upcoming",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Flip this Scene face-down during your Main Phase to use its {Explore} effect. {Explore} Choose 1 [Pet] Character in your Adventure Area, it gets +2 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "※BP05-GR01",
+   "copyKey": "BP05-GR01",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "※GR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle",
+    "Alicorn"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xGR01.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "※BP05-GR02",
+   "copyKey": "BP05-GR02",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "※GR",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy",
+    "Pet"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xGR02.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "※BP05-GR03",
+   "copyKey": "BP05-GR03",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "※GR",
+   "cost": 1,
+   "inspiration": 1,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xGR03.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "※BP05-GR04",
+   "copyKey": "BP05-GR04",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "※GR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Earth Pony",
+    "Applejack"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xGR04.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "※BP05-GR05",
+   "copyKey": "BP05-GR05",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "※GR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xGR05.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "※BP05-GR06",
+   "copyKey": "BP05-GR06",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "※GR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Unicorn",
+    "Rarity"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xGR06.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "※BP05-RR01",
+   "copyKey": "BP05-RR01",
+   "name": "Twilight Sparkle",
+   "type": "main_character",
+   "set": "BP05",
+   "rarity": "※RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xRR01.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "※BP05-RR02",
+   "copyKey": "BP05-RR02",
+   "name": "Fluttershy",
+   "type": "main_character",
+   "set": "BP05",
+   "rarity": "※RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xRR02.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "※BP05-RR03",
+   "copyKey": "BP05-RR03",
+   "name": "Pinkie Pie",
+   "type": "main_character",
+   "set": "BP05",
+   "rarity": "※RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xRR03.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "※BP05-RR04",
+   "copyKey": "BP05-RR04",
+   "name": "Applejack",
+   "type": "main_character",
+   "set": "BP05",
+   "rarity": "※RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xRR04.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "※BP05-RR05",
+   "copyKey": "BP05-RR05",
+   "name": "Rainbow Dash",
+   "type": "main_character",
+   "set": "BP05",
+   "rarity": "※RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xRR05.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "※BP05-RR06",
+   "copyKey": "BP05-RR06",
+   "name": "Rarity",
+   "type": "main_character",
+   "set": "BP05",
+   "rarity": "※RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xRR06.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "※BP05-SPR01",
+   "copyKey": "BP05-SPR01",
+   "name": "Becoming an Alicorn",
+   "type": "event",
+   "set": "BP05",
+   "rarity": "※SPR",
+   "cost": 1,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle",
+    "Alicorn"
+   ],
+   "text": "Can only be played if you have a [Unicorn] [Twilight Sparkle] Character in your Adventure Area. The next [Alicorn] [Twilight Sparkle] Character you play from your Hand this turn costs 2 less Harmony. This effect cannot stack.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xSPR01.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "※BP05-SPR02",
+   "copyKey": "BP05-SPR02",
+   "name": "Friend to Animals",
+   "type": "event",
+   "set": "BP05",
+   "rarity": "※SPR",
+   "cost": 4,
+   "keywords": [
+    "Pet"
+   ],
+   "text": "This Event costs 1 less Harmony to play from your Hand for each [Pet] Character in your Adventure Area. Choose 1 [Pet] Character in your Adventure Area, it gets +2 Inspiration until the end of turn. Draw 1 card.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xSPR02.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "※BP05-SPR03",
+   "copyKey": "BP05-SPR03",
+   "name": "Weather Management",
+   "type": "event",
+   "set": "BP05",
+   "rarity": "※SPR",
+   "cost": 2,
+   "keywords": [],
+   "text": "Until the End Phase of Rival's next turn, all Characters with a {Leap} effect in your Adventure Area get +1 Inspiration.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xSPR03.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "※BP05-SPR04",
+   "copyKey": "BP05-SPR04",
+   "name": "Fashion Design",
+   "type": "event",
+   "set": "BP05",
+   "rarity": "※SPR",
+   "cost": 2,
+   "keywords": [],
+   "text": "Choose 1 Character adorned with an Item in your Adventure Area, it gets +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xSPR04.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "※BP05-SPR05",
+   "copyKey": "BP05-SPR05",
+   "name": "Tending the Orchard",
+   "type": "event",
+   "set": "BP05",
+   "rarity": "※SPR",
+   "cost": 3,
+   "keywords": [],
+   "text": "Choose 2 of your face-down Everyday Scenes, flip them back face-up.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xSPR05.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "※BP05-SPR06",
+   "copyKey": "BP05-SPR06",
+   "name": "Star of Laughter",
+   "type": "event",
+   "set": "BP05",
+   "rarity": "※SPR",
+   "cost": 2,
+   "keywords": [
+    "Pinkie Pie"
+   ],
+   "text": "Can only be played if you have a [Pinkie Pie] Character in your Adventure Area. Each player draws 2 cards.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xSPR06.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "※BP05-SPR10",
+   "copyKey": "BP05-SPR10",
+   "name": "Mirror Pool",
+   "type": "event",
+   "set": "BP05",
+   "rarity": "※SPR",
+   "cost": 3,
+   "keywords": [],
+   "text": "Choose 1 Character in each Adventure Area. If the two chosen Characters have the same name, retire the chosen Character in Rival's Adventure Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xSPR10.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "※BP05-SPR18",
+   "copyKey": "BP05-SPR18",
+   "name": "Transformation Magic",
+   "type": "event",
+   "set": "BP05",
+   "rarity": "※SPR",
+   "cost": 1,
+   "keywords": [],
+   "text": "Discard 1 Character card, then choose 1 Character in your Adventure Area, it gains all of the discarded card's keywords until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xSPR18.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "※BP05-SPR19",
+   "copyKey": "BP05-SPR19",
+   "name": "Binding Magic",
+   "type": "event",
+   "set": "BP05",
+   "rarity": "※SPR",
+   "cost": 1,
+   "keywords": [],
+   "text": "Choose 1 Character in Rival's Adventure Area. Until the End Phase of Rival's next turn, that Character cannot move or swap positions.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xSPR19.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "※BP05-SPR22",
+   "copyKey": "BP05-SPR22",
+   "name": "Star Swirl's Magic Notebook",
+   "type": "item",
+   "set": "BP05",
+   "rarity": "※SPR",
+   "cost": 2,
+   "keywords": [],
+   "text": "During your turn, the Adorned Character gets +1 Inspiration. While this Item adorns one of your Characters, your Hand has no maximum size.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xSPR22.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "※BP05-SPR23",
+   "copyKey": "BP05-SPR23",
+   "name": "Giant Megaphone",
+   "type": "item",
+   "set": "BP05",
+   "rarity": "※SPR",
+   "cost": 2,
+   "keywords": [],
+   "text": "While the Adorned Character has moved or swapped positions in your Adventure Area this turn, that Character gets +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-xSPR23.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-C01",
+   "copyKey": "BP05-C01",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "C",
+   "cost": 6,
+   "inspiration": 6,
+   "keywords": [
+    "Twilight Sparkle",
+    "Alicorn"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C01.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-C02",
+   "copyKey": "BP05-C02",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "C",
+   "cost": 2,
+   "inspiration": 4,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C02.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-C03",
+   "copyKey": "BP05-C03",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "C",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle",
+    "Alicorn"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C03.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-C04",
+   "copyKey": "BP05-C04",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "C",
+   "cost": 3,
+   "inspiration": 5,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C04.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-C05",
+   "copyKey": "BP05-C05",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "C",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C05.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-C06",
+   "copyKey": "BP05-C06",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "C",
+   "cost": 4,
+   "inspiration": 6,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C06.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-C07",
+   "copyKey": "BP05-C07",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "C",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C07.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-C08",
+   "copyKey": "BP05-C08",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "C",
+   "cost": 5,
+   "inspiration": 7,
+   "keywords": [
+    "Earth Pony",
+    "Applejack"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C08.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-C09",
+   "copyKey": "BP05-C09",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "C",
+   "cost": 6,
+   "inspiration": 7,
+   "keywords": [
+    "Earth Pony",
+    "Applejack"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C09.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-C10",
+   "copyKey": "BP05-C10",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "C",
+   "cost": 6,
+   "inspiration": 8,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C10.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-C11",
+   "copyKey": "BP05-C11",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "C",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C11.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-C12",
+   "copyKey": "BP05-C12",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "C",
+   "cost": 7,
+   "inspiration": 9,
+   "keywords": [
+    "Unicorn",
+    "Rarity"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C12.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-C13",
+   "copyKey": "BP05-C13",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "C",
+   "cost": 1,
+   "inspiration": 1,
+   "keywords": [
+    "Unicorn",
+    "Rarity"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C13.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-C14",
+   "copyKey": "BP05-C14",
+   "name": "Spike",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "C",
+   "cost": 1,
+   "inspiration": 2,
+   "keywords": [
+    "Dragon",
+    "Spike"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C14.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-C15",
+   "copyKey": "BP05-C15",
+   "name": "Spike",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "C",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Twilight Sparkle",
+    "Dragon",
+    "Spike"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C15.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-C16",
+   "copyKey": "BP05-C16",
+   "name": "Trixie",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "C",
+   "cost": 2,
+   "inspiration": 4,
+   "keywords": [
+    "Unicorn",
+    "Trixie"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C16.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-C17",
+   "copyKey": "BP05-C17",
+   "name": "Granny Smith",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "C",
+   "cost": 3,
+   "inspiration": 5,
+   "keywords": [
+    "Earth Pony",
+    "Granny Smith"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C17.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-C18",
+   "copyKey": "BP05-C18",
+   "name": "Apple Cobbler",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "C",
+   "cost": 4,
+   "inspiration": 6,
+   "keywords": [
+    "Earth Pony",
+    "Apple Cobbler"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C18.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-C19",
+   "copyKey": "BP05-C19",
+   "name": "Apple Rose",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "C",
+   "cost": 5,
+   "inspiration": 7,
+   "keywords": [
+    "Earth Pony",
+    "Apple Rose"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C19.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-C20",
+   "copyKey": "BP05-C20",
+   "name": "Spitfire",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "C",
+   "cost": 6,
+   "inspiration": 8,
+   "keywords": [
+    "Pegasus",
+    "Spitfire"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C20.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-C21",
+   "copyKey": "BP05-C21",
+   "name": "Lightning Dust",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "C",
+   "cost": 7,
+   "inspiration": 9,
+   "keywords": [
+    "Pegasus",
+    "Lightning Dust"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C21.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-C22",
+   "copyKey": "BP05-C22",
+   "name": "Cheerilee",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "C",
+   "cost": 1,
+   "inspiration": 2,
+   "keywords": [
+    "Earth Pony",
+    "Cheerilee"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C22.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-C23",
+   "copyKey": "BP05-C23",
+   "name": "Photo Finish",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "C",
+   "cost": 2,
+   "inspiration": 4,
+   "keywords": [
+    "Earth Pony",
+    "Photo Finish"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C23.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-C24",
+   "copyKey": "BP05-C24",
+   "name": "Iron Will",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "C",
+   "cost": 3,
+   "inspiration": 5,
+   "keywords": [
+    "Minotaur",
+    "Iron Will"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C24.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-C25",
+   "copyKey": "BP05-C25",
+   "name": "Curse of Destiny – Swapped Cutie Marks",
+   "type": "story",
+   "set": "BP05",
+   "rarity": "C",
+   "keywords": [
+    "Unicorn",
+    "Alicorn"
+   ],
+   "text": "When promoted to this stage, you may choose 2 [Unicorn] or [Alicorn] Characters in your Adventure Area and swap their positions.",
+   "stage": 1,
+   "storyTitle": "Curse of Destiny",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C25.webp",
+   "status": "upcoming",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, you may choose 2 [Unicorn] or [Alicorn] Characters in your Adventure Area and swap their positions."
+    }
+   ]
+  },
+  {
+   "number": "BP05-C26",
+   "copyKey": "BP05-C26",
+   "name": "Curse of Destiny – Completing the Spell",
+   "type": "story",
+   "set": "BP05",
+   "rarity": "C",
+   "keywords": [
+    "Unicorn",
+    "Alicorn"
+   ],
+   "text": "When promoted to this stage, put the top 4 cards of your Deck into your Retirement Area, then choose 1 Event in your Retirement Area and add it to Hand.",
+   "stage": 2,
+   "storyTitle": "Curse of Destiny",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C26.webp",
+   "status": "upcoming",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, put the top 4 cards of your Deck into your Retirement Area, then choose 1 Event in your Retirement Area and add it to Hand."
+    }
+   ]
+  },
+  {
+   "number": "BP05-C27",
+   "copyKey": "BP05-C27",
+   "name": "Curse of Destiny – Becoming an Alicorn",
+   "type": "story",
+   "set": "BP05",
+   "rarity": "C",
+   "keywords": [
+    "Unicorn",
+    "Alicorn"
+   ],
+   "text": "When promoted to this stage, choose 1 [Alicorn] Character in your Adventure Area, it gets +3 Inspiration until the end of turn.",
+   "stage": 3,
+   "storyTitle": "Curse of Destiny",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C27.webp",
+   "status": "upcoming",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, choose 1 [Alicorn] Character in your Adventure Area, it gets +3 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP05-C28",
+   "copyKey": "BP05-C28",
+   "name": "Curse of Destiny – Princess Coronation",
+   "type": "story",
+   "set": "BP05",
+   "rarity": "C",
+   "keywords": [
+    "Unicorn",
+    "Alicorn"
+   ],
+   "text": "When promoted to this stage, you win the game.",
+   "stage": 4,
+   "storyTitle": "Curse of Destiny",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C28.webp",
+   "status": "upcoming",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, you win the game."
+    }
+   ]
+  },
+  {
+   "number": "BP05-C29",
+   "copyKey": "BP05-C29",
+   "name": "Gentleness Overcomes Force – Reforming Discord",
+   "type": "story",
+   "set": "BP05",
+   "rarity": "C",
+   "keywords": [
+    "Villain"
+   ],
+   "text": "When promoted to this stage, put the top 2 cards of your Deck into your Retirement Area, then choose 1 [Villain] Character in your Retirement Area and add it to Hand.",
+   "stage": 1,
+   "storyTitle": "Gentleness Overcomes Force",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C29.webp",
+   "status": "upcoming",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, put the top 2 cards of your Deck into your Retirement Area, then choose 1 [Villain] Character in your Retirement Area and add it to Hand."
+    }
+   ]
+  },
+  {
+   "number": "BP05-C30",
+   "copyKey": "BP05-C30",
+   "name": "Gentleness Overcomes Force – Discord's Dinner Party",
+   "type": "story",
+   "set": "BP05",
+   "rarity": "C",
+   "keywords": [
+    "Villain"
+   ],
+   "text": "When promoted to this stage, choose up to 2 [Villain] Characters in your Adventure Area, they get +1 Inspiration until the end of turn.",
+   "stage": 2,
+   "storyTitle": "Gentleness Overcomes Force",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C30.webp",
+   "status": "upcoming",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, choose up to 2 [Villain] Characters in your Adventure Area, they get +1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP05-C31",
+   "copyKey": "BP05-C31",
+   "name": "Gentleness Overcomes Force – We're Not Friends!",
+   "type": "story",
+   "set": "BP05",
+   "rarity": "C",
+   "keywords": [
+    "Villain"
+   ],
+   "text": "When promoted to this stage, you may retire 1 [Villain] Character in your Adventure Area. If you do, retire 1 Character with a Harmony cost of 4 or less in Rival's Adventure Area.",
+   "stage": 3,
+   "storyTitle": "Gentleness Overcomes Force",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C31.webp",
+   "status": "upcoming",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, you may retire 1 [Villain] Character in your Adventure Area. If you do, retire 1 Character with a Harmony cost of 4 or less in Rival's Adventure Area."
+    }
+   ]
+  },
+  {
+   "number": "BP05-C32",
+   "copyKey": "BP05-C32",
+   "name": "Gentleness Overcomes Force – The Only Friend",
+   "type": "story",
+   "set": "BP05",
+   "rarity": "C",
+   "keywords": [
+    "Villain"
+   ],
+   "text": "When promoted to this stage, you win the game.",
+   "stage": 4,
+   "storyTitle": "Gentleness Overcomes Force",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C32.webp",
+   "status": "upcoming",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, you win the game."
+    }
+   ]
+  },
+  {
+   "number": "BP05-C33",
+   "copyKey": "BP05-C33",
+   "name": "Pinkies Everywhere – A Hard Choice",
+   "type": "story",
+   "set": "BP05",
+   "rarity": "C",
+   "keywords": [
+    "Pinkie Pie"
+   ],
+   "text": "When promoted to this stage, put the top 2 cards of your Deck into your Retirement Area. You may reveal 1 Character in your Hand, then choose 1 Character with the same name in your Retirement Area and add it to Hand.",
+   "stage": 1,
+   "storyTitle": "Pinkies Everywhere",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C33.webp",
+   "status": "upcoming",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, put the top 2 cards of your Deck into your Retirement Area. You may reveal 1 Character in your Hand, then choose 1 Character with the same name in your Retirement Area and add it to Hand."
+    }
+   ]
+  },
+  {
+   "number": "BP05-C34",
+   "copyKey": "BP05-C34",
+   "name": "Pinkies Everywhere – Pinkie Clones",
+   "type": "story",
+   "set": "BP05",
+   "rarity": "C",
+   "keywords": [
+    "Pinkie Pie"
+   ],
+   "text": "When promoted to this stage, choose 2 Characters with the same name in your Adventure Area, they get +1 Inspiration until the end of turn.",
+   "stage": 2,
+   "storyTitle": "Pinkies Everywhere",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C34.webp",
+   "status": "upcoming",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, choose 2 Characters with the same name in your Adventure Area, they get +1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP05-C35",
+   "copyKey": "BP05-C35",
+   "name": "Pinkies Everywhere – Too Many Pinkies!",
+   "type": "story",
+   "set": "BP05",
+   "rarity": "C",
+   "keywords": [
+    "Pinkie Pie"
+   ],
+   "text": "When promoted to this stage, if there are 3 or more Characters with the same name in your Retirement Area, choose 1 Character in Rival's Adventure Area, it gets -3 Inspiration until the end of turn.",
+   "stage": 3,
+   "storyTitle": "Pinkies Everywhere",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C35.webp",
+   "status": "upcoming",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, if there are 3 or more Characters with the same name in your Retirement Area, choose 1 Character in Rival's Adventure Area, it gets -3 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP05-C36",
+   "copyKey": "BP05-C36",
+   "name": "Pinkies Everywhere – Who's the Real One?",
+   "type": "story",
+   "set": "BP05",
+   "rarity": "C",
+   "keywords": [
+    "Pinkie Pie"
+   ],
+   "text": "When promoted to this stage, you win the game.",
+   "stage": 4,
+   "storyTitle": "Pinkies Everywhere",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C36.webp",
+   "status": "upcoming",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, you win the game."
+    }
+   ]
+  },
+  {
+   "number": "BP05-C37",
+   "copyKey": "BP05-C37",
+   "name": "Family Reunion – Preparations",
+   "type": "story",
+   "set": "BP05",
+   "rarity": "C",
+   "keywords": [
+    "Earth Pony"
+   ],
+   "text": "When promoted to this stage, put the top 2 cards of your Deck into your Retirement Area, then choose 1 [Earth Pony] Character in your Retirement Area and add it to Hand.",
+   "stage": 1,
+   "storyTitle": "Family Reunion",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C37.webp",
+   "status": "upcoming",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, put the top 2 cards of your Deck into your Retirement Area, then choose 1 [Earth Pony] Character in your Retirement Area and add it to Hand."
+    }
+   ]
+  },
+  {
+   "number": "BP05-C38",
+   "copyKey": "BP05-C38",
+   "name": "Family Reunion – The Relatives Arrive",
+   "type": "story",
+   "set": "BP05",
+   "rarity": "C",
+   "keywords": [
+    "Earth Pony"
+   ],
+   "text": "When promoted to this stage, choose 1 Character with a {Triumph} effect in your Adventure Area, it gets +2 Inspiration until the end of turn.",
+   "stage": 2,
+   "storyTitle": "Family Reunion",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C38.webp",
+   "status": "upcoming",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, choose 1 Character with a {Triumph} effect in your Adventure Area, it gets +2 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP05-C39",
+   "copyKey": "BP05-C39",
+   "name": "Family Reunion – A Terrible Reunion",
+   "type": "story",
+   "set": "BP05",
+   "rarity": "C",
+   "keywords": [
+    "Earth Pony"
+   ],
+   "text": "When promoted to this stage, if the number of [Earth Pony] Characters in your Retirement Area is 3 or more, choose 1 Character in Rival's Adventure Area, it gets -3 Inspiration until the end of turn.",
+   "stage": 3,
+   "storyTitle": "Family Reunion",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C39.webp",
+   "status": "upcoming",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, if the number of [Earth Pony] Characters in your Retirement Area is 3 or more, choose 1 Character in Rival's Adventure Area, it gets -3 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP05-C40",
+   "copyKey": "BP05-C40",
+   "name": "Family Reunion – The True Spirit of Reunion",
+   "type": "story",
+   "set": "BP05",
+   "rarity": "C",
+   "keywords": [
+    "Earth Pony"
+   ],
+   "text": "When promoted to this stage, you win the game.",
+   "stage": 4,
+   "storyTitle": "Family Reunion",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C40.webp",
+   "status": "upcoming",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, you win the game."
+    }
+   ]
+  },
+  {
+   "number": "BP05-C41",
+   "copyKey": "BP05-C41",
+   "name": "Wonderbolts Academy – Acceptance Letter",
+   "type": "story",
+   "set": "BP05",
+   "rarity": "C",
+   "keywords": [
+    "Pegasus"
+   ],
+   "text": "When promoted to this stage, put the top 2 cards of your Deck into your Retirement Area, then choose 1 [Pegasus] Character in your Retirement Area and add it to Hand.",
+   "stage": 1,
+   "storyTitle": "Wonderbolts Academy",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C41.webp",
+   "status": "upcoming",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, put the top 2 cards of your Deck into your Retirement Area, then choose 1 [Pegasus] Character in your Retirement Area and add it to Hand."
+    }
+   ]
+  },
+  {
+   "number": "BP05-C42",
+   "copyKey": "BP05-C42",
+   "name": "Wonderbolts Academy – Just a Teammate?",
+   "type": "story",
+   "set": "BP05",
+   "rarity": "C",
+   "keywords": [
+    "Pegasus"
+   ],
+   "text": "When promoted to this stage, choose 1 Character with a {Leap} effect in your Adventure Area, it gets +2 Inspiration until the end of turn.",
+   "stage": 2,
+   "storyTitle": "Wonderbolts Academy",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C42.webp",
+   "status": "upcoming",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, choose 1 Character with a {Leap} effect in your Adventure Area, it gets +2 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP05-C43",
+   "copyKey": "BP05-C43",
+   "name": "Wonderbolts Academy – The Dropout Scandal",
+   "type": "story",
+   "set": "BP05",
+   "rarity": "C",
+   "keywords": [
+    "Pegasus"
+   ],
+   "text": "When promoted to this stage, if the number of [Pegasus] Characters in your Retirement Area is 3 or more, choose 1 Character in Rival's Adventure Area, it gets -3 Inspiration until the end of turn.",
+   "stage": 3,
+   "storyTitle": "Wonderbolts Academy",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C43.webp",
+   "status": "upcoming",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, if the number of [Pegasus] Characters in your Retirement Area is 3 or more, choose 1 Character in Rival's Adventure Area, it gets -3 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP05-C44",
+   "copyKey": "BP05-C44",
+   "name": "Wonderbolts Academy – You're the Captain!",
+   "type": "story",
+   "set": "BP05",
+   "rarity": "C",
+   "keywords": [
+    "Pegasus"
+   ],
+   "text": "When promoted to this stage, you win the game.",
+   "stage": 4,
+   "storyTitle": "Wonderbolts Academy",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C44.webp",
+   "status": "upcoming",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, you win the game."
+    }
+   ]
+  },
+  {
+   "number": "BP05-C45",
+   "copyKey": "BP05-C45",
+   "name": "Sisterly Love – A Chaotic Morning",
+   "type": "story",
+   "set": "BP05",
+   "rarity": "C",
+   "keywords": [
+    "Unicorn"
+   ],
+   "text": "When promoted to this stage, put the top 2 cards of your Deck into your Retirement Area, then choose 1 [Unicorn] Character in your Retirement Area and add it to Hand.",
+   "stage": 1,
+   "storyTitle": "Sisterly Love",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C45.webp",
+   "status": "upcoming",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, put the top 2 cards of your Deck into your Retirement Area, then choose 1 [Unicorn] Character in your Retirement Area and add it to Hand."
+    }
+   ]
+  },
+  {
+   "number": "BP05-C46",
+   "copyKey": "BP05-C46",
+   "name": "Sisterly Love – More Harm Than Help",
+   "type": "story",
+   "set": "BP05",
+   "rarity": "C",
+   "keywords": [
+    "Unicorn"
+   ],
+   "text": "When promoted to this stage, choose 1 Character with a {Preplan} effect in your Adventure Area, it gets +2 Inspiration until the end of turn.",
+   "stage": 2,
+   "storyTitle": "Sisterly Love",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C46.webp",
+   "status": "upcoming",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, choose 1 Character with a {Preplan} effect in your Adventure Area, it gets +2 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP05-C47",
+   "copyKey": "BP05-C47",
+   "name": "Sisterly Love – An Unaccepted Apology",
+   "type": "story",
+   "set": "BP05",
+   "rarity": "C",
+   "keywords": [
+    "Unicorn"
+   ],
+   "text": "When promoted to this stage, if the number of [Unicorn] Characters in your Retirement Area is 3 or more, choose 1 Character in Rival's Adventure Area, it gets -3 Inspiration until the end of turn.",
+   "stage": 3,
+   "storyTitle": "Sisterly Love",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C47.webp",
+   "status": "upcoming",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, if the number of [Unicorn] Characters in your Retirement Area is 3 or more, choose 1 Character in Rival's Adventure Area, it gets -3 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP05-C48",
+   "copyKey": "BP05-C48",
+   "name": "Sisterly Love – Reconciliation",
+   "type": "story",
+   "set": "BP05",
+   "rarity": "C",
+   "keywords": [
+    "Unicorn"
+   ],
+   "text": "When promoted to this stage, you win the game.",
+   "stage": 4,
+   "storyTitle": "Sisterly Love",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-C48.webp",
+   "status": "upcoming",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, you win the game."
+    }
+   ]
+  },
+  {
+   "number": "BP05-CR01",
+   "copyKey": "BP05-CR01",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "CR",
+   "cost": 7,
+   "inspiration": 6,
+   "keywords": [
+    "Twilight Sparkle",
+    "Alicorn"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-CR01.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-CR02",
+   "copyKey": "BP05-CR02",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "CR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy",
+    "Pet"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-CR02.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-CR03",
+   "copyKey": "BP05-CR03",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "CR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-CR03.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-CR04",
+   "copyKey": "BP05-CR04",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "CR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Earth Pony",
+    "Applejack"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-CR04.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-CR05",
+   "copyKey": "BP05-CR05",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "CR",
+   "cost": 5,
+   "inspiration": 5,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-CR05.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-CR06",
+   "copyKey": "BP05-CR06",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "CR",
+   "cost": 1,
+   "inspiration": 1,
+   "keywords": [
+    "Unicorn",
+    "Rarity"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-CR06.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-CR07",
+   "copyKey": "BP05-CR07",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "CR",
+   "cost": 7,
+   "inspiration": 7,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle",
+    "Alicorn"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-CR07.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-CR08",
+   "copyKey": "BP05-CR08",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "CR",
+   "cost": 7,
+   "inspiration": 8,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy",
+    "Pet"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-CR08.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-CR09",
+   "copyKey": "BP05-CR09",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "CR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-CR09.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-CR10",
+   "copyKey": "BP05-CR10",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "CR",
+   "cost": 3,
+   "inspiration": 3,
+   "keywords": [
+    "Earth Pony",
+    "Applejack"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-CR10.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-CR11",
+   "copyKey": "BP05-CR11",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "CR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-CR11.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-CR12",
+   "copyKey": "BP05-CR12",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "CR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Unicorn",
+    "Rarity"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-CR12.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-ER01",
+   "copyKey": "BP05-ER01",
+   "name": "Golden Oak Library, Second Floor",
+   "type": "scene",
+   "set": "BP05",
+   "rarity": "ER",
+   "keywords": [
+    "Twilight Sparkle"
+   ],
+   "text": "Your [Twilight Sparkle] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-ER01.webp",
+   "status": "upcoming",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Twilight Sparkle] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "BP05-ER02",
+   "copyKey": "BP05-ER02",
+   "name": "Fluttershy's Cottage Living Room",
+   "type": "scene",
+   "set": "BP05",
+   "rarity": "ER",
+   "keywords": [
+    "Fluttershy"
+   ],
+   "text": "Your [Fluttershy] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-ER02.webp",
+   "status": "upcoming",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Fluttershy] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "BP05-ER03",
+   "copyKey": "BP05-ER03",
+   "name": "Sugarcube Corner Storefront",
+   "type": "scene",
+   "set": "BP05",
+   "rarity": "ER",
+   "keywords": [
+    "Pinkie Pie"
+   ],
+   "text": "Your [Pinkie Pie] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-ER03.webp",
+   "status": "upcoming",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Pinkie Pie] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "BP05-ER04",
+   "copyKey": "BP05-ER04",
+   "name": "Backyard of Sweet Apple Acres",
+   "type": "scene",
+   "set": "BP05",
+   "rarity": "ER",
+   "keywords": [
+    "Applejack"
+   ],
+   "text": "Your [Applejack] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-ER04.webp",
+   "status": "upcoming",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Applejack] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "BP05-ER05",
+   "copyKey": "BP05-ER05",
+   "name": "Cloudsdale Rainbow Pool",
+   "type": "scene",
+   "set": "BP05",
+   "rarity": "ER",
+   "keywords": [
+    "Rainbow Dash"
+   ],
+   "text": "Your [Rainbow Dash] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-ER05.webp",
+   "status": "upcoming",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Rainbow Dash] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "BP05-ER06",
+   "copyKey": "BP05-ER06",
+   "name": "Carousel Boutique Fitting Room",
+   "type": "scene",
+   "set": "BP05",
+   "rarity": "ER",
+   "keywords": [
+    "Rarity"
+   ],
+   "text": "Your [Rarity] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-ER06.webp",
+   "status": "upcoming",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Rarity] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "BP05-ER07",
+   "copyKey": "BP05-ER07",
+   "name": "Canterlot Castle Hall",
+   "type": "scene",
+   "set": "BP05",
+   "rarity": "ER",
+   "keywords": [
+    "Alicorn"
+   ],
+   "text": "Your [Alicorn] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-ER07.webp",
+   "status": "upcoming",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Alicorn] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "BP05-ER08",
+   "copyKey": "BP05-ER08",
+   "name": "Changeling Hive",
+   "type": "scene",
+   "set": "BP05",
+   "rarity": "ER",
+   "keywords": [
+    "Villain"
+   ],
+   "text": "Flip this Scene face-down during your Main Phase to use its {Explore} effect. {Explore} Choose 1 [Villain] Character in your Adventure Area, it gets +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-ER08.webp",
+   "status": "upcoming",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Flip this Scene face-down during your Main Phase to use its {Explore} effect. {Explore} Choose 1 [Villain] Character in your Adventure Area, it gets +2 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP05-ER09",
+   "copyKey": "BP05-ER09",
+   "name": "Sweet Feather Sanctuary",
+   "type": "scene",
+   "set": "BP05",
+   "rarity": "ER",
+   "keywords": [
+    "Pet"
+   ],
+   "text": "Flip this Scene face-down during your Main Phase to use its {Explore} effect. {Explore} Choose 1 [Pet] Character in your Adventure Area, it gets +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-ER09.webp",
+   "status": "upcoming",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Flip this Scene face-down during your Main Phase to use its {Explore} effect. {Explore} Choose 1 [Pet] Character in your Adventure Area, it gets +2 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP05-GR01",
+   "copyKey": "BP05-GR01",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "GR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle",
+    "Alicorn"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-GR01.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-GR02",
+   "copyKey": "BP05-GR02",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "GR",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy",
+    "Pet"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-GR02.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-GR03",
+   "copyKey": "BP05-GR03",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "GR",
+   "cost": 1,
+   "inspiration": 1,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-GR03.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-GR04",
+   "copyKey": "BP05-GR04",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "GR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Earth Pony",
+    "Applejack"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-GR04.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-GR05",
+   "copyKey": "BP05-GR05",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "GR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-GR05.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-GR06",
+   "copyKey": "BP05-GR06",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "GR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Unicorn",
+    "Rarity"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-GR06.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-GR07",
+   "copyKey": "BP05-GR07",
+   "name": "Discord",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "GR",
+   "cost": 4,
+   "inspiration": 3,
+   "keywords": [
+    "Discord",
+    "Villain",
+    "Draconequis"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-GR07.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-GR08",
+   "copyKey": "BP05-GR08",
+   "name": "Queen Chrysalis",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "GR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Villain",
+    "Changeling",
+    "Queen Chrysalis"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-GR08.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-GR09",
+   "copyKey": "BP05-GR09",
+   "name": "Lord Tirek",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "GR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Villain",
+    "Centaur",
+    "Lord Tirek"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-GR09.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-GR10",
+   "copyKey": "BP05-GR10",
+   "name": "Trixie",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "GR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Unicorn",
+    "Trixie"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-GR10.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-GR11",
+   "copyKey": "BP05-GR11",
+   "name": "Muffins (Derpy)",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "GR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Pegasus",
+    "Muffins"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-GR11.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-GR12",
+   "copyKey": "BP05-GR12",
+   "name": "Big McIntosh",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "GR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Earth Pony",
+    "Big McIntosh"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-GR12.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-RR01",
+   "copyKey": "BP05-RR01",
+   "name": "Twilight Sparkle",
+   "type": "main_character",
+   "set": "BP05",
+   "rarity": "RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-RR01.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-RR02",
+   "copyKey": "BP05-RR02",
+   "name": "Fluttershy",
+   "type": "main_character",
+   "set": "BP05",
+   "rarity": "RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-RR02.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-RR03",
+   "copyKey": "BP05-RR03",
+   "name": "Pinkie Pie",
+   "type": "main_character",
+   "set": "BP05",
+   "rarity": "RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-RR03.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-RR04",
+   "copyKey": "BP05-RR04",
+   "name": "Applejack",
+   "type": "main_character",
+   "set": "BP05",
+   "rarity": "RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-RR04.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-RR05",
+   "copyKey": "BP05-RR05",
+   "name": "Rainbow Dash",
+   "type": "main_character",
+   "set": "BP05",
+   "rarity": "RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-RR05.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-RR06",
+   "copyKey": "BP05-RR06",
+   "name": "Rarity",
+   "type": "main_character",
+   "set": "BP05",
+   "rarity": "RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-RR06.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-SPR01",
+   "copyKey": "BP05-SPR01",
+   "name": "Becoming an Alicorn",
+   "type": "event",
+   "set": "BP05",
+   "rarity": "SPR",
+   "cost": 1,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle",
+    "Alicorn"
+   ],
+   "text": "Can only be played if you have a [Unicorn] [Twilight Sparkle] Character in your Adventure Area. The next [Alicorn] [Twilight Sparkle] Character you play from your Hand this turn costs 2 less Harmony. This effect cannot stack.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-SPR01.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-SPR02",
+   "copyKey": "BP05-SPR02",
+   "name": "Friend to Animals",
+   "type": "event",
+   "set": "BP05",
+   "rarity": "SPR",
+   "cost": 4,
+   "keywords": [
+    "Pet"
+   ],
+   "text": "This Event costs 1 less Harmony to play from your Hand for each [Pet] Character in your Adventure Area. Choose 1 [Pet] Character in your Adventure Area, it gets +2 Inspiration until the end of turn. Draw 1 card.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-SPR02.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-SPR03",
+   "copyKey": "BP05-SPR03",
+   "name": "Weather Management",
+   "type": "event",
+   "set": "BP05",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [],
+   "text": "Until the End Phase of Rival's next turn, all Characters with a {Leap} effect in your Adventure Area get +1 Inspiration.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-SPR03.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-SPR04",
+   "copyKey": "BP05-SPR04",
+   "name": "Fashion Design",
+   "type": "event",
+   "set": "BP05",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [],
+   "text": "Choose 1 Character adorned with an Item in your Adventure Area, it gets +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-SPR04.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-SPR05",
+   "copyKey": "BP05-SPR05",
+   "name": "Tending the Orchard",
+   "type": "event",
+   "set": "BP05",
+   "rarity": "SPR",
+   "cost": 3,
+   "keywords": [],
+   "text": "Choose 2 of your face-down Everyday Scenes, flip them back face-up.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-SPR05.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-SPR06",
+   "copyKey": "BP05-SPR06",
+   "name": "Star of Laughter",
+   "type": "event",
+   "set": "BP05",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [
+    "Pinkie Pie"
+   ],
+   "text": "Can only be played if you have a [Pinkie Pie] Character in your Adventure Area. Each player draws 2 cards.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-SPR06.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-SPR07",
+   "copyKey": "BP05-SPR07",
+   "name": "Magic Practice",
+   "type": "event",
+   "set": "BP05",
+   "rarity": "SPR",
+   "cost": 1,
+   "keywords": [],
+   "text": "The next Event you play from your Hand this turn costs 2 less Harmony.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-SPR07.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-SPR08",
+   "copyKey": "BP05-SPR08",
+   "name": "Traveling in Disguise",
+   "type": "event",
+   "set": "BP05",
+   "rarity": "SPR",
+   "cost": 3,
+   "keywords": [],
+   "text": "Choose 1 Character adorned with an Item in your Adventure Area. This turn, that Character cannot advance the Story, and it gains \"{Triumph} Choose 1 Plan in Rival's Story Area and remove it.\" This effect cannot stack.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-SPR08.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-SPR09",
+   "copyKey": "BP05-SPR09",
+   "name": "Public Broadcast",
+   "type": "event",
+   "set": "BP05",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [],
+   "text": "All Characters with a {Triumph} effect in your Adventure Area get +1 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-SPR09.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-SPR10",
+   "copyKey": "BP05-SPR10",
+   "name": "Mirror Pool",
+   "type": "event",
+   "set": "BP05",
+   "rarity": "SPR",
+   "cost": 3,
+   "keywords": [],
+   "text": "Choose 1 Character in each Adventure Area. If the two chosen Characters have the same name, retire the chosen Character in Rival's Adventure Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-SPR10.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-SPR11",
+   "copyKey": "BP05-SPR11",
+   "name": "Fire by Friction",
+   "type": "event",
+   "set": "BP05",
+   "rarity": "SPR",
+   "cost": 1,
+   "keywords": [],
+   "text": "Can only be played if you have a Character adorned with an Item in your Adventure Area. Choose 1 Item in your Adventure Area and put it into your Retirement Area, then draw 2 cards.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-SPR11.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-SPR12",
+   "copyKey": "BP05-SPR12",
+   "name": "Apple Family Memories",
+   "type": "event",
+   "set": "BP05",
+   "rarity": "SPR",
+   "cost": 3,
+   "keywords": [
+    "Earth Pony"
+   ],
+   "text": "Reveal up to 3 cards in your Hand. For each [Earth Pony] Character revealed this way, all [Earth Pony] Characters in your Adventure Area get +1 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-SPR12.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-SPR13",
+   "copyKey": "BP05-SPR13",
+   "name": "Dizzitron Challenge",
+   "type": "event",
+   "set": "BP05",
+   "rarity": "SPR",
+   "cost": 1,
+   "keywords": [],
+   "text": "Choose 1 Item in Rival's Adventure Area and move it to another Character in Rival's Adventure Area that can be adorned with it.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-SPR13.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-SPR14",
+   "copyKey": "BP05-SPR14",
+   "name": "Braving the Cold",
+   "type": "event",
+   "set": "BP05",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [],
+   "text": "Choose 1 Character in your Adventure Area, it gets +1 Inspiration until the end of turn. Until the End Phase of Rival's next turn, that Character's Inspiration cannot be lowered by Rival's effects.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-SPR14.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-SPR15",
+   "copyKey": "BP05-SPR15",
+   "name": "Sweeping Leaves",
+   "type": "event",
+   "set": "BP05",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [],
+   "text": "Can only be played if there is an Item in your Retirement Area. Choose 1 Item in your Retirement Area and put it on the bottom of the Deck, then draw 2 cards.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-SPR15.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-SPR16",
+   "copyKey": "BP05-SPR16",
+   "name": "A \"Spectacular\" Challenge",
+   "type": "event",
+   "set": "BP05",
+   "rarity": "SPR",
+   "cost": 1,
+   "keywords": [],
+   "text": "Look at 1 random card in Rival's Hand. You may discard 1 card of the same type as the card you looked at. If you do, draw 2 cards.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-SPR16.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-SPR17",
+   "copyKey": "BP05-SPR17",
+   "name": "River Blockage",
+   "type": "event",
+   "set": "BP05",
+   "rarity": "SPR",
+   "cost": 4,
+   "keywords": [],
+   "text": "Discard 1 Character card, then choose 1 Character in Rival's Adventure Area with Inspiration less than or equal to the discarded Character's Inspiration and retire it.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-SPR17.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-SPR18",
+   "copyKey": "BP05-SPR18",
+   "name": "Transformation Magic",
+   "type": "event",
+   "set": "BP05",
+   "rarity": "SPR",
+   "cost": 1,
+   "keywords": [],
+   "text": "Discard 1 Character card, then choose 1 Character in your Adventure Area, it gains all of the discarded card's keywords until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-SPR18.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-SPR19",
+   "copyKey": "BP05-SPR19",
+   "name": "Binding Magic",
+   "type": "event",
+   "set": "BP05",
+   "rarity": "SPR",
+   "cost": 1,
+   "keywords": [],
+   "text": "Choose 1 Character in Rival's Adventure Area. Until the End Phase of Rival's next turn, that Character cannot move or swap positions.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-SPR19.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-SPR20",
+   "copyKey": "BP05-SPR20",
+   "name": "Dragon Migration",
+   "type": "event",
+   "set": "BP05",
+   "rarity": "SPR",
+   "cost": 3,
+   "keywords": [
+    "Dragon"
+   ],
+   "text": "Can only be played if you have a [Dragon] Character in your Adventure Area. Choose 1 [Dragon] Character in your Adventure Area, it gets +4 Inspiration until the end of turn, move it to an empty Slot in your Adventure Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-SPR20.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-SPR21",
+   "copyKey": "BP05-SPR21",
+   "name": "Math Lecture",
+   "type": "event",
+   "set": "BP05",
+   "rarity": "SPR",
+   "cost": 4,
+   "keywords": [],
+   "text": "Choose 1 Character with odd Inspiration in Rival's Adventure Area and retire it.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-SPR21.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-SPR22",
+   "copyKey": "BP05-SPR22",
+   "name": "Star Swirl's Magic Notebook",
+   "type": "item",
+   "set": "BP05",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [],
+   "text": "During your turn, the Adorned Character gets +1 Inspiration. While this Item adorns one of your Characters, your Hand has no maximum size.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-SPR22.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-SPR23",
+   "copyKey": "BP05-SPR23",
+   "name": "Giant Megaphone",
+   "type": "item",
+   "set": "BP05",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [],
+   "text": "While the Adorned Character has moved or swapped positions in your Adventure Area this turn, that Character gets +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-SPR23.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-SPR24",
+   "copyKey": "BP05-SPR24",
+   "name": "Wonderbolts Academy Gold Badge",
+   "type": "item",
+   "set": "BP05",
+   "rarity": "SPR",
+   "cost": 3,
+   "keywords": [
+    "Pegasus"
+   ],
+   "text": "Only a [Pegasus] Character can be adorned with this Item. Adorned Character gets +1 Inspiration, and gets 2 more Inspiration if it has a {Leap} effect.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-SPR24.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-SPR25",
+   "copyKey": "BP05-SPR25",
+   "name": "Crystal Empire History Book",
+   "type": "item",
+   "set": "BP05",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [],
+   "text": "Adorned Character gains: \"{Adventure} Tap: Discard 1 card, then draw 1 card.\"",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-SPR25.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-SPR26",
+   "copyKey": "BP05-SPR26",
+   "name": "Screaming Rubber Chicken",
+   "type": "item",
+   "set": "BP05",
+   "rarity": "SPR",
+   "cost": 3,
+   "keywords": [],
+   "text": "Adorned Character gets -1 Inspiration, and the Character in the opposing Slot gets -3 Inspiration.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-SPR26.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-SPR27",
+   "copyKey": "BP05-SPR27",
+   "name": "Camera",
+   "type": "item",
+   "set": "BP05",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [],
+   "text": "Adorned Character gains: \"{Adventure} Tap: Choose 1 Character in your Retirement Area and add it to Hand.\"",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-SPR27.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-SPR28",
+   "copyKey": "BP05-SPR28",
+   "name": "Timberwolf Puppet",
+   "type": "item",
+   "set": "BP05",
+   "rarity": "SPR",
+   "cost": 3,
+   "keywords": [],
+   "text": "The Character in the opposing Slot to the Adorned Character gets -2 Inspiration.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-SPR28.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-SR01",
+   "copyKey": "BP05-SR01",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "SR",
+   "cost": 6,
+   "inspiration": 7,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle",
+    "Alicorn"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-SR01.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-SR02",
+   "copyKey": "BP05-SR02",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "SR",
+   "cost": 3,
+   "inspiration": 3,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle",
+    "Alicorn"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-SR02.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-SR03",
+   "copyKey": "BP05-SR03",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "SR",
+   "cost": 7,
+   "inspiration": 8,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy",
+    "Pet"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-SR03.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-SR04",
+   "copyKey": "BP05-SR04",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "SR",
+   "cost": 6,
+   "inspiration": 5,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-SR04.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-SR05",
+   "copyKey": "BP05-SR05",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "SR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Earth Pony",
+    "Applejack"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-SR05.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-SR06",
+   "copyKey": "BP05-SR06",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "SR",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-SR06.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-SR07",
+   "copyKey": "BP05-SR07",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "SR",
+   "cost": 1,
+   "inspiration": 1,
+   "keywords": [
+    "Unicorn",
+    "Rarity"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-SR07.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-SR08",
+   "copyKey": "BP05-SR08",
+   "name": "Spike",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "SR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Dragon",
+    "Spike"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-SR08.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-SR09",
+   "copyKey": "BP05-SR09",
+   "name": "Babs Seed",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "SR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Earth Pony",
+    "Babs Seed"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-SR09.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-SR10",
+   "copyKey": "BP05-SR10",
+   "name": "Granny Smith",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "SR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Earth Pony",
+    "Granny Smith"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-SR10.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-SR11",
+   "copyKey": "BP05-SR11",
+   "name": "Lightning Dust",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "SR",
+   "cost": 1,
+   "inspiration": 1,
+   "keywords": [
+    "Pegasus",
+    "Lightning Dust"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-SR11.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-SR12",
+   "copyKey": "BP05-SR12",
+   "name": "Daring Do",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "SR",
+   "cost": 1,
+   "inspiration": 2,
+   "keywords": [
+    "Pegasus",
+    "Daring Do"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-SR12.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-SR13",
+   "copyKey": "BP05-SR13",
+   "name": "Ahuizotl",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "SR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Ahuizotl"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-SR13.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-SR14",
+   "copyKey": "BP05-SR14",
+   "name": "DJ Pon-3",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "SR",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Unicorn",
+    "DJ Pon-3"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-SR14.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-U01",
+   "copyKey": "BP05-U01",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "U",
+   "cost": 6,
+   "inspiration": 6,
+   "keywords": [
+    "Twilight Sparkle",
+    "Alicorn"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-U01.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-U02",
+   "copyKey": "BP05-U02",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "U",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-U02.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-U03",
+   "copyKey": "BP05-U03",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "U",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-U03.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-U04",
+   "copyKey": "BP05-U04",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "U",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-U04.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-U05",
+   "copyKey": "BP05-U05",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "U",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Earth Pony",
+    "Applejack"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-U05.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-U06",
+   "copyKey": "BP05-U06",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "U",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-U06.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-U07",
+   "copyKey": "BP05-U07",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "U",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Unicorn",
+    "Rarity"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-U07.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-U08",
+   "copyKey": "BP05-U08",
+   "name": "Spike",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "U",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Dragon",
+    "Spike"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-U08.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-U09",
+   "copyKey": "BP05-U09",
+   "name": "Princess Cadance",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "U",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Alicorn",
+    "Princess Cadance"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-U09.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-U10",
+   "copyKey": "BP05-U10",
+   "name": "Shining Armor",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "U",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Unicorn",
+    "Shining Armor"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-U10.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-U11",
+   "copyKey": "BP05-U11",
+   "name": "Discord",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "U",
+   "cost": 4,
+   "inspiration": 6,
+   "keywords": [
+    "Discord",
+    "Villain",
+    "Draconequis"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-U11.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-U12",
+   "copyKey": "BP05-U12",
+   "name": "Queen Chrysalis",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "U",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Villain",
+    "Changeling",
+    "Queen Chrysalis"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-U12.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-U13",
+   "copyKey": "BP05-U13",
+   "name": "King Sombra",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "U",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Unicorn",
+    "Villain",
+    "King Sombra"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-U13.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-U14",
+   "copyKey": "BP05-U14",
+   "name": "Apple Bloom",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "U",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Earth Pony",
+    "Apple Bloom"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-U14.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-U15",
+   "copyKey": "BP05-U15",
+   "name": "Sweetie Belle",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "U",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Unicorn",
+    "Sweetie Belle"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-U15.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-U16",
+   "copyKey": "BP05-U16",
+   "name": "Scootaloo",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "U",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Pegasus",
+    "Scootaloo"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-U16.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-U17",
+   "copyKey": "BP05-U17",
+   "name": "Babs Seed",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "U",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Earth Pony",
+    "Babs Seed"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-U17.webp",
+   "status": "upcoming"
+  },
+  {
+   "number": "BP05-U18",
+   "copyKey": "BP05-U18",
+   "name": "Muffins (Derpy)",
+   "type": "character",
+   "set": "BP05",
+   "rarity": "U",
+   "cost": 3,
+   "inspiration": 5,
+   "keywords": [
+    "Pegasus",
+    "Muffins"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP05/BP05-U18.webp",
+   "status": "upcoming"
+  }
+ ]
+}

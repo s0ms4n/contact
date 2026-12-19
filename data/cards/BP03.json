@@ -1,0 +1,3938 @@
+{
+ "set": "BP03",
+ "cards": [
+  {
+   "number": "※BP03-CR01",
+   "copyKey": "BP03-CR01",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "※CR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle",
+    "Nightmare Night"
+   ],
+   "text": "[Adventure] When this Character gets Treat, it gets +1 Inspiration until the end of turn.\nTreat for me! [Adventure][Remove Treat] Choose 1 Event in your Retirement Area, move it to Hand.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xCR01.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] When this Character gets Treat, it gets +1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "※BP03-CR01P",
+   "copyKey": "BP03-CR01",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "※CR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle",
+    "Nightmare Night"
+   ],
+   "text": "[Adventure] When this Character gets Treat, it gets +1 Inspiration until the end of turn.\nTreat for me! [Adventure][Remove Treat] Choose 1 Event in your Retirement Area, move it to Hand.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xCR01P.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] When this Character gets Treat, it gets +1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "※BP03-CR02",
+   "copyKey": "BP03-CR02",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "※CR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy",
+    "Nightmare Night"
+   ],
+   "text": "Treat for me! [Adventure][Remove Treat] Choose 1 Character in Rival's Adventure Area, it gets -2 Inspiration until the end of turn, this Character gets +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xCR02.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP03-CR02P",
+   "copyKey": "BP03-CR02",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "※CR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy",
+    "Nightmare Night"
+   ],
+   "text": "Treat for me! [Adventure][Remove Treat] Choose 1 Character in Rival's Adventure Area, it gets -2 Inspiration until the end of turn, this Character gets +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xCR02P.webp",
+   "status": "released",
+   "variant": "art"
+  },
+  {
+   "number": "※BP03-CR03",
+   "copyKey": "BP03-CR03",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "※CR",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie",
+    "Nightmare Night"
+   ],
+   "text": "Treat for me! [Adventure][Remove Treat] All of your ｢Nightmare Night｣ get +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xCR03.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP03-CR03P",
+   "copyKey": "BP03-CR03",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "※CR",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie",
+    "Nightmare Night"
+   ],
+   "text": "Treat for me! [Adventure][Remove Treat] All of your ｢Nightmare Night｣ get +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xCR03P.webp",
+   "status": "released",
+   "variant": "art"
+  },
+  {
+   "number": "※BP03-CR04",
+   "copyKey": "BP03-CR04",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "※CR",
+   "cost": 6,
+   "inspiration": 7,
+   "keywords": [
+    "Earth Pony",
+    "Applejack",
+    "Nightmare Night"
+   ],
+   "text": "[Adventure] If this Character has Candy, all of Rival's Characters get -1 Inspiration.\nTreat for you! [Appear] Place 1 Candy on any other ｢Nightmare Night｣.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xCR04.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] If this Character has Candy, all of Rival's Characters get -1 Inspiration."
+    }
+   ]
+  },
+  {
+   "number": "※BP03-CR04P",
+   "copyKey": "BP03-CR04",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "※CR",
+   "cost": 6,
+   "inspiration": 7,
+   "keywords": [
+    "Earth Pony",
+    "Applejack",
+    "Nightmare Night"
+   ],
+   "text": "[Adventure] If this Character has Candy, all of Rival's Characters get -1 Inspiration.\nTreat for you! [Appear] Place 1 Candy on any other ｢Nightmare Night｣.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xCR04P.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] If this Character has Candy, all of Rival's Characters get -1 Inspiration."
+    }
+   ]
+  },
+  {
+   "number": "※BP03-CR05",
+   "copyKey": "BP03-CR05",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "※CR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash",
+    "Nightmare Night"
+   ],
+   "text": "[Adventure] When you remove Treat from this Character, it gets +1 Inspiration until the end of turn.\nTreat for me! [Adventure][Tap, Remove Treat] The next ｢Nightmare Night｣ played gets -2 Cost of Force of Harmony when played from Hand.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xCR05.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] When you remove Treat from this Character, it gets +1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "※BP03-CR05P",
+   "copyKey": "BP03-CR05",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "※CR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash",
+    "Nightmare Night"
+   ],
+   "text": "[Adventure] When you remove Treat from this Character, it gets +1 Inspiration until the end of turn.\nTreat for me! [Adventure][Tap, Remove Treat] The next ｢Nightmare Night｣ played gets -2 Cost of Force of Harmony when played from Hand.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xCR05P.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] When you remove Treat from this Character, it gets +1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "※BP03-CR06",
+   "copyKey": "BP03-CR06",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "※CR",
+   "cost": 7,
+   "inspiration": 8,
+   "keywords": [
+    "Unicorn",
+    "Rarity",
+    "Nightmare Night"
+   ],
+   "text": "Treat for you! [Appear] Choose 1 ｢Nightmare Night｣ in your Adventure Area, place 1 Treat on it.\n[Pre-plan] If there are 3 or more ｢Nightmare Night｣ in your Retirement Area, choose 1 of Rival's Characters with Inspiration 5 or less to Retire.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xCR06.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "preplan",
+     "text": "[Pre-plan] If there are 3 or more ｢Nightmare Night｣ in your Retirement Area, choose 1 of Rival's Characters with Inspiration 5 or less to Retire."
+    }
+   ]
+  },
+  {
+   "number": "※BP03-CR06P",
+   "copyKey": "BP03-CR06",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "※CR",
+   "cost": 7,
+   "inspiration": 8,
+   "keywords": [
+    "Unicorn",
+    "Rarity",
+    "Nightmare Night"
+   ],
+   "text": "Treat for you! [Appear] Choose 1 ｢Nightmare Night｣ in your Adventure Area, place 1 Treat on it.\n[Pre-plan] If there are 3 or more ｢Nightmare Night｣ in your Retirement Area, choose 1 of Rival's Characters with Inspiration 5 or less to Retire.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xCR06P.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "preplan",
+     "text": "[Pre-plan] If there are 3 or more ｢Nightmare Night｣ in your Retirement Area, choose 1 of Rival's Characters with Inspiration 5 or less to Retire."
+    }
+   ]
+  },
+  {
+   "number": "※BP03-CR07",
+   "copyKey": "BP03-CR07",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "※CR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle"
+   ],
+   "text": "[Adventure] Whenever you discard a card, this Character gets +1 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xCR07.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] Whenever you discard a card, this Character gets +1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "※BP03-CR08",
+   "copyKey": "BP03-CR08",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "※CR",
+   "cost": 7,
+   "inspiration": 8,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy",
+    "Pet"
+   ],
+   "text": "[Appear] Choose 1 ｢Pet｣ with Cost of Force of Harmony 4 or less in your Retirement Area, move it to your Adventure Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xCR08.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Choose 1 ｢Pet｣ with Cost of Force of Harmony 4 or less in your Retirement Area, move it to your Adventure Area."
+    }
+   ]
+  },
+  {
+   "number": "※BP03-CR09",
+   "copyKey": "BP03-CR09",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "※CR",
+   "cost": 6,
+   "inspiration": 7,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie"
+   ],
+   "text": "[Appear] Choose 1 face-up Scene in Rival's Scene Area, turn it down, if you have 5 or more Scenes face down, flip another 1 Scene face down.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xCR09.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Choose 1 face-up Scene in Rival's Scene Area, turn it down, if you have 5 or more Scenes face down, flip another 1 Scene face down."
+    }
+   ]
+  },
+  {
+   "number": "※BP03-CR10",
+   "copyKey": "BP03-CR10",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "※CR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Earth Pony",
+    "Applejack"
+   ],
+   "text": "[Appear] If you have 8 or more Scenes in your Scene Area, this Character gets +3 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xCR10.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] If you have 8 or more Scenes in your Scene Area, this Character gets +3 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "※BP03-CR11",
+   "copyKey": "BP03-CR11",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "※CR",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash"
+   ],
+   "text": "[Adventure][Tap] Only tap this card if there are no other Characters in your Adventure Area. Choose 1 Character in Rival's Adventure Area, it gets -3 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xCR11.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "activated",
+     "text": "[Adventure][Tap] Only tap this card if there are no other Characters in your Adventure Area. Choose 1 Character in Rival's Adventure Area, it gets -3 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "※BP03-CR12",
+   "copyKey": "BP03-CR12",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "※CR",
+   "cost": 2,
+   "inspiration": 2,
+   "keywords": [
+    "Unicorn",
+    "Rarity"
+   ],
+   "text": "[Farewell] Choose 1 Item and 1 Event from your Retirement Area, move them to Hand.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xCR12.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "farewell",
+     "text": "[Farewell] Choose 1 Item and 1 Event from your Retirement Area, move them to Hand."
+    }
+   ]
+  },
+  {
+   "number": "※BP03-ER011D",
+   "copyKey": "BP03-ER01",
+   "name": "Nightmare Night Square",
+   "type": "scene",
+   "set": "BP03",
+   "rarity": "※ER",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "Your [Nightmare Night] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xER011D.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Nightmare Night] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "※BP03-ER011N",
+   "copyKey": "BP03-ER01",
+   "name": "Nightmare Night Square",
+   "type": "scene",
+   "set": "BP03",
+   "rarity": "※ER",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "Your [Nightmare Night] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xER011N.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Nightmare Night] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "※BP03-ER012D",
+   "copyKey": "BP03-ER01",
+   "name": "Nightmare Night Square",
+   "type": "scene",
+   "set": "BP03",
+   "rarity": "※ER",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "Your [Nightmare Night] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xER012D.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Nightmare Night] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "※BP03-ER012N",
+   "copyKey": "BP03-ER01",
+   "name": "Nightmare Night Square",
+   "type": "scene",
+   "set": "BP03",
+   "rarity": "※ER",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "Your [Nightmare Night] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xER012N.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Nightmare Night] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "※BP03-ER013D",
+   "copyKey": "BP03-ER01",
+   "name": "Nightmare Night Square",
+   "type": "scene",
+   "set": "BP03",
+   "rarity": "※ER",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "Your [Nightmare Night] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xER013D.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Nightmare Night] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "※BP03-ER013N",
+   "copyKey": "BP03-ER01",
+   "name": "Nightmare Night Square",
+   "type": "scene",
+   "set": "BP03",
+   "rarity": "※ER",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "Your [Nightmare Night] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xER013N.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Nightmare Night] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "※BP03-ER021D",
+   "copyKey": "BP03-ER02",
+   "name": "Nightmare Night Market",
+   "type": "scene",
+   "set": "BP03",
+   "rarity": "※ER",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "{Treat for you!} Put 1 <Treat> on your [Nightmare Night] in this Contact.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xER021D.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "{Treat for you!} Put 1 <Treat> on your [Nightmare Night] in this Contact."
+    }
+   ]
+  },
+  {
+   "number": "※BP03-ER021N",
+   "copyKey": "BP03-ER02",
+   "name": "Nightmare Night Market",
+   "type": "scene",
+   "set": "BP03",
+   "rarity": "※ER",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "{Treat for you!} Put 1 <Treat> on your [Nightmare Night] in this Contact.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xER021N.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "{Treat for you!} Put 1 <Treat> on your [Nightmare Night] in this Contact."
+    }
+   ]
+  },
+  {
+   "number": "※BP03-ER022D",
+   "copyKey": "BP03-ER02",
+   "name": "Nightmare Night Market",
+   "type": "scene",
+   "set": "BP03",
+   "rarity": "※ER",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "{Treat for you!} Put 1 <Treat> on your [Nightmare Night] in this Contact.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xER022D.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "{Treat for you!} Put 1 <Treat> on your [Nightmare Night] in this Contact."
+    }
+   ]
+  },
+  {
+   "number": "※BP03-ER022N",
+   "copyKey": "BP03-ER02",
+   "name": "Nightmare Night Market",
+   "type": "scene",
+   "set": "BP03",
+   "rarity": "※ER",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "{Treat for you!} Put 1 <Treat> on your [Nightmare Night] in this Contact.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xER022N.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "{Treat for you!} Put 1 <Treat> on your [Nightmare Night] in this Contact."
+    }
+   ]
+  },
+  {
+   "number": "※BP03-ER023D",
+   "copyKey": "BP03-ER02",
+   "name": "Nightmare Night Market",
+   "type": "scene",
+   "set": "BP03",
+   "rarity": "※ER",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "{Treat for you!} Put 1 <Treat> on your [Nightmare Night] in this Contact.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xER023D.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "{Treat for you!} Put 1 <Treat> on your [Nightmare Night] in this Contact."
+    }
+   ]
+  },
+  {
+   "number": "※BP03-ER023N",
+   "copyKey": "BP03-ER02",
+   "name": "Nightmare Night Market",
+   "type": "scene",
+   "set": "BP03",
+   "rarity": "※ER",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "{Treat for you!} Put 1 <Treat> on your [Nightmare Night] in this Contact.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xER023N.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "{Treat for you!} Put 1 <Treat> on your [Nightmare Night] in this Contact."
+    }
+   ]
+  },
+  {
+   "number": "※BP03-GR07",
+   "copyKey": "BP03-GR07",
+   "name": "Star Swirl the Bearded",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "※GR",
+   "cost": 6,
+   "inspiration": 7,
+   "keywords": [
+    "Unicorn",
+    "Star Swirl the Bearded"
+   ],
+   "text": "[Adventure][Tap] If there are 4 or more Events in your Retirement Area, place this card in your Story Area as a Plan.\n[Pre-plan] Draw 1 card.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xGR07.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "activated",
+     "text": "[Adventure][Tap] If there are 4 or more Events in your Retirement Area, place this card in your Story Area as a Plan."
+    },
+    {
+     "trigger": "preplan",
+     "text": "[Pre-plan] Draw 1 card."
+    }
+   ]
+  },
+  {
+   "number": "※BP03-GR08",
+   "copyKey": "BP03-GR08",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "※GR",
+   "cost": 6,
+   "inspiration": 7,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle",
+    "Star Swirl the Bearded"
+   ],
+   "text": "[Adventure] When your Plan's ability triggers, this Character gets +3 Inspiration until the end of turn, if the Plan was a ｢Star Swirl the Bearded｣, draw 1 card.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xGR08.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] When your Plan's ability triggers, this Character gets +3 Inspiration until the end of turn, if the Plan was a ｢Star Swirl the Bearded｣, draw 1 card."
+    }
+   ]
+  },
+  {
+   "number": "※BP03-GR09",
+   "copyKey": "BP03-GR09",
+   "name": "Princess Luna",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "※GR",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Alicorn",
+    "Princess Luna"
+   ],
+   "text": "[Adventure] All tapped Characters in your Adventure Area get +1 Inspiration.\n[Adventure][Tap] Choose 1 Character in your Adventure Area, tap it.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xGR09.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] All tapped Characters in your Adventure Area get +1 Inspiration."
+    },
+    {
+     "trigger": "activated",
+     "text": "[Adventure][Tap] Choose 1 Character in your Adventure Area, tap it."
+    }
+   ]
+  },
+  {
+   "number": "※BP03-GR10",
+   "copyKey": "BP03-GR10",
+   "name": "Nightmare Moon",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "※GR",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Villain",
+    "Alicorn",
+    "Nightmare Moon"
+   ],
+   "text": "[Adventure] Each tapped Character in Rival's Adventure Area gets -1 Inspiration.\n[Adventure][Tap] Choose 2 Characters in Rival's Adventure Area, tap them.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xGR10.webp",
+   "status": "chinese-exclusive",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] Each tapped Character in Rival's Adventure Area gets -1 Inspiration."
+    },
+    {
+     "trigger": "activated",
+     "text": "[Adventure][Tap] Choose 2 Characters in Rival's Adventure Area, tap them."
+    }
+   ]
+  },
+  {
+   "number": "※BP03-GR11",
+   "copyKey": "BP03-GR11",
+   "name": "Shining Armor",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "※GR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Unicorn",
+    "Shining Armor",
+    "Princess Cadance"
+   ],
+   "text": "[Farewell] Draw 1 card.\n[Adventure] If there is any ｢Princess Cadence｣ in your Adventure Area, it will not be Retired due to Contact.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xGR11.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "farewell",
+     "text": "[Farewell] Draw 1 card."
+    },
+    {
+     "trigger": "passive",
+     "text": "[Adventure] If there is any ｢Princess Cadence｣ in your Adventure Area, it will not be Retired due to Contact."
+    }
+   ]
+  },
+  {
+   "number": "※BP03-GR12",
+   "copyKey": "BP03-GR12",
+   "name": "Princess Cadance",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "※GR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Alicorn",
+    "Shining Armor",
+    "Princess Cadance"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xGR12.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP03-RR01",
+   "copyKey": "BP03-RR01",
+   "name": "Twilight Sparkle",
+   "type": "main_character",
+   "set": "BP03",
+   "rarity": "※RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xRR01.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP03-RR02",
+   "copyKey": "BP03-RR02",
+   "name": "Fluttershy",
+   "type": "main_character",
+   "set": "BP03",
+   "rarity": "※RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xRR02.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP03-RR03",
+   "copyKey": "BP03-RR03",
+   "name": "Pinkie Pie",
+   "type": "main_character",
+   "set": "BP03",
+   "rarity": "※RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xRR03.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP03-RR04",
+   "copyKey": "BP03-RR04",
+   "name": "Applejack",
+   "type": "main_character",
+   "set": "BP03",
+   "rarity": "※RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xRR04.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP03-RR05",
+   "copyKey": "BP03-RR05",
+   "name": "Rainbow Dash",
+   "type": "main_character",
+   "set": "BP03",
+   "rarity": "※RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xRR05.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP03-RR06",
+   "copyKey": "BP03-RR06",
+   "name": "Rarity",
+   "type": "main_character",
+   "set": "BP03",
+   "rarity": "※RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xRR06.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP03-SPR03",
+   "copyKey": "BP03-SPR03",
+   "name": "Legend of Nightmare Moon",
+   "type": "event",
+   "set": "BP03",
+   "rarity": "※SPR",
+   "cost": 4,
+   "keywords": [],
+   "text": "Each Character that has a <Treat> in your Adventure Area gets +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xSPR03.webp",
+   "status": "released",
+   "errata": "\"Has had\" now reads \"has\": only a Character that currently has a Treat counts."
+  },
+  {
+   "number": "※BP03-SPR04",
+   "copyKey": "BP03-SPR04",
+   "name": "Trick or Treat!",
+   "type": "event",
+   "set": "BP03",
+   "rarity": "※SPR",
+   "cost": 1,
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "{Treat for you!} Choose 1 [Nightmare Night] in your Adventure Area, it gets +1 Inspiration until the end of turn, put 1 <Treat> on it.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xSPR04.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP03-SPR06",
+   "copyKey": "BP03-SPR06",
+   "name": "Throwing Pumpkins",
+   "type": "event",
+   "set": "BP03",
+   "rarity": "※SPR",
+   "cost": 2,
+   "keywords": [],
+   "text": "Only use when there is any Character that has a <Treat> in your Adventure Area.\nEach Character in Rival's Adventure Area gets -1 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xSPR06.webp",
+   "status": "released",
+   "errata": "\"Has had\" now reads \"has\": only a Character that currently has a Treat counts."
+  },
+  {
+   "number": "※BP03-SPR08",
+   "copyKey": "BP03-SPR08",
+   "name": "Spooky Apple Pool",
+   "type": "event",
+   "set": "BP03",
+   "rarity": "※SPR",
+   "cost": 4,
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "Only use when there is any [Nightmare Night] in your Adventure Area.\nChoose 2 Characters in Rival's Adventure Area, they get -2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xSPR08.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP03-SPR11",
+   "copyKey": "BP03-SPR11",
+   "name": "Graffiti",
+   "type": "event",
+   "set": "BP03",
+   "rarity": "※SPR",
+   "cost": 2,
+   "keywords": [],
+   "text": "Choose 1 face-down Scene in your Scene Area, turn it up.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xSPR11.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP03-SPR16",
+   "copyKey": "BP03-SPR16",
+   "name": "Rafting",
+   "type": "event",
+   "set": "BP03",
+   "rarity": "※SPR",
+   "cost": 2,
+   "keywords": [],
+   "text": "Until the end of turn, each time a Character in your Adventure Area Retires in Contact, draw 1 card.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xSPR16.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP03-SPR17",
+   "copyKey": "BP03-SPR17",
+   "name": "Dragon Disguise",
+   "type": "event",
+   "set": "BP03",
+   "rarity": "※SPR",
+   "cost": 2,
+   "keywords": [
+    "Dragon"
+   ],
+   "text": "Only use when there is any [Dragon] in your Adventure Area. Choose 1 non [Dragon] in your Adventure Area, it gets +3 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xSPR17.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP03-SPR19",
+   "copyKey": "BP03-SPR19",
+   "name": "Electric Clouds",
+   "type": "event",
+   "set": "BP03",
+   "rarity": "※SPR",
+   "cost": 2,
+   "keywords": [
+    "Pegasus"
+   ],
+   "text": "Only use when there is any [Pegasus] in your Adventure Area. Choose 1 Character in Rival's Adventure Area, it gets -2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xSPR19.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP03-SPR20",
+   "copyKey": "BP03-SPR20",
+   "name": "Ingredient Purchase",
+   "type": "event",
+   "set": "BP03",
+   "rarity": "※SPR",
+   "cost": 3,
+   "keywords": [],
+   "text": "Reveal the top 5 cards of your Deck, choose 1 Item and 1 Character from them, add them to Hand, move the rest to the top of the Deck in any order.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xSPR20.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP03-SPR23",
+   "copyKey": "BP03-SPR23",
+   "name": "Candy Bowl",
+   "type": "item",
+   "set": "BP03",
+   "rarity": "※SPR",
+   "cost": 2,
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "Only Adorn [Nightmare Night]. Adorned Character gains \" {Adventure} When a <Treat> is put on this Character, this Character gets +2 Inspiration until the end of turn.\"",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xSPR23.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP03-SPR25",
+   "copyKey": "BP03-SPR25",
+   "name": "Memory Book",
+   "type": "item",
+   "set": "BP03",
+   "rarity": "※SPR",
+   "cost": 4,
+   "keywords": [],
+   "text": "Adorned Character gains \" {Adventure} This Character gets +1 Inspiration for each Event in your Retirement Area in your turn.\"",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xSPR25.webp",
+   "status": "released"
+  },
+  {
+   "number": "※BP03-SR13",
+   "copyKey": "BP03-SR13",
+   "name": "Queen Chrysalis",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "※SR",
+   "cost": 5,
+   "inspiration": 5,
+   "keywords": [
+    "Villain",
+    "Changeling",
+    "Queen Chrysalis"
+   ],
+   "text": "[Adventure][Tap] This Character gets +3 Inspiration until the end of turn. Only use when there is any Character with Inspiration 5 or more in Rival's Adventure Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-xSR13.webp",
+   "status": "chinese-exclusive",
+   "effects": [
+    {
+     "trigger": "activated",
+     "text": "[Adventure][Tap] This Character gets +3 Inspiration until the end of turn. Only use when there is any Character with Inspiration 5 or more in Rival's Adventure Area."
+    }
+   ]
+  },
+  {
+   "number": "BP03-C01",
+   "copyKey": "BP03-C01",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "C",
+   "cost": 6,
+   "inspiration": 8,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C01.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-C02",
+   "copyKey": "BP03-C02",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "C",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle",
+    "Nightmare Night"
+   ],
+   "text": "[Farewell] If there is any ｢Nightmare Night｣ in your Adventure Area, choose 1 Character in your Adventure Area, it gets +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C02.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "farewell",
+     "text": "[Farewell] If there is any ｢Nightmare Night｣ in your Adventure Area, choose 1 Character in your Adventure Area, it gets +2 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP03-C03",
+   "copyKey": "BP03-C03",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "C",
+   "cost": 5,
+   "inspiration": 7,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C03.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-C04",
+   "copyKey": "BP03-C04",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "C",
+   "cost": 6,
+   "inspiration": 7,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy",
+    "Pet"
+   ],
+   "text": "[Adventure] While in your turn, each ｢Pet｣ in your Adventure Area gets +2 Inspiration.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C04.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] While in your turn, each ｢Pet｣ in your Adventure Area gets +2 Inspiration."
+    }
+   ]
+  },
+  {
+   "number": "BP03-C05",
+   "copyKey": "BP03-C05",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "C",
+   "cost": 4,
+   "inspiration": 6,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C05.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-C06",
+   "copyKey": "BP03-C06",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "C",
+   "cost": 6,
+   "inspiration": 6,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie",
+    "Nightmare Night"
+   ],
+   "text": "[Adventure] This Character gets +1 Inspiration for each Character that has had a Treat in your and your Rival's Adventure Areas.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C06.webp",
+   "status": "released",
+   "errata": "\"Has had\" now reads \"has\": only a Character that currently has a Treat counts.",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] This Character gets +1 Inspiration for each Character that has had a Treat in your and your Rival's Adventure Areas."
+    }
+   ]
+  },
+  {
+   "number": "BP03-C07",
+   "copyKey": "BP03-C07",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "C",
+   "cost": 3,
+   "inspiration": 5,
+   "keywords": [
+    "Earth Pony",
+    "Applejack"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C07.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-C08",
+   "copyKey": "BP03-C08",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "C",
+   "cost": 2,
+   "inspiration": 4,
+   "keywords": [
+    "Earth Pony",
+    "Applejack",
+    "Nightmare Night"
+   ],
+   "text": "[Appear] Choose 1 other ｢Nightmare Night｣ in your Adventure Area, put 1 Treat on it.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C08.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Choose 1 other ｢Nightmare Night｣ in your Adventure Area, put 1 Treat on it."
+    }
+   ]
+  },
+  {
+   "number": "BP03-C09",
+   "copyKey": "BP03-C09",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "C",
+   "cost": 2,
+   "inspiration": 4,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C09.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-C10",
+   "copyKey": "BP03-C10",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "C",
+   "cost": 8,
+   "inspiration": 9,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash",
+    "Nightmare Night"
+   ],
+   "text": "This Character gets -1 Cost of Force of Harmony when played from Hand for each Character that has had a Treat in your Adventure Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C10.webp",
+   "status": "released",
+   "errata": "\"Has had\" now reads \"has\": only a Character that currently has a Treat counts."
+  },
+  {
+   "number": "BP03-C11",
+   "copyKey": "BP03-C11",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "C",
+   "cost": 1,
+   "inspiration": 2,
+   "keywords": [
+    "Unicorn",
+    "Rarity"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C11.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-C12",
+   "copyKey": "BP03-C12",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "C",
+   "cost": 3,
+   "inspiration": 2,
+   "keywords": [
+    "Unicorn",
+    "Rarity"
+   ],
+   "text": "[Adventure] While in Rival's turn, this Character gets +1 Inspiration for each Plan in your Story Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C12.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] While in Rival's turn, this Character gets +1 Inspiration for each Plan in your Story Area."
+    }
+   ]
+  },
+  {
+   "number": "BP03-C13",
+   "copyKey": "BP03-C13",
+   "name": "Spike",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "C",
+   "cost": 2,
+   "inspiration": 4,
+   "keywords": [
+    "Dragon",
+    "Spike"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C13.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-C14",
+   "copyKey": "BP03-C14",
+   "name": "Spike",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "C",
+   "cost": 1,
+   "inspiration": 1,
+   "keywords": [
+    "Dragon",
+    "Spike",
+    "Nightmare Night"
+   ],
+   "text": "Treat for you! [Appear] Choose 1 ｢Nightmare Night｣ in your Adventure Area, put 1 Treat on it.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C14.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-C15",
+   "copyKey": "BP03-C15",
+   "name": "Zecora",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "C",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Zebra",
+    "Zecora",
+    "Nightmare Night"
+   ],
+   "text": "Treat for you! [Appear] Choose 2 ｢Nightmare Night｣ in your Adventure Area, put 1 Treat on them separately.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C15.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-C16",
+   "copyKey": "BP03-C16",
+   "name": "Mayor Mare",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "C",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Earth Pony",
+    "Mayor Mare",
+    "Nightmare Night"
+   ],
+   "text": "Treat for you! [Adventure][Tap] Choose up to 2 ｢Nightmare Night｣ in your Adventure Area, put 1 Treat on them separately.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C16.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-C17",
+   "copyKey": "BP03-C17",
+   "name": "Apple Bloom",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "C",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Earth Pony",
+    "Apple Bloom"
+   ],
+   "text": "[Appear] If there are 5 or more Scenes in your Scene Area, this Character gets +3 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C17.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] If there are 5 or more Scenes in your Scene Area, this Character gets +3 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP03-C18",
+   "copyKey": "BP03-C18",
+   "name": "Sweetie Belle",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "C",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Unicorn",
+    "Sweetie Belle"
+   ],
+   "text": "[Appear] If there are 3 or more Events in your Retirement Area, this Character gets +3 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C18.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] If there are 3 or more Events in your Retirement Area, this Character gets +3 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP03-C19",
+   "copyKey": "BP03-C19",
+   "name": "Scootaloo",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "C",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Pegasus",
+    "Scootaloo"
+   ],
+   "text": "[Appear] If there is no other Character in your Adventure Area, this Character gets +3 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C19.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] If there is no other Character in your Adventure Area, this Character gets +3 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP03-C20",
+   "copyKey": "BP03-C20",
+   "name": "Big McIntosh",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "C",
+   "cost": 3,
+   "inspiration": 5,
+   "keywords": [
+    "Earth Pony",
+    "Big McIntosh"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C20.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-C21",
+   "copyKey": "BP03-C21",
+   "name": "Granny Smith",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "C",
+   "cost": 4,
+   "inspiration": 6,
+   "keywords": [
+    "Earth Pony",
+    "Granny Smith"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C21.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-C22",
+   "copyKey": "BP03-C22",
+   "name": "Cheerilee",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "C",
+   "cost": 5,
+   "inspiration": 7,
+   "keywords": [
+    "Earth Pony",
+    "Cheerilee"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C22.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-C23",
+   "copyKey": "BP03-C23",
+   "name": "Muffins",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "C",
+   "cost": 6,
+   "inspiration": 8,
+   "keywords": [
+    "Pegasus",
+    "Muffins"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C23.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-C24",
+   "copyKey": "BP03-C24",
+   "name": "Angel",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "C",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Fluttershy",
+    "Pet",
+    "Angel",
+    "Rabbit"
+   ],
+   "text": "[Adventure] While there are 3 or more ｢Fluttershy｣ in your Retirement Area, this Character gets +3 Inspiration in your turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C24.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] While there are 3 or more ｢Fluttershy｣ in your Retirement Area, this Character gets +3 Inspiration in your turn."
+    }
+   ]
+  },
+  {
+   "number": "BP03-C25",
+   "copyKey": "BP03-C25",
+   "name": "Twilight's Royal Trickery – Another Nightmare",
+   "type": "story",
+   "set": "BP03",
+   "rarity": "C",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "{Treat for you!} When promoted to this stage, choose 1 [Nightmare Night] in your Adventure Area, put 1 <Treat> on it.",
+   "stage": 1,
+   "storyTitle": "Twilight's Royal Trickery",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C25.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "{Treat for you!} When promoted to this stage, choose 1 [Nightmare Night] in your Adventure Area, put 1 <Treat> on it."
+    }
+   ]
+  },
+  {
+   "number": "BP03-C26",
+   "copyKey": "BP03-C26",
+   "name": "Twilight's Royal Trickery – The Mystery Deepens",
+   "type": "story",
+   "set": "BP03",
+   "rarity": "C",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "When promoted to this stage, draw 2 cards, discard 1 card.",
+   "stage": 2,
+   "storyTitle": "Twilight's Royal Trickery",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C26.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, draw 2 cards, discard 1 card."
+    }
+   ]
+  },
+  {
+   "number": "BP03-C27",
+   "copyKey": "BP03-C27",
+   "name": "Twilight's Royal Trickery – Familiar Foes",
+   "type": "story",
+   "set": "BP03",
+   "rarity": "C",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "When promoted to this stage, choose 1 Event and 1 [Nightmare Night] in your Retirement Area, add them to Hand.",
+   "stage": 3,
+   "storyTitle": "Twilight's Royal Trickery",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C27.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, choose 1 Event and 1 [Nightmare Night] in your Retirement Area, add them to Hand."
+    }
+   ]
+  },
+  {
+   "number": "BP03-C28",
+   "copyKey": "BP03-C28",
+   "name": "Twilight's Royal Trickery – Sneaky Sisters",
+   "type": "story",
+   "set": "BP03",
+   "rarity": "C",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "When promoted to this stage, you win the game.",
+   "stage": 4,
+   "storyTitle": "Twilight's Royal Trickery",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C28.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, you win the game."
+    }
+   ]
+  },
+  {
+   "number": "BP03-C29",
+   "copyKey": "BP03-C29",
+   "name": "Fluttershy's Firefly Fright – Anti-Nightmare Night",
+   "type": "story",
+   "set": "BP03",
+   "rarity": "C",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "{Treat for you!} When promoted to this stage, choose 1 [Nightmare Night] in your Adventure Area, put 1 <Treat> on it.",
+   "stage": 1,
+   "storyTitle": "Fluttershy's Firefly Fright",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C29.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "{Treat for you!} When promoted to this stage, choose 1 [Nightmare Night] in your Adventure Area, put 1 <Treat> on it."
+    }
+   ]
+  },
+  {
+   "number": "BP03-C30",
+   "copyKey": "BP03-C30",
+   "name": "Fluttershy's Firefly Fright – The Glow of Friendship",
+   "type": "story",
+   "set": "BP03",
+   "rarity": "C",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "When promoted to this stage, reveal the top 5 cards of your Deck, choose 2 [Nightmare Night] from them, add them to Hand, move the rest to the bottom of the Deck.",
+   "stage": 2,
+   "storyTitle": "Fluttershy's Firefly Fright",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C30.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, reveal the top 5 cards of your Deck, choose 2 [Nightmare Night] from them, add them to Hand, move the rest to the bottom of the Deck."
+    }
+   ]
+  },
+  {
+   "number": "BP03-C31",
+   "copyKey": "BP03-C31",
+   "name": "Fluttershy's Firefly Fright – The Shape in the Shadows",
+   "type": "story",
+   "set": "BP03",
+   "rarity": "C",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "When promoted to this stage, choose 1 Character in Rival's Adventure Area, it gets -3 Inspiration until the end of turn.",
+   "stage": 3,
+   "storyTitle": "Fluttershy's Firefly Fright",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C31.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, choose 1 Character in Rival's Adventure Area, it gets -3 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP03-C32",
+   "copyKey": "BP03-C32",
+   "name": "Fluttershy's Firefly Fright – Moonlight Reveal",
+   "type": "story",
+   "set": "BP03",
+   "rarity": "C",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "When promoted to this stage, you win the game.",
+   "stage": 4,
+   "storyTitle": "Fluttershy's Firefly Fright",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C32.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, you win the game."
+    }
+   ]
+  },
+  {
+   "number": "BP03-C33",
+   "copyKey": "BP03-C33",
+   "name": "Pinkie Pie's Haunted Kitchen – Suspicion at Sugarcube",
+   "type": "story",
+   "set": "BP03",
+   "rarity": "C",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "{Treat for you!} When promoted to this stage, choose 1 [Nightmare Night] in your Adventure Area, put 1 <Treat> on it.",
+   "stage": 1,
+   "storyTitle": "Pinkie Pie's Haunted Kitchen",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C33.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "{Treat for you!} When promoted to this stage, choose 1 [Nightmare Night] in your Adventure Area, put 1 <Treat> on it."
+    }
+   ]
+  },
+  {
+   "number": "BP03-C34",
+   "copyKey": "BP03-C34",
+   "name": "Pinkie Pie's Haunted Kitchen – Ghostprints",
+   "type": "story",
+   "set": "BP03",
+   "rarity": "C",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "{Treat for you!} When promoted to this stage, put 1 <Treat> on each [Nightmare Night] in your and your Rival's Adventure Areas.",
+   "stage": 2,
+   "storyTitle": "Pinkie Pie's Haunted Kitchen",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C34.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "{Treat for you!} When promoted to this stage, put 1 <Treat> on each [Nightmare Night] in your and your Rival's Adventure Areas."
+    }
+   ]
+  },
+  {
+   "number": "BP03-C35",
+   "copyKey": "BP03-C35",
+   "name": "Pinkie Pie's Haunted Kitchen – A Ghostly Encounter",
+   "type": "story",
+   "set": "BP03",
+   "rarity": "C",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "When promoted to this stage, each Character that has a <Treat> in your Adventure Area gets +2 Inspiration until the end of turn.",
+   "stage": 3,
+   "storyTitle": "Pinkie Pie's Haunted Kitchen",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C35.webp",
+   "status": "released",
+   "errata": "\"Has had\" now reads \"has\": only a Character that currently has a Treat counts.",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, each Character that has a <Treat> in your Adventure Area gets +2 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP03-C36",
+   "copyKey": "BP03-C36",
+   "name": "Pinkie Pie's Haunted Kitchen – Twin Pony Ghosties",
+   "type": "story",
+   "set": "BP03",
+   "rarity": "C",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "When promoted to this stage, you win the game.",
+   "stage": 4,
+   "storyTitle": "Pinkie Pie's Haunted Kitchen",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C36.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, you win the game."
+    }
+   ]
+  },
+  {
+   "number": "BP03-C37",
+   "copyKey": "BP03-C37",
+   "name": "Applejack's Missing Moonlight Map – Granny Smith's Map",
+   "type": "story",
+   "set": "BP03",
+   "rarity": "C",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "{Treat for you!} When promoted to this stage, choose 1 [Nightmare Night] in your Adventure Area, put 1 <Treat> on it.",
+   "stage": 1,
+   "storyTitle": "Applejack's Missing Moonlight Map",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C37.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "{Treat for you!} When promoted to this stage, choose 1 [Nightmare Night] in your Adventure Area, put 1 <Treat> on it."
+    }
+   ]
+  },
+  {
+   "number": "BP03-C38",
+   "copyKey": "BP03-C38",
+   "name": "Applejack's Missing Moonlight Map – Lost in the Deep Forest",
+   "type": "story",
+   "set": "BP03",
+   "rarity": "C",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "When promoted to this stage, if there is any Character that has a <Treat> in your Adventure Area, choose 1 face-down Scene in your Scene Area, turn it up.",
+   "stage": 2,
+   "storyTitle": "Applejack's Missing Moonlight Map",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C38.webp",
+   "status": "released",
+   "errata": "\"Has had\" now reads \"has\": only a Character that currently has a Treat counts.",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, if there is any Character that has a <Treat> in your Adventure Area, choose 1 face-down Scene in your Scene Area, turn it up."
+    }
+   ]
+  },
+  {
+   "number": "BP03-C39",
+   "copyKey": "BP03-C39",
+   "name": "Applejack's Missing Moonlight Map – The Bent Bark Oak",
+   "type": "story",
+   "set": "BP03",
+   "rarity": "C",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "When promoted to this stage, choose 1 Character that has no <Treat> in Rival's Adventure Area, it gets -4 Inspiration until the end of turn.",
+   "stage": 3,
+   "storyTitle": "Applejack's Missing Moonlight Map",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C39.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, choose 1 Character that has no <Treat> in Rival's Adventure Area, it gets -4 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP03-C40",
+   "copyKey": "BP03-C40",
+   "name": "Applejack's Missing Moonlight Map – The Lighted Path",
+   "type": "story",
+   "set": "BP03",
+   "rarity": "C",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "When promoted to this stage, you win the game.",
+   "stage": 4,
+   "storyTitle": "Applejack's Missing Moonlight Map",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C40.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, you win the game."
+    }
+   ]
+  },
+  {
+   "number": "BP03-C41",
+   "copyKey": "BP03-C41",
+   "name": "Rainbow Dash and the Phantom Flight Trial – For One Night Only",
+   "type": "story",
+   "set": "BP03",
+   "rarity": "C",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "{Treat for you!} When promoted to this stage, choose 1 [Nightmare Night] in your Adventure Area, put 1 <Treat> on it.",
+   "stage": 1,
+   "storyTitle": "Rainbow Dash and the Phantom Flight Trial",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C41.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "{Treat for you!} When promoted to this stage, choose 1 [Nightmare Night] in your Adventure Area, put 1 <Treat> on it."
+    }
+   ]
+  },
+  {
+   "number": "BP03-C42",
+   "copyKey": "BP03-C42",
+   "name": "Rainbow Dash and the Phantom Flight Trial – Echoes in the Fog",
+   "type": "story",
+   "set": "BP03",
+   "rarity": "C",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "When promoted to this stage, choose 1 Character that has no <Treat> in Rival's Adventure Area, it gets -2 Inspiration until the end of turn.",
+   "stage": 2,
+   "storyTitle": "Rainbow Dash and the Phantom Flight Trial",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C42.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, choose 1 Character that has no <Treat> in Rival's Adventure Area, it gets -2 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP03-C43",
+   "copyKey": "BP03-C43",
+   "name": "Rainbow Dash and the Phantom Flight Trial – Captain in Disguise",
+   "type": "story",
+   "set": "BP03",
+   "rarity": "C",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "When promoted to this stage, choose 1 Character that has a <Treat> in your Adventure Area, it gets +4 Inspiration until the end of turn.",
+   "stage": 3,
+   "storyTitle": "Rainbow Dash and the Phantom Flight Trial",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C43.webp",
+   "status": "released",
+   "errata": "\"Has had\" now reads \"has\": only a Character that currently has a Treat counts.",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, choose 1 Character that has a <Treat> in your Adventure Area, it gets +4 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP03-C44",
+   "copyKey": "BP03-C44",
+   "name": "Rainbow Dash and the Phantom Flight Trial – Spirit of the Skies",
+   "type": "story",
+   "set": "BP03",
+   "rarity": "C",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "When promoted to this stage, you win the game.",
+   "stage": 4,
+   "storyTitle": "Rainbow Dash and the Phantom Flight Trial",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C44.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, you win the game."
+    }
+   ]
+  },
+  {
+   "number": "BP03-C45",
+   "copyKey": "BP03-C45",
+   "name": "Rarity's Carousel Boo-tique – Spooktacular Glam",
+   "type": "story",
+   "set": "BP03",
+   "rarity": "C",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "{Treat for you!} When promoted to this stage, choose 1 [Nightmare Night] in your Adventure Area, put 1 <Treat> on it.",
+   "stage": 1,
+   "storyTitle": "Rarity's Carousel Boo-tique",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C45.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "{Treat for you!} When promoted to this stage, choose 1 [Nightmare Night] in your Adventure Area, put 1 <Treat> on it."
+    }
+   ]
+  },
+  {
+   "number": "BP03-C46",
+   "copyKey": "BP03-C46",
+   "name": "Rarity's Carousel Boo-tique – Special Effects",
+   "type": "story",
+   "set": "BP03",
+   "rarity": "C",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "When promoted to this stage, if there is any Character that has a <Treat> in your Adventure Area, choose 2 Plans in Rival's Story Area, Look at them.",
+   "stage": 2,
+   "storyTitle": "Rarity's Carousel Boo-tique",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C46.webp",
+   "status": "released",
+   "errata": "\"Has had\" now reads \"has\": only a Character that currently has a Treat counts.",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, if there is any Character that has a <Treat> in your Adventure Area, choose 2 Plans in Rival's Story Area, Look at them."
+    }
+   ]
+  },
+  {
+   "number": "BP03-C47",
+   "copyKey": "BP03-C47",
+   "name": "Rarity's Carousel Boo-tique – Scaring Away Business",
+   "type": "story",
+   "set": "BP03",
+   "rarity": "C",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "When promoted to this stage, draw 3 cards.",
+   "stage": 3,
+   "storyTitle": "Rarity's Carousel Boo-tique",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C47.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, draw 3 cards."
+    }
+   ]
+  },
+  {
+   "number": "BP03-C48",
+   "copyKey": "BP03-C48",
+   "name": "Rarity's Carousel Boo-tique – A Smashing Success",
+   "type": "story",
+   "set": "BP03",
+   "rarity": "C",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "When promoted to this stage, you win the game.",
+   "stage": 4,
+   "storyTitle": "Rarity's Carousel Boo-tique",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-C48.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "story",
+     "text": "When promoted to this stage, you win the game."
+    }
+   ]
+  },
+  {
+   "number": "BP03-CR01",
+   "copyKey": "BP03-CR01",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "CR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle",
+    "Nightmare Night"
+   ],
+   "text": "[Adventure] When a Treat is put on this Character, this Character gets +1 Inspiration until the end of turn.\nTreat for me! [Adventure][Remove the Treat on this Character] Choose 1 Event in your Retirement Area, move it to Hand.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-CR01.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] When a Treat is put on this Character, this Character gets +1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP03-CR02",
+   "copyKey": "BP03-CR02",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "CR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy",
+    "Nightmare Night"
+   ],
+   "text": "Treat for me! [Adventure][Remove the Treat on this Character] Choose 1 Character in Rival's Adventure Area, it gets -2 Inspiration until the end of turn, this Character gets +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-CR02.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-CR03",
+   "copyKey": "BP03-CR03",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "CR",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie",
+    "Nightmare Night"
+   ],
+   "text": "Treat for me! [Adventure][Remove the Treat on this Character] Each ｢Nightmare Night｣ in your Adventure Area gets +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-CR03.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-CR04",
+   "copyKey": "BP03-CR04",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "CR",
+   "cost": 6,
+   "inspiration": 7,
+   "keywords": [
+    "Earth Pony",
+    "Applejack",
+    "Nightmare Night"
+   ],
+   "text": "[Adventure] While this Character has a Treat, each Character in Rival's Adventure Area gets -1 Inspiration.\nTreat for you! [Appear] Choose 1 other ｢Nightmare Night｣ in your Adventure Area, put 1 Treat on it.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-CR04.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] While this Character has a Treat, each Character in Rival's Adventure Area gets -1 Inspiration."
+    }
+   ]
+  },
+  {
+   "number": "BP03-CR05",
+   "copyKey": "BP03-CR05",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "CR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash",
+    "Nightmare Night"
+   ],
+   "text": "[Adventure] When a Treat on this Character is Removed, this Character gets +1 Inspiration until the end of turn.\nTreat for me! [Adventure][Tap, Remove the Treat on this Character] The next ｢Nightmare Night｣ gets -2 Cost of Force of Harmony when played from Hand until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-CR05.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] When a Treat on this Character is Removed, this Character gets +1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP03-CR06",
+   "copyKey": "BP03-CR06",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "CR",
+   "cost": 7,
+   "inspiration": 8,
+   "keywords": [
+    "Unicorn",
+    "Rarity",
+    "Nightmare Night"
+   ],
+   "text": "Treat for you! [Appear] Choose 1 ｢Nightmare Night｣ in your Adventure Area, put 1 Treat on it.\n[Pre-plan] If there are 3 or more ｢Nightmare Night｣ in your Retirement Area, choose 1 Character with Inspiration 5 or more in Rival's Adventure Area to Retire.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-CR06.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "preplan",
+     "text": "[Pre-plan] If there are 3 or more ｢Nightmare Night｣ in your Retirement Area, choose 1 Character with Inspiration 5 or more in Rival's Adventure Area to Retire."
+    }
+   ]
+  },
+  {
+   "number": "BP03-CR07",
+   "copyKey": "BP03-CR07",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "CR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle"
+   ],
+   "text": "[Adventure] Each time you discard a card, this Character gets +1 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-CR07.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] Each time you discard a card, this Character gets +1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP03-CR08",
+   "copyKey": "BP03-CR08",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "CR",
+   "cost": 7,
+   "inspiration": 8,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy",
+    "Pet"
+   ],
+   "text": "[Appear] Choose 1 ｢Pet｣ with Inspiration 4 or less in your Retirement Area, move it to Adventure Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-CR08.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Choose 1 ｢Pet｣ with Inspiration 4 or less in your Retirement Area, move it to Adventure Area."
+    }
+   ]
+  },
+  {
+   "number": "BP03-CR09",
+   "copyKey": "BP03-CR09",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "CR",
+   "cost": 6,
+   "inspiration": 7,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie"
+   ],
+   "text": "[Appear] Choose 1 face-up Scene in Rival's Scene Area, turn it down. If there are 5 or more face-down Scenes in your Scene Area, choose 2 face-up Scenes in Rival's Scene Area, turn them down instead.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-CR09.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Choose 1 face-up Scene in Rival's Scene Area, turn it down. If there are 5 or more face-down Scenes in your Scene Area, choose 2 face-up Scenes in Rival's Scene Area, turn them down instead."
+    }
+   ]
+  },
+  {
+   "number": "BP03-CR10",
+   "copyKey": "BP03-CR10",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "CR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Earth Pony",
+    "Applejack"
+   ],
+   "text": "[Appear] If there are 8 or more Scenes in your Scene Area, this Character gets +3 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-CR10.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] If there are 8 or more Scenes in your Scene Area, this Character gets +3 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP03-CR11",
+   "copyKey": "BP03-CR11",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "CR",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash"
+   ],
+   "text": "[Adventure][Tap] Choose 1 Character in Rival's Adventure Area, it gets -3 Inspiration until the end of turn. Only use when there is no other Character in your Adventure Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-CR11.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "activated",
+     "text": "[Adventure][Tap] Choose 1 Character in Rival's Adventure Area, it gets -3 Inspiration until the end of turn. Only use when there is no other Character in your Adventure Area."
+    }
+   ]
+  },
+  {
+   "number": "BP03-CR12",
+   "copyKey": "BP03-CR12",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "CR",
+   "cost": 2,
+   "inspiration": 2,
+   "keywords": [
+    "Unicorn",
+    "Rarity"
+   ],
+   "text": "[Farewell] Choose 1 Item and 1 Event in your Retirement Area, add them to Hand.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-CR12.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "farewell",
+     "text": "[Farewell] Choose 1 Item and 1 Event in your Retirement Area, add them to Hand."
+    }
+   ]
+  },
+  {
+   "number": "BP03-ER01",
+   "copyKey": "BP03-ER01",
+   "name": "Nightmare Night Square",
+   "type": "scene",
+   "set": "BP03",
+   "rarity": "ER",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "Your [Nightmare Night] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-ER01.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Nightmare Night] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "BP03-ER02",
+   "copyKey": "BP03-ER02",
+   "name": "Nightmare Night Market",
+   "type": "scene",
+   "set": "BP03",
+   "rarity": "ER",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "{Treat for you!} Put 1 <Treat> on your [Nightmare Night] in this Contact.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-ER02.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "{Treat for you!} Put 1 <Treat> on your [Nightmare Night] in this Contact."
+    }
+   ]
+  },
+  {
+   "number": "BP03-ER012",
+   "copyKey": "BP03-ER01",
+   "name": "Nightmare Night Square",
+   "type": "scene",
+   "set": "BP03",
+   "rarity": "ER",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "Your [Nightmare Night] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-ER012.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Nightmare Night] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "BP03-ER013",
+   "copyKey": "BP03-ER01",
+   "name": "Nightmare Night Square",
+   "type": "scene",
+   "set": "BP03",
+   "rarity": "ER",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "Your [Nightmare Night] gets +1 Inspiration until the end of this Contact.",
+   "everyday": true,
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-ER013.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "Your [Nightmare Night] gets +1 Inspiration until the end of this Contact."
+    }
+   ]
+  },
+  {
+   "number": "BP03-ER022",
+   "copyKey": "BP03-ER02",
+   "name": "Nightmare Night Market",
+   "type": "scene",
+   "set": "BP03",
+   "rarity": "ER",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "{Treat for you!} Put 1 <Treat> on your [Nightmare Night] in this Contact.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-ER022.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "{Treat for you!} Put 1 <Treat> on your [Nightmare Night] in this Contact."
+    }
+   ]
+  },
+  {
+   "number": "BP03-ER023",
+   "copyKey": "BP03-ER02",
+   "name": "Nightmare Night Market",
+   "type": "scene",
+   "set": "BP03",
+   "rarity": "ER",
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "{Treat for you!} Put 1 <Treat> on your [Nightmare Night] in this Contact.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-ER023.webp",
+   "status": "released",
+   "variant": "art",
+   "effects": [
+    {
+     "trigger": "inspire",
+     "text": "{Treat for you!} Put 1 <Treat> on your [Nightmare Night] in this Contact."
+    }
+   ]
+  },
+  {
+   "number": "BP03-GR01",
+   "copyKey": "BP03-GR01",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "GR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle",
+    "Nightmare Night"
+   ],
+   "text": "Treat for you! [Appear] Choose 1 ｢Nightmare Night｣ in your Adventure Area, put 1 Treat on it.\n[Pre-plan] If there is any ｢Nightmare Night｣ in your Adventure Area, choose 1 Character with Cost of Force of Harmony 4 or less in Rival's Adventure Area to Retire.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-GR01.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "preplan",
+     "text": "[Pre-plan] If there is any ｢Nightmare Night｣ in your Adventure Area, choose 1 Character with Cost of Force of Harmony 4 or less in Rival's Adventure Area to Retire."
+    }
+   ]
+  },
+  {
+   "number": "BP03-GR02",
+   "copyKey": "BP03-GR02",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "GR",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy",
+    "Nightmare Night"
+   ],
+   "text": "[Appear] Choose 1 Character that has had a Treat in your Adventure Area, it gets +3 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-GR02.webp",
+   "status": "released",
+   "errata": "\"Has had\" now reads \"has\": only a Character that currently has a Treat counts.",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Choose 1 Character that has had a Treat in your Adventure Area, it gets +3 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP03-GR03",
+   "copyKey": "BP03-GR03",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "GR",
+   "cost": 2,
+   "inspiration": 4,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie",
+    "Nightmare Night"
+   ],
+   "text": "Treat for you! [Appear] Put 1 Treat on each ｢Nightmare Night｣ in your and your Rival's Adventure Areas.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-GR03.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-GR04",
+   "copyKey": "BP03-GR04",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "GR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Earth Pony",
+    "Applejack",
+    "Nightmare Night"
+   ],
+   "text": "[Adventure] While this Character has a Treat, it gets +1 Inspiration.\n[Adventure] When a Treat is put on this Character, it gets +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-GR04.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] While this Character has a Treat, it gets +1 Inspiration."
+    },
+    {
+     "trigger": "passive",
+     "text": "[Adventure] When a Treat is put on this Character, it gets +2 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP03-GR05",
+   "copyKey": "BP03-GR05",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "GR",
+   "cost": 6,
+   "inspiration": 7,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash",
+    "Nightmare Night"
+   ],
+   "text": "[Adventure] While this Character has a Treat, it gets +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-GR05.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] While this Character has a Treat, it gets +2 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP03-GR06",
+   "copyKey": "BP03-GR06",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "GR",
+   "cost": 5,
+   "inspiration": 7,
+   "keywords": [
+    "Unicorn",
+    "Rarity",
+    "Nightmare Night"
+   ],
+   "text": "[Appear] If there is any Character that has had a Treat in your Adventure Area, choose 1 Plan in Rival's Story Area, Look at it.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-GR06.webp",
+   "status": "released",
+   "errata": "\"Has had\" now reads \"has\": only a Character that currently has a Treat counts.",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] If there is any Character that has had a Treat in your Adventure Area, choose 1 Plan in Rival's Story Area, Look at it."
+    }
+   ]
+  },
+  {
+   "number": "BP03-GR07",
+   "copyKey": "BP03-GR07",
+   "name": "Star Swirl the Bearded",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "GR",
+   "cost": 6,
+   "inspiration": 7,
+   "keywords": [
+    "Unicorn",
+    "Star Swirl the Bearded"
+   ],
+   "text": "[Adventure][Tap] Move this Character to Story Area, it becomes the Plan. Only use when there are 4 or more Events in your Retirement Area.\n[Pre-plan] Draw 1 card.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-GR07.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "activated",
+     "text": "[Adventure][Tap] Move this Character to Story Area, it becomes the Plan. Only use when there are 4 or more Events in your Retirement Area."
+    },
+    {
+     "trigger": "preplan",
+     "text": "[Pre-plan] Draw 1 card."
+    }
+   ]
+  },
+  {
+   "number": "BP03-GR08",
+   "copyKey": "BP03-GR08",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "GR",
+   "cost": 6,
+   "inspiration": 7,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle",
+    "Star Swirl the Bearded"
+   ],
+   "text": "[Adventure] When trigger Pre-plan effect, this Character gets +3 Inspiration until the end of turn. If the Pre-plan is ｢Star Swirl the Bearded｣, draw 1 card.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-GR08.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] When trigger Pre-plan effect, this Character gets +3 Inspiration until the end of turn. If the Pre-plan is ｢Star Swirl the Bearded｣, draw 1 card."
+    }
+   ]
+  },
+  {
+   "number": "BP03-GR09",
+   "copyKey": "BP03-GR09",
+   "name": "Princess Luna",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "GR",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Alicorn",
+    "Princess Luna"
+   ],
+   "text": "[Adventure] Each tapped Character in your Adventure Area gets +1 Inspiration.\n[Adventure][Tap] Choose 1 Character in your Adventure Area, tap it.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-GR09.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] Each tapped Character in your Adventure Area gets +1 Inspiration."
+    },
+    {
+     "trigger": "activated",
+     "text": "[Adventure][Tap] Choose 1 Character in your Adventure Area, tap it."
+    }
+   ]
+  },
+  {
+   "number": "BP03-GR10",
+   "copyKey": "BP03-GR10",
+   "name": "Nightmare Moon",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "GR",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Villain",
+    "Alicorn",
+    "Nightmare Moon"
+   ],
+   "text": "[Adventure] Each tapped Character in Rival's Adventure Area gets -1 Inspiration.\n[Adventure][Tap] Choose 2 Characters in Rival's Adventure Area, tap them.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-GR10.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] Each tapped Character in Rival's Adventure Area gets -1 Inspiration."
+    },
+    {
+     "trigger": "activated",
+     "text": "[Adventure][Tap] Choose 2 Characters in Rival's Adventure Area, tap them."
+    }
+   ]
+  },
+  {
+   "number": "BP03-GR11",
+   "copyKey": "BP03-GR11",
+   "name": "Shining Armor",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "GR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Unicorn",
+    "Shining Armor",
+    "Princess Cadance"
+   ],
+   "text": "[Farewell] Draw 1 card.\n[Adventure] While there is any ｢Princess Cadence｣ in your Adventure Area, this Character won't Retire in Contact.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-GR11.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "farewell",
+     "text": "[Farewell] Draw 1 card."
+    },
+    {
+     "trigger": "passive",
+     "text": "[Adventure] While there is any ｢Princess Cadence｣ in your Adventure Area, this Character won't Retire in Contact."
+    }
+   ]
+  },
+  {
+   "number": "BP03-GR12",
+   "copyKey": "BP03-GR12",
+   "name": "Princess Cadance",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "GR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Alicorn",
+    "Shining Armor",
+    "Princess Cadance"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-GR12.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-RR01",
+   "copyKey": "BP03-RR01",
+   "name": "Twilight Sparkle",
+   "type": "main_character",
+   "set": "BP03",
+   "rarity": "RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-RR01.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-RR02",
+   "copyKey": "BP03-RR02",
+   "name": "Fluttershy",
+   "type": "main_character",
+   "set": "BP03",
+   "rarity": "RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-RR02.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-RR03",
+   "copyKey": "BP03-RR03",
+   "name": "Pinkie Pie",
+   "type": "main_character",
+   "set": "BP03",
+   "rarity": "RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-RR03.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-RR04",
+   "copyKey": "BP03-RR04",
+   "name": "Applejack",
+   "type": "main_character",
+   "set": "BP03",
+   "rarity": "RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-RR04.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-RR05",
+   "copyKey": "BP03-RR05",
+   "name": "Rainbow Dash",
+   "type": "main_character",
+   "set": "BP03",
+   "rarity": "RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-RR05.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-RR06",
+   "copyKey": "BP03-RR06",
+   "name": "Rarity",
+   "type": "main_character",
+   "set": "BP03",
+   "rarity": "RR",
+   "keywords": [],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-RR06.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-SPR01",
+   "copyKey": "BP03-SPR01",
+   "name": "Nightmare Night Carnival",
+   "type": "event",
+   "set": "BP03",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "{Treat for you!} Put 1 <Treat> on each [Nightmare Night] in your Adventure Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-SPR01.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-SPR02",
+   "copyKey": "BP03-SPR02",
+   "name": "Nightmare Night Show",
+   "type": "event",
+   "set": "BP03",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [],
+   "text": "Only use when there is any Character that has a <Treat> in your Adventure Area.\nDraw 2 cards.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-SPR02.webp",
+   "status": "released",
+   "errata": "\"Has had\" now reads \"has\": only a Character that currently has a Treat counts."
+  },
+  {
+   "number": "BP03-SPR03",
+   "copyKey": "BP03-SPR03",
+   "name": "Legend of Nightmare Moon",
+   "type": "event",
+   "set": "BP03",
+   "rarity": "SPR",
+   "cost": 4,
+   "keywords": [],
+   "text": "Each Character that has a <Treat> in your Adventure Area gets +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-SPR03.webp",
+   "status": "released",
+   "errata": "\"Has had\" now reads \"has\": only a Character that currently has a Treat counts."
+  },
+  {
+   "number": "BP03-SPR04",
+   "copyKey": "BP03-SPR04",
+   "name": "Trick or Treat!",
+   "type": "event",
+   "set": "BP03",
+   "rarity": "SPR",
+   "cost": 1,
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "{Treat for you!} Choose 1 [Nightmare Night] in your Adventure Area, it gets +1 Inspiration until the end of turn, put 1 <Treat> on it.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-SPR04.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-SPR05",
+   "copyKey": "BP03-SPR05",
+   "name": "Candy Tasting",
+   "type": "event",
+   "set": "BP03",
+   "rarity": "SPR",
+   "cost": 1,
+   "keywords": [],
+   "text": "Only use when there is any Character that has a <Treat> in your Adventure Area. {Treat for me!} Choose 1 Character that has a <Treat> in your Adventure Area, it gets +3 Inspiration until the end of turn, Remove the <Treat> on this Character.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-SPR05.webp",
+   "status": "released",
+   "errata": "\"Has had\" now reads \"has\": only a Character that currently has a Treat counts."
+  },
+  {
+   "number": "BP03-SPR06",
+   "copyKey": "BP03-SPR06",
+   "name": "Throwing Pumpkins",
+   "type": "event",
+   "set": "BP03",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [],
+   "text": "Only use when there is any Character that has a <Treat> in your Adventure Area.\nEach Character in Rival's Adventure Area gets -1 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-SPR06.webp",
+   "status": "released",
+   "errata": "\"Has had\" now reads \"has\": only a Character that currently has a Treat counts."
+  },
+  {
+   "number": "BP03-SPR07",
+   "copyKey": "BP03-SPR07",
+   "name": "Spider Tossing",
+   "type": "event",
+   "set": "BP03",
+   "rarity": "SPR",
+   "cost": 3,
+   "keywords": [],
+   "text": "Only use when there is any Character that has a <Treat> in your Adventure Area.\nChoose 1 Character in Rival's Adventure Area, it gets -3 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-SPR07.webp",
+   "status": "released",
+   "errata": "\"Has had\" now reads \"has\": only a Character that currently has a Treat counts."
+  },
+  {
+   "number": "BP03-SPR08",
+   "copyKey": "BP03-SPR08",
+   "name": "Spooky Apple Pool",
+   "type": "event",
+   "set": "BP03",
+   "rarity": "SPR",
+   "cost": 4,
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "Only use when there is any [Nightmare Night] in your Adventure Area.\nChoose 2 Characters in Rival's Adventure Area, they get -2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-SPR08.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-SPR09",
+   "copyKey": "BP03-SPR09",
+   "name": "Stampede Accident",
+   "type": "event",
+   "set": "BP03",
+   "rarity": "SPR",
+   "cost": 4,
+   "keywords": [],
+   "text": "Only use when there are 3 Characters in Rival's Adventure Area. Choose 1 Character in Rival's Adventure Area to Retire.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-SPR09.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-SPR10",
+   "copyKey": "BP03-SPR10",
+   "name": "Feeding Time",
+   "type": "event",
+   "set": "BP03",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [],
+   "text": "Only use when there are 5 or more Scenes in your Scene Area. Choose 1 Character with Cost of Force of Harmony 2 or less in your Adventure Area, it gets +3 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-SPR10.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-SPR11",
+   "copyKey": "BP03-SPR11",
+   "name": "Graffiti",
+   "type": "event",
+   "set": "BP03",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [],
+   "text": "Choose 1 face-down Scene in your Scene Area, turn it up.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-SPR11.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-SPR12",
+   "copyKey": "BP03-SPR12",
+   "name": "Set Obstacle",
+   "type": "event",
+   "set": "BP03",
+   "rarity": "SPR",
+   "cost": 1,
+   "keywords": [],
+   "text": "Choose 1 face-up Scene with {Inspo Boost} in Rival's Scene Area, Rival can not use its {Inspo Boost} until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-SPR12.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-SPR13",
+   "copyKey": "BP03-SPR13",
+   "name": "Hospital Day",
+   "type": "event",
+   "set": "BP03",
+   "rarity": "SPR",
+   "cost": 3,
+   "keywords": [],
+   "text": "Move the top 2 cards of your Deck to Retirement Area, choose 1 Character in your Retirement Area, add it to Hand.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-SPR13.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-SPR14",
+   "copyKey": "BP03-SPR14",
+   "name": "Relaxing Reading",
+   "type": "event",
+   "set": "BP03",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [],
+   "text": "Move 1 Hand to the bottom of your Deck, draw 2 cards.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-SPR14.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-SPR15",
+   "copyKey": "BP03-SPR15",
+   "name": "Dust off",
+   "type": "event",
+   "set": "BP03",
+   "rarity": "SPR",
+   "cost": 3,
+   "keywords": [],
+   "text": "Only use when there is any Character Adorned with an Item in your Adventure Area.\nChoose 1 Adorning Item in your Adventure Area, move it to Retirement Area, each Character in your Adventure Area gets +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-SPR15.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-SPR16",
+   "copyKey": "BP03-SPR16",
+   "name": "Rafting",
+   "type": "event",
+   "set": "BP03",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [],
+   "text": "Until the end of turn, each time a Character in your Adventure Area Retires in Contact, draw 1 card.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-SPR16.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-SPR17",
+   "copyKey": "BP03-SPR17",
+   "name": "Dragon Disguise",
+   "type": "event",
+   "set": "BP03",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [
+    "Dragon"
+   ],
+   "text": "Only use when there is any [Dragon] in your Adventure Area. Choose 1 non [Dragon] in your Adventure Area, it gets +3 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-SPR17.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-SPR18",
+   "copyKey": "BP03-SPR18",
+   "name": "Stunt Show",
+   "type": "event",
+   "set": "BP03",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [],
+   "text": "Choose 1 Character in your Adventure Area, it gets +1 Inspiration until the end of turn, if it has Moved or Switched Positions in this turn, it gets +3 Inspiration instead.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-SPR18.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-SPR19",
+   "copyKey": "BP03-SPR19",
+   "name": "Electric Clouds",
+   "type": "event",
+   "set": "BP03",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [
+    "Pegasus"
+   ],
+   "text": "Only use when there is any [Pegasus] in your Adventure Area. Choose 1 Character in Rival's Adventure Area, it gets -2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-SPR19.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-SPR20",
+   "copyKey": "BP03-SPR20",
+   "name": "Ingredient Purchase",
+   "type": "event",
+   "set": "BP03",
+   "rarity": "SPR",
+   "cost": 3,
+   "keywords": [],
+   "text": "Reveal the top 5 cards of your Deck, choose 1 Item and 1 Character from them, add them to Hand, move the rest to the top of the Deck in any order.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-SPR20.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-SPR21",
+   "copyKey": "BP03-SPR21",
+   "name": "Photo Material",
+   "type": "event",
+   "set": "BP03",
+   "rarity": "SPR",
+   "cost": 1,
+   "keywords": [],
+   "text": "Reveal the top 2 cards of your Deck, choose 1 Item from them, add it to Hand, move the rest to Retirement Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-SPR21.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-SPR22",
+   "copyKey": "BP03-SPR22",
+   "name": "Candy Bag",
+   "type": "item",
+   "set": "BP03",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "Only Adorn [Nightmare Night]. Adorned Character gains \"{Adventure} Tap This Character gets +2 Inspiration until the end of turn.\" {Treat for you!} Adorned Character gains \"{Adventure} Tap Choose 1 [Nightmare Night] in your Adventure Area, put 1 <Treat> on it.\"",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-SPR22.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-SPR23",
+   "copyKey": "BP03-SPR23",
+   "name": "Candy Bowl",
+   "type": "item",
+   "set": "BP03",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [
+    "Nightmare Night"
+   ],
+   "text": "Only Adorn [Nightmare Night]. Adorned Character gains \" {Adventure} When a <Treat> is put on this Character, this Character gets +2 Inspiration until the end of turn.\"",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-SPR23.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-SPR24",
+   "copyKey": "BP03-SPR24",
+   "name": "Pinkie's Tent",
+   "type": "item",
+   "set": "BP03",
+   "rarity": "SPR",
+   "cost": 4,
+   "keywords": [
+    "Pinkie Pie"
+   ],
+   "text": "Only Adorn [Pinkie Pie]. When Adorned Character Retires, move this Item to Retirement Area and choose 1 Character in Rival's Adventure Area, it gets -2 Inspiration until the end of turn instead.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-SPR24.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-SPR25",
+   "copyKey": "BP03-SPR25",
+   "name": "Memory Book",
+   "type": "item",
+   "set": "BP03",
+   "rarity": "SPR",
+   "cost": 4,
+   "keywords": [],
+   "text": "Adorned Character gains \" {Adventure} This Character gets +1 Inspiration for each Event in your Retirement Area in your turn.\"",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-SPR25.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-SPR26",
+   "copyKey": "BP03-SPR26",
+   "name": "Love Potion",
+   "type": "item",
+   "set": "BP03",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [],
+   "text": "Adorned Character gains \"{Adventure} Tap Choose 2 Characters in your Adventure Area, they get +1 Inspiration until the end of turn.\"",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-SPR26.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-SPR27",
+   "copyKey": "BP03-SPR27",
+   "name": "Anemometer",
+   "type": "item",
+   "set": "BP03",
+   "rarity": "SPR",
+   "cost": 2,
+   "keywords": [
+    "Pegasus"
+   ],
+   "text": "Only Adorn [Pegasus].\nAdorned Character gains \"{Adventure} When this Character Moves or Switches Positions in your Adventure Area, it gets +2 Inspiration until the end of turn.\"",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-SPR27.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-SPR28",
+   "copyKey": "BP03-SPR28",
+   "name": "Globe",
+   "type": "item",
+   "set": "BP03",
+   "rarity": "SPR",
+   "cost": 1,
+   "keywords": [],
+   "text": "Adorned Character gains \"{Adventure} Tap. Look at the top card of your Scene Deck, move it to the top or the bottom of the Scene Deck.\"",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-SPR28.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-SR01",
+   "copyKey": "BP03-SR01",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "SR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle"
+   ],
+   "text": "[Adventure] When you use an Event, this Character gets +1 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-SR01.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] When you use an Event, this Character gets +1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP03-SR02",
+   "copyKey": "BP03-SR02",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "SR",
+   "cost": 6,
+   "inspiration": 7,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy",
+    "Pet"
+   ],
+   "text": "This Character gets -1 Cost of Force of Harmony when played from Hand for each ｢Pet｣ in your Adventure Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-SR02.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-SR03",
+   "copyKey": "BP03-SR03",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "SR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie"
+   ],
+   "text": "[Appear] Look at the top card of your Deck, put it at the top or the bottom of your Deck. Draw 1 card.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-SR03.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Look at the top card of your Deck, put it at the top or the bottom of your Deck. Draw 1 card."
+    }
+   ]
+  },
+  {
+   "number": "BP03-SR04",
+   "copyKey": "BP03-SR04",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "SR",
+   "cost": 1,
+   "inspiration": 1,
+   "keywords": [
+    "Earth Pony",
+    "Applejack"
+   ],
+   "text": "[Adventure] While you have no more face-down Scenes than face-up Scenes in your Scene Area, this Character gets +2 Inspiration.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-SR04.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] While you have no more face-down Scenes than face-up Scenes in your Scene Area, this Character gets +2 Inspiration."
+    }
+   ]
+  },
+  {
+   "number": "BP03-SR05",
+   "copyKey": "BP03-SR05",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "SR",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash"
+   ],
+   "text": "[Adventure] When a Character Moves or Switches Positions in your Adventure Area, this Character gets +1 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-SR05.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] When a Character Moves or Switches Positions in your Adventure Area, this Character gets +1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP03-SR06",
+   "copyKey": "BP03-SR06",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "SR",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Unicorn",
+    "Rarity"
+   ],
+   "text": "[Appear] Draw 1 card.\n[Pre-plan] Choose 1 ｢Unicorn｣ in your Retirement Area, add it to Hand.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-SR06.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Draw 1 card."
+    },
+    {
+     "trigger": "preplan",
+     "text": "[Pre-plan] Choose 1 ｢Unicorn｣ in your Retirement Area, add it to Hand."
+    }
+   ]
+  },
+  {
+   "number": "BP03-SR07",
+   "copyKey": "BP03-SR07",
+   "name": "Spike",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "SR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Dragon",
+    "Spike",
+    "Nightmare Night"
+   ],
+   "text": "[Appear] If there is any other ｢Nightmare Night｣ in your Adventure Area, draw 2 cards.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-SR07.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] If there is any other ｢Nightmare Night｣ in your Adventure Area, draw 2 cards."
+    }
+   ]
+  },
+  {
+   "number": "BP03-SR08",
+   "copyKey": "BP03-SR08",
+   "name": "Zecora",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "SR",
+   "cost": 2,
+   "inspiration": 3,
+   "keywords": [
+    "Zebra",
+    "Zecora",
+    "Nightmare Night"
+   ],
+   "text": "[Appear] Reveal the top 3 cards of your Deck, choose 1 ｢Nightmare Night｣ from them, add it to Hand, move the rest to Retirement Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-SR08.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Reveal the top 3 cards of your Deck, choose 1 ｢Nightmare Night｣ from them, add it to Hand, move the rest to Retirement Area."
+    }
+   ]
+  },
+  {
+   "number": "BP03-SR09",
+   "copyKey": "BP03-SR09",
+   "name": "Mayor Mare",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "SR",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Earth Pony",
+    "Mayor Mare",
+    "Nightmare Night"
+   ],
+   "text": "[Appear] Reveal the top 5 cards of your Deck, choose 1 ｢Nightmare Night｣ from them, add it to Hand, move the rest to the bottom of the Deck.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-SR09.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Reveal the top 5 cards of your Deck, choose 1 ｢Nightmare Night｣ from them, add it to Hand, move the rest to the bottom of the Deck."
+    }
+   ]
+  },
+  {
+   "number": "BP03-SR10",
+   "copyKey": "BP03-SR10",
+   "name": "Princess Luna",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "SR",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Nightmare Night",
+    "Alicorn",
+    "Princess Luna"
+   ],
+   "text": "[Adventure] Each Character that has had a Treat in your Adventure Area gets +1 Inspiration.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-SR10.webp",
+   "status": "released",
+   "errata": "\"Has had\" now reads \"has\": only a Character that currently has a Treat counts.",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] Each Character that has had a Treat in your Adventure Area gets +1 Inspiration."
+    }
+   ]
+  },
+  {
+   "number": "BP03-SR11",
+   "copyKey": "BP03-SR11",
+   "name": "Nightmare Moon",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "SR",
+   "cost": 6,
+   "inspiration": 7,
+   "keywords": [
+    "Villain",
+    "Alicorn",
+    "Nightmare Moon"
+   ],
+   "text": "[Appear] Each Character in Rival's Adventure Area gets -1 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-SR11.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Each Character in Rival's Adventure Area gets -1 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP03-SR12",
+   "copyKey": "BP03-SR12",
+   "name": "Discord",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "SR",
+   "cost": 5,
+   "inspiration": 4,
+   "keywords": [
+    "Discord",
+    "Villain",
+    "Draconequus"
+   ],
+   "text": "[Appear] Choose 2 cards from Rival's Hand randomly, move them to Retirement Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-SR12.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Choose 2 cards from Rival's Hand randomly, move them to Retirement Area."
+    }
+   ]
+  },
+  {
+   "number": "BP03-SR13",
+   "copyKey": "BP03-SR13",
+   "name": "Queen Chrysalis",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "SR",
+   "cost": 5,
+   "inspiration": 5,
+   "keywords": [
+    "Villain",
+    "Changeling",
+    "Queen Chrysalis"
+   ],
+   "text": "[Adventure][Tap] This Character gets +3 Inspiration until the end of turn. Only use when there is any Character with Inspiration 5 or more in Rival's Adventure Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-SR13.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "activated",
+     "text": "[Adventure][Tap] This Character gets +3 Inspiration until the end of turn. Only use when there is any Character with Inspiration 5 or more in Rival's Adventure Area."
+    }
+   ]
+  },
+  {
+   "number": "BP03-SR14",
+   "copyKey": "BP03-SR14",
+   "name": "King Sombra",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "SR",
+   "cost": 4,
+   "inspiration": 4,
+   "keywords": [
+    "Unicorn",
+    "Villain",
+    "King Sombra"
+   ],
+   "text": "[Appear] Choose 1 Adorning Item in Rival's Adventure Area, move it to Retirement Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-SR14.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Choose 1 Adorning Item in Rival's Adventure Area, move it to Retirement Area."
+    }
+   ]
+  },
+  {
+   "number": "BP03-U01",
+   "copyKey": "BP03-U01",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "U",
+   "cost": 6,
+   "inspiration": 7,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle"
+   ],
+   "text": "[Adventure][Tap] Discard 1 card, this Character gets +3 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-U01.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "activated",
+     "text": "[Adventure][Tap] Discard 1 card, this Character gets +3 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP03-U02",
+   "copyKey": "BP03-U02",
+   "name": "Twilight Sparkle",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "U",
+   "cost": 1,
+   "inspiration": 2,
+   "keywords": [
+    "Unicorn",
+    "Twilight Sparkle"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-U02.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-U03",
+   "copyKey": "BP03-U03",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "U",
+   "cost": 4,
+   "inspiration": 4,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy"
+   ],
+   "text": "[Appear] If there is any Character with Cost of Force of Harmony 3 or less in your Adventure Area, draw 2 cards.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-U03.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] If there is any Character with Cost of Force of Harmony 3 or less in your Adventure Area, draw 2 cards."
+    }
+   ]
+  },
+  {
+   "number": "BP03-U04",
+   "copyKey": "BP03-U04",
+   "name": "Fluttershy",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "U",
+   "cost": 2,
+   "inspiration": 4,
+   "keywords": [
+    "Pegasus",
+    "Fluttershy"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-U04.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-U05",
+   "copyKey": "BP03-U05",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "U",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie"
+   ],
+   "text": "[Appear] Choose 2 face-up Scenes in your and your Rival's Scene Areas seperately, turn them down.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-U05.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] Choose 2 face-up Scenes in your and your Rival's Scene Areas seperately, turn them down."
+    }
+   ]
+  },
+  {
+   "number": "BP03-U06",
+   "copyKey": "BP03-U06",
+   "name": "Pinkie Pie",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "U",
+   "cost": 3,
+   "inspiration": 5,
+   "keywords": [
+    "Earth Pony",
+    "Pinkie Pie"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-U06.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-U07",
+   "copyKey": "BP03-U07",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "U",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Earth Pony",
+    "Applejack"
+   ],
+   "text": "If any face-down Scene in your Scene Area is turned up in this turn, this Character gets -2 Cost of Force of Harmony when played from Hand.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-U07.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-U08",
+   "copyKey": "BP03-U08",
+   "name": "Applejack",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "U",
+   "cost": 4,
+   "inspiration": 6,
+   "keywords": [
+    "Earth Pony",
+    "Applejack"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-U08.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-U09",
+   "copyKey": "BP03-U09",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "U",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash"
+   ],
+   "text": "[Farewell] Choose 1 ｢Pegasus｣ in your Adventure Area, it gets +2 Inspiration until the end of turn, Move it to an empty Slot in your Adventure Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-U09.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "farewell",
+     "text": "[Farewell] Choose 1 ｢Pegasus｣ in your Adventure Area, it gets +2 Inspiration until the end of turn, Move it to an empty Slot in your Adventure Area."
+    }
+   ]
+  },
+  {
+   "number": "BP03-U10",
+   "copyKey": "BP03-U10",
+   "name": "Rainbow Dash",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "U",
+   "cost": 5,
+   "inspiration": 7,
+   "keywords": [
+    "Pegasus",
+    "Rainbow Dash"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-U10.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-U11",
+   "copyKey": "BP03-U11",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "U",
+   "cost": 6,
+   "inspiration": 7,
+   "keywords": [
+    "Unicorn",
+    "Rarity"
+   ],
+   "text": "[Adventure] While Rival has more Plans than you in Story Area, this Character gets +2 Inspiration.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-U11.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] While Rival has more Plans than you in Story Area, this Character gets +2 Inspiration."
+    }
+   ]
+  },
+  {
+   "number": "BP03-U12",
+   "copyKey": "BP03-U12",
+   "name": "Rarity",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "U",
+   "cost": 6,
+   "inspiration": 8,
+   "keywords": [
+    "Unicorn",
+    "Rarity"
+   ],
+   "text": "",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-U12.webp",
+   "status": "released"
+  },
+  {
+   "number": "BP03-U13",
+   "copyKey": "BP03-U13",
+   "name": "Spike",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "U",
+   "cost": 5,
+   "inspiration": 6,
+   "keywords": [
+    "Dragon",
+    "Spike"
+   ],
+   "text": "[Pre-plan] Discard 1 card, choose 1 Event in your Retirement Area, add it to Hand.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-U13.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "preplan",
+     "text": "[Pre-plan] Discard 1 card, choose 1 Event in your Retirement Area, add it to Hand."
+    }
+   ]
+  },
+  {
+   "number": "BP03-U14",
+   "copyKey": "BP03-U14",
+   "name": "Philomena",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "U",
+   "cost": 5,
+   "inspiration": 4,
+   "keywords": [
+    "Pet",
+    "Phoenix",
+    "Philomena"
+   ],
+   "text": "[Farewell] Choose 1 ｢Phoenix｣ with Cost of Force of Harmony 4 or less in your Retirement Area, move it to Adventure Area.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-U14.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "farewell",
+     "text": "[Farewell] Choose 1 ｢Phoenix｣ with Cost of Force of Harmony 4 or less in your Retirement Area, move it to Adventure Area."
+    }
+   ]
+  },
+  {
+   "number": "BP03-U15",
+   "copyKey": "BP03-U15",
+   "name": "Daring Do",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "U",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Pegasus",
+    "Daring Do"
+   ],
+   "text": "[Adventure] If this Character is Adorned with an Item, it gets +2 Inspiration.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-U15.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] If this Character is Adorned with an Item, it gets +2 Inspiration."
+    }
+   ]
+  },
+  {
+   "number": "BP03-U16",
+   "copyKey": "BP03-U16",
+   "name": "Ahuizotl",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "U",
+   "cost": 4,
+   "inspiration": 5,
+   "keywords": [
+    "Ahuizotl"
+   ],
+   "text": "[Adventure] When an Adorning Item in your Adventure Area is moved to Retirement Area, this Character gets +2 Inspiration until the end of turn.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-U16.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "passive",
+     "text": "[Adventure] When an Adorning Item in your Adventure Area is moved to Retirement Area, this Character gets +2 Inspiration until the end of turn."
+    }
+   ]
+  },
+  {
+   "number": "BP03-U17",
+   "copyKey": "BP03-U17",
+   "name": "Flam",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "U",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Unicorn",
+    "Flam",
+    "Flim"
+   ],
+   "text": "[Appear] If there is any ｢Flim｣ in your Adventure Area, draw 1 card.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-U17.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "appear",
+     "text": "[Appear] If there is any ｢Flim｣ in your Adventure Area, draw 1 card."
+    }
+   ]
+  },
+  {
+   "number": "BP03-U18",
+   "copyKey": "BP03-U18",
+   "name": "Flim",
+   "type": "character",
+   "set": "BP03",
+   "rarity": "U",
+   "cost": 3,
+   "inspiration": 4,
+   "keywords": [
+    "Unicorn",
+    "Flam",
+    "Flim"
+   ],
+   "text": "[Farewell] If there is any ｢Flam｣ in your Adventure Area, draw 1 card.",
+   "artSource": "https://fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud/BP03/BP03-U18.webp",
+   "status": "released",
+   "effects": [
+    {
+     "trigger": "farewell",
+     "text": "[Farewell] If there is any ｢Flam｣ in your Adventure Area, draw 1 card."
+    }
+   ]
+  }
+ ]
+}

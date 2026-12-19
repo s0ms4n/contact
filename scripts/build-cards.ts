@@ -28,8 +28,14 @@ const clean = (s: unknown) => (typeof s === 'string' && s.trim() ? s.trim() : un
 function effectsFrom(text: string): ParsedCard['effects'] {
   const out: NonNullable<ParsedCard['effects']> = [];
   for (const line of text.split('\n')) {
-    const chip = /^\[([^\]]+)\]/.exec(line)?.[1]?.toLowerCase();
-    const trigger = chip ? TRIGGER[chip] : undefined;
+    const chips = [...line.matchAll(/^\[([^\]]+)\]|(?<=\])\[([^\]]+)\]/g)].map((m) =>
+      (m[1] ?? m[2]!).toLowerCase(),
+    );
+    const first = chips[0];
+    if (!first) continue;
+    let trigger = TRIGGER[first];
+    // "[Adventure]" is always-on; "[Adventure][Tap]" is a tap ability used in the Main Phase.
+    if (first === 'adventure') trigger = chips.includes('tap') ? 'activated' : 'passive';
     if (trigger) out.push({ trigger: trigger as never, text: line });
   }
   return out.length ? out : undefined;
@@ -46,6 +52,8 @@ try {
 } catch {}
 
 const report: string[] = [];
+const all: ParsedCard[] = [];
+const vanilla = new Set<string>();
 const bySet = new Map<string, ParsedCard[]>();
 for (const c of raw) {
   const type = TYPE[c.subtype];
@@ -90,9 +98,24 @@ for (const c of raw) {
     errata: clean(c.errata_note),
     effects,
   };
+  if (type === 'character' && !text && w && !w.missing) vanilla.add(c.card_number); // wiki page has no Ability row
   if (type === 'story' && !card.stage) report.push(`story without stage: ${c.card_number}`);
-  if (type === 'character' && !text && c.release_status === 'released')
-    report.push(`no text: ${c.card_number} ${c.name}`);
+  all.push(card);
+}
+
+// Variants (art/Shining printings) share their base card's text.
+const textByKey = new Map<string, ParsedCard>();
+for (const c of all) if (c.text && !textByKey.has(c.copyKey!)) textByKey.set(c.copyKey!, c);
+for (const card of all) {
+  if (card.type === 'character' && !card.text) {
+    const base = textByKey.get(card.copyKey!);
+    if (base) {
+      card.text = base.text;
+      card.effects = base.effects;
+    } else if (!vanilla.has(card.number) && card.status === 'released') {
+      report.push(`no text: ${card.number} ${card.name}`);
+    }
+  }
   (bySet.get(card.set) ?? bySet.set(card.set, []).get(card.set)!).push(card);
 }
 
