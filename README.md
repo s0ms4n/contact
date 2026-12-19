@@ -23,7 +23,8 @@ npm run dev -w @contact/server   # http://david-dev:3000, embedded DB in apps/se
 ```
 
 Config (env): `PORT`, `HOST`, `DATABASE_URL` (`postgres://...` or `file:path`), `SIGNUP` (`open`|`closed`),
-`SECURE_COOKIES`, `CARD_DATA_DIR`. The first account registered becomes the admin.
+`SECURE_COOKIES`, `CARD_DATA_DIR`, `ART_DIR`, `ART_SYNC` (`on`|`off`), `ART_DELAY_MS`, `ART_HOSTS`.
+Card art downloads slowly in the background on first start (about 70 minutes, 175 MB) and is then served locally. The first account registered becomes the admin.
 
 ## License
 

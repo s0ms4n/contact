@@ -1,17 +1,45 @@
 import cookie from '@fastify/cookie';
 import Fastify from 'fastify';
 import { cardFileSchema, cardQuerySchema } from '@contact/shared';
+import { ArtSync, readArt } from './art.js';
 import { registerAuth, requireAdmin } from './auth.js';
 import { searchCards, upsertCards } from './cards.js';
 import type { Config } from './config.js';
-import type { Db } from './db/index.js';
+import { schema, type Db } from './db/index.js';
+import { eq } from 'drizzle-orm';
 
-export async function buildApp(db: Db, cfg: Config) {
+export async function buildApp(db: Db, cfg: Config, art = new ArtSync(db, cfg)) {
   const app = Fastify({ logger: process.env.NODE_ENV !== 'test', bodyLimit: 20 * 1024 * 1024 });
   await app.register(cookie);
   registerAuth(app, db, cfg);
 
   app.get('/api/health', async () => ({ ok: true }));
+
+  app.get('/api/art/status', async () => art.status());
+
+  // Card art is served only from the local volume. A miss queues the card for the (rate-limited) background fetch.
+  app.get<{ Params: { number: string }; Querystring: { size?: string } }>(
+    '/api/art/:number',
+    async (req, reply) => {
+      const size = req.query.size === 'full' ? 'full' : 'thumb';
+      const number = req.params.number;
+      const buf = await readArt(cfg.artDir, size, number);
+      if (!buf) {
+        const [known] = await db
+          .select({ n: schema.cards.number })
+          .from(schema.cards)
+          .where(eq(schema.cards.number, number));
+        if (known) art.request(number);
+        return reply.code(404).header('cache-control', 'no-store').send({ error: 'art-not-cached' });
+      }
+      return reply
+        .header('content-type', 'image/webp')
+        .header('cache-control', 'public, max-age=31536000, immutable')
+        .send(buf);
+    },
+  );
+
+  app.addHook('onClose', async () => art.stop());
 
   app.get('/api/cards', async (req, reply) => {
     const q = cardQuerySchema.safeParse(req.query);

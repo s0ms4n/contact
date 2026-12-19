@@ -10,6 +10,10 @@ const cfg: Config = {
   signup: 'open',
   secureCookies: false,
   cardDataDir: '',
+  artDir: '',
+  artSync: 'off',
+  artDelayMs: 250,
+  artHosts: [],
 };
 
 type App = Awaited<ReturnType<typeof buildApp>>;

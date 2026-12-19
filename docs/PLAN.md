@@ -46,18 +46,17 @@ so `docker pull` stays small (target under 200 MB) and we don't redistribute Has
    set is a data PR plus a normal release. The schema is in `packages/shared`. The data is hand-entered and
    community-maintained: the public sources I found (fan wiki, retailer lists) have names and numbers but no card text.
    Admins can also import a file of the same shape through the API.
-2. **Art is fetched at runtime and cached on the volume, never baked in.**
-   - Source adapters are configurable. The default is the community wiki's public MediaWiki API (it lists every image
-     file and URL), the others are "local folder / zip" and a custom base URL.
-   - **Lazy by default**: the first time a card is shown, the server fetches the original once, makes WebP at 3 sizes
-     (240, 480, 900 px wide) with `sharp`, stores them in the `art` volume and serves them with long cache headers.
-     Browsing costs nothing until a card is seen.
-   - **Optional "Download all art" admin job**: resumable, rate-limited (a couple of requests a second), polite
-     User-Agent, progress bar and a total-size estimate before it starts.
-   - Cards without art show a styled placeholder (name, cost, type), so the app works fully offline with no art at all.
-   - Caveat: the images are copyrighted by their owners. We don't host or redistribute them. Each self-hoster
-     fetches them for personal use. The README says so, with an unaffiliated-fan-project disclaimer, and the
-     wiki's request limits are honored. Whether the wiki permits bulk fetching needs a check before the "download all" job ships.
+2. **Art is downloaded once per install, in the background, and served from the local volume** (decided, built).
+   - On first start the server walks every card's `artSource` and stores a thumbnail and a full image (WebP, as
+     published; no image library needed) in the `ART_DIR` volume. Released cards come first. It's resumable and skips
+     files already there.
+   - **Polite by design**: one request at a time, `ART_DELAY_MS` (default 1500, minimum 250) between requests, backoff on
+     429/5xx, an identifying User-Agent, a 5 MB cap, no redirects, and only hosts in `ART_HOSTS` (SSRF guard).
+     A full fill is about 2,700 requests, roughly 70 minutes and 175 MB, once.
+   - Visitors never touch the source: `GET /api/art/:number?size=thumb|full` serves from disk with immutable cache
+     headers. A miss returns 404 (the UI shows a placeholder) and queues that card next, still rate-limited.
+   - `GET /api/art/status` reports progress for an admin progress bar. `ART_SYNC=off` disables downloading.
+   - The default source is PonyRec's image storage. Their permission hasn't been asked yet; see CARD-DATA.md.
 
 ## Rules engine
 
