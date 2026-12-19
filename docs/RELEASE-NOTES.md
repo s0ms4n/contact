@@ -29,8 +29,9 @@ Then open `http://localhost:3000` and register: the first account is the adminis
 
 ## Know before you run it
 
-- **Card art** is downloaded by your server, once, from PonyRec's image storage (about 70 minutes, 175 MB). The maintainers
-  have asked PonyRec's owner for permission and have not had a reply. `ART_SYNC=off` turns downloading off.
+- **Card art** is downloaded by your server, once, from the image host in the card data (about 70 minutes, 175 MB), with the
+  host operator's agreement. The images are not part of this project and are cached only on your server. `ART_SYNC=off`
+  turns downloading off.
 - The simulator does not run card effects for you; you play them by hand, as at a real table. It checks the mechanical
   steps and warns about out-of-turn or unaffordable plays, with a manual override.
 - Rules come from the English Comprehensive Regulation; a few card interactions are left to the players by design.

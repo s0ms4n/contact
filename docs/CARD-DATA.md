@@ -27,6 +27,24 @@ own templates that still need inspecting.
   bots. Plain `/wiki/<Page>` article pages are allowed. Some crawlers get a 2.5-10 s crawl delay.
   The API was called about six times during research (before this was noticed); no further API use.
 
+## PonyRec: agreement (2026-12-19)
+
+PonyRec's maker replied and supports the project:
+
+- **Card data:** may be used; please credit PonyRec for it (done in `data/cards/CREDITS.md` and the README). Updated exports are
+  published at <https://ponyrec.net/data-export> as sets are released and errors are fixed.
+- **Images:** may be downloaded from PonyRec's image host, which is edge-cached. The images were given to PonyRec by Kayou US
+  for PonyRec's own use and PonyRec has no licence to redistribute them, so **do not credit PonyRec for images** and never
+  bundle or redistribute them. Contact only caches them on each installation's own disk.
+- **What the export page offers** (checked 2026-12-19): card data only, as JSON, with cost, keywords, Inspiration and effects
+  per card. One file for the 7 released sets (`/cards/export/all.json`, 1,043 cards), one that includes unreleased sets
+  (`/cards/export/everything.json`, BP05 and SD02, community translations), and one per set (`/cards/export/BP01.json`).
+  It has no art, no decks and no collections. It is a better source for future data updates than crawling, and could replace
+  `scripts/crawl-ponyrec.ts`; not yet wired in.
+- **Requested in return:** importing decks (and collections) from PonyRec so its users can move over easily. PonyRec has
+  deck APIs, currently used for its Tabletop Simulator mod and its own simulator, and offered to expose them to Contact.
+  Not built yet.
+
 ## Plan
 
 1. Ask the wiki admins (talk page) for a data export or permission for a one-off API pull, saying it feeds an

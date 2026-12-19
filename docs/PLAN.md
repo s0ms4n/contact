@@ -56,7 +56,8 @@ so `docker pull` stays small (target under 200 MB) and we don't redistribute Has
    - Visitors never touch the source: `GET /api/art/:number?size=thumb|full` serves from disk with immutable cache
      headers. A miss returns 404 (the UI shows a placeholder) and queues that card next, still rate-limited.
    - `GET /api/art/status` reports progress for an admin progress bar. `ART_SYNC=off` disables downloading.
-   - The default source is PonyRec's image storage. Their permission hasn't been asked yet; see CARD-DATA.md.
+   - The default source is the image host in the card data, used with its operator's agreement (see CARD-DATA.md). Images are
+     never redistributed and the project does not credit that host for them, at the operator's request.
 
 ## Rules engine: a shared table (see docs/SIMULATOR-DESIGN.md)
 

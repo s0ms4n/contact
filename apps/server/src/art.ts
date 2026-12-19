@@ -23,7 +23,7 @@ export interface ArtStatus {
 export const artFile = (dir: string, size: ArtSize, number: string) =>
   join(dir, size, createHash('sha1').update(number).digest('hex') + '.webp');
 
-/** PonyRec-style source: full image at .../SET/file.webp, thumbnail at .../SET/thumb/file.webp. */
+/** Source layout: full image at .../SET/file.webp, thumbnail at .../SET/thumb/file.webp. */
 export function sourceUrl(artSource: string, size: ArtSize): string {
   if (size === 'full') return artSource;
   const i = artSource.lastIndexOf('/');

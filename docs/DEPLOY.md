@@ -54,8 +54,9 @@ Card art is not part of the image. On first start the server downloads each card
 art has arrived the UI shows a placeholder, and asking for a card's art moves it to the front of the queue. The download
 survives restarts and never repeats files it already has.
 
-The default art source is PonyRec's image storage. The Contact maintainers have asked its owner for permission and have not
-had a reply yet; if you would rather not download from it, set `ART_SYNC=off`. Progress is at `/api/art/status`.
+The art is downloaded from the image host named in the card data (the hosts allowed are listed in `ART_HOSTS`), with the
+host operator's agreement. The images belong to their rights holders and are not redistributed by this project; they are cached
+only on your own server. Set `ART_SYNC=off` to skip downloading. Progress is at `/api/art/status`.
 
 ## HTTPS and reverse proxies
 

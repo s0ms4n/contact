@@ -7,7 +7,7 @@ If you reuse or adapt this data you must credit the sources below and share your
 ## Sources
 
 - **[PonyRec](https://ponyrec.net)**: card stats (cost, Inspiration), rarity, sets, keywords, release status, story
-  stages and titles, and the text of events, items, scenes, stories and tokens. Image locations point to their storage.
+  stages and titles, and the text of events, items, scenes, stories and tokens. Thanks to its maker for supporting this project.
 - **[Kayou My Little Pony card game wiki](https://kayoumylittleponycardgame.miraheze.org)** (CC BY-SA 4.0): character
   ability text, taken from each card's article. The wiki revision each text came from is recorded in
   `.cache/wiki/*.json` when the importer runs; article history lists the contributors.
