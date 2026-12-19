@@ -9,3 +9,8 @@ apps/web/e2e
 docs
 *.md
 !README.md
+.env
+.env.*
+data/pglite
+.cache
+**/.cache

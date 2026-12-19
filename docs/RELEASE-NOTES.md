@@ -34,6 +34,9 @@ Then open `http://localhost:3000` and register: the first account is the adminis
   steps and warns about out-of-turn or unaffordable plays, with a manual override.
 - Rules come from the English Comprehensive Regulation; a few card interactions are left to the players by design.
 - The game table is laid out for tablets and desktops (about 1000 px wide or more). The rest of the app works on phones.
+- Shuffles use a simple seeded generator and dice rolls share it. A determined player who reads the code could work out the
+  order of their own face-down Plans and deck. That is fine among friends and not for tournaments; a stronger generator is
+  planned.
 - Card data is a community compilation under CC BY-SA 4.0 and may contain mistakes. Please report them.
 
 ## Tested with

@@ -11,7 +11,8 @@ but your own server.
 - **Card browser**: every card, sortable and filterable (name, set, type, rarity, cost, Inspiration, keywords, text), grid or
   table view, with the official art once it has been downloaded. Rarer cards get a foil shimmer that never hides the text.
 - **Collections**: normal and foil copies per card, per-set progress, owned/missing filters, CSV or pasted-list import and
-  export, and an optional public profile page you can share.
+  export, and a profile page other players on your server can open (`/collection/<username>`). Collections are visible to other
+  signed-in players by default; each person can switch theirs to private in their settings.
 - **Deck builder**: live legality checks (1 Main Character, 50 Main Deck, 15 Scenes, a 4-stage Story), cost curve, a
   Story picker, reminders for cards you do not own, autosave, and copy/paste of plain-text lists.
 - **Online simulator**: create a table, send a code or invite link, pick decks and play. The table follows the way you
@@ -70,6 +71,7 @@ Environment variables for the server (the Docker image has working defaults):
 | `PORT`, `HOST`   | `3000`, `0.0.0.0`    | Where to listen                                                                 |
 | `DATABASE_URL`   | `file:./data/pglite` | `postgres://user:pass@host/db` for Postgres, or `file:path` for embedded PGlite |
 | `SIGNUP`         | `open`               | `closed`: only the first (admin) account can ever register                      |
+| `TRUST_PROXY`    | `false`              | `true` behind a reverse proxy, so login limits see each visitor's real address  |
 | `SECURE_COOKIES` | `false`              | Set `true` when served over HTTPS                                               |
 | `ART_SYNC`       | `on`                 | `off` stops background art downloads (cached art is still served)               |
 | `ART_DIR`        | `./data/art`         | Where art is cached (a volume in Docker)                                        |

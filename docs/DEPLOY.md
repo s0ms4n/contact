@@ -39,14 +39,15 @@ CONTACT_IMAGE=ghcr.io/razorgold/contact:1.0.0 docker compose up -d
 
 Put these in a `.env` file beside `docker-compose.yml` (every one is optional):
 
-| Variable            | Default         | Meaning                                                                 |
-| ------------------- | --------------- | ----------------------------------------------------------------------- |
-| `CONTACT_PORT`      | `3000`          | Port on the host                                                        |
-| `POSTGRES_PASSWORD` | `contact`       | Database password. Change it if the database port could ever be reached |
-| `SIGNUP`            | `open`          | `closed` stops new registrations (the admin keeps working)              |
-| `SECURE_COOKIES`    | `false`         | `true` once the site is served over HTTPS                               |
-| `ART_SYNC`          | `on`            | `off` stops background art downloads                                    |
-| `CONTACT_IMAGE`     | `contact:local` | Image name; set it to a published image to pull instead of build        |
+| Variable            | Default         | Meaning                                                                        |
+| ------------------- | --------------- | ------------------------------------------------------------------------------ |
+| `CONTACT_PORT`      | `3000`          | Port on the host                                                               |
+| `POSTGRES_PASSWORD` | `contact`       | Database password. Change it if the database port could ever be reached        |
+| `SIGNUP`            | `open`          | `closed` stops new registrations (the admin keeps working)                     |
+| `SECURE_COOKIES`    | `false`         | `true` once the site is served over HTTPS                                      |
+| `TRUST_PROXY`       | `false`         | `true` behind a reverse proxy, so login limits see each visitor's real address |
+| `ART_SYNC`          | `on`            | `off` stops background art downloads                                           |
+| `CONTACT_IMAGE`     | `contact:local` | Image name; set it to a published image to pull instead of build               |
 
 The database is not published on a host port, so only the app can reach it.
 
@@ -117,7 +118,6 @@ This keeps the database and the art in the `contact-data` volume (`DATABASE_URL`
 ## Troubleshooting
 
 - **Page loads but games never connect**: your proxy is not passing WebSockets (see above).
-- **"Your session has ended"** right after signing in over HTTPS: set `SECURE_COOKIES=true` (and the reverse proxy must
-  send `X-Forwarded-Proto`), or leave it `false` on plain HTTP.
+- **"Your session has ended"** right after signing in over HTTPS: set `SECURE_COOKIES=true`, or leave it `false` on plain HTTP.
 - **Cards show placeholders**: the art is still downloading (check `/api/art/status`), or `ART_SYNC=off`.
 - **Logs**: `docker compose logs -f app`.

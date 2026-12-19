@@ -35,7 +35,12 @@ export function registerWeb(app: FastifyInstance, webDir: string): boolean {
   };
 
   app.setNotFoundHandler((req, reply) => {
-    const path = decodeURIComponent((req.raw.url ?? '/').split('?')[0]!);
+    let path: string;
+    try {
+      path = decodeURIComponent((req.raw.url ?? '/').split('?')[0]!);
+    } catch {
+      return reply.code(400).send({ error: 'bad-url' }); // e.g. /%E0
+    }
     if (req.method !== 'GET' && req.method !== 'HEAD') return reply.code(404).send({ error: 'not-found' });
     if (path.startsWith('/api/') || path === '/ws') return reply.code(404).send({ error: 'not-found' });
     const file = normalize(join(root, path));

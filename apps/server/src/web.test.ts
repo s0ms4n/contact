@@ -24,6 +24,12 @@ async function make() {
 }
 
 describe('serving the web app', () => {
+  it('answers a malformed URL with a 400 instead of crashing', async () => {
+    const app = await make();
+    expect((await app.inject('/%E0%A4%A')).statusCode).toBe(400);
+    expect((await app.inject('/')).statusCode).toBe(200);
+  });
+
   it('serves files with the right type, and fingerprinted assets as immutable', async () => {
     const app = await make();
     const js = await app.inject('/assets/app-abc123.js');

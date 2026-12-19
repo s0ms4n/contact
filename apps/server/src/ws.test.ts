@@ -332,6 +332,36 @@ describe('websocket', () => {
     g.B.c.close();
   });
 
+  it('a player who leaves mid-game concedes it for good, even across a restart', async () => {
+    const g = await startedGame('leaver-a', 'leaver-b');
+    g.A.c.send({ t: 'table.leave' });
+    await g.A.c.next('table.state', (m) => m.table === null);
+    // no waiting for the debounce: the concede must already be written
+    const second = await buildApp(db, cfg);
+    await second.tables.restore();
+    expect(second.tables.tableOf(g.A.id)).toBeFalsy(); // the leaver is not pulled back into the game
+    const kept = second.tables.tableOf(g.B.id);
+    if (kept) expect(kept.phase).toBe('over'); // and the game is over for the one who stayed
+    await second.close();
+    g.A.c.close();
+    g.B.c.close();
+  });
+
+  it('tells both players when a pending undo is overtaken by a move', async () => {
+    const g = await startedGame('undo-x', 'undo-y');
+    const mover = g.first === 0 ? g.A : g.B;
+    const other = g.first === 0 ? g.B : g.A;
+    mover.c.send({ t: 'game.action', action: { type: 'draw' } });
+    await mover.c.next('game.update', (m) => m.view.players[g.first].hand.length === 6);
+    mover.c.send({ t: 'game.undo' });
+    await other.c.next('undo.pending');
+    other.c.send({ t: 'game.action', action: { type: 'ping' } });
+    expect((await other.c.next('undo.done')).accepted).toBe(false);
+    expect((await mover.c.next('undo.done')).accepted).toBe(false);
+    g.A.c.close();
+    g.B.c.close();
+  });
+
   it('ends on concede and offers a rematch', async () => {
     const g = await startedGame('mia', 'ned');
     g.A.c.send({ t: 'game.action', action: { type: 'concede' } });

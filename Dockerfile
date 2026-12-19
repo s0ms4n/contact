@@ -23,7 +23,8 @@ ENV NODE_ENV=production \
     WEB_DIR=/app/apps/web/dist
 WORKDIR /app/apps/server
 COPY --from=build --chown=node:node /app /app
-RUN mkdir -p /data && chown node:node /data
+# /data/art must exist and belong to `node`: a fresh named volume copies the ownership of the path it is mounted on
+RUN mkdir -p /data/art && chown -R node:node /data
 VOLUME /data
 USER node
 EXPOSE 3000

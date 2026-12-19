@@ -172,7 +172,7 @@ export class Table {
   act(seat: Seat, action: Action, reqId?: string) {
     if (this.phase !== 'playing' || !this.state)
       throw new UserError('not-playing', 'There is no game in progress');
-    this.cancelUndo(false);
+    this.cancelUndo(true); // any move overtakes a pending undo request; tell both screens
     const res = apply(this.mgr.ctx(), this.state, seat, action);
     if (EPHEMERAL_ACTIONS.has(action.type)) {
       this.both(() => ({ t: 'game.fx', by: seat, events: res.events }));
@@ -419,11 +419,14 @@ export class TableManager {
     }
   }
 
-  private leave(t: Table, seat: Seat, userId: string) {
+  private async leave(t: Table, seat: Seat, userId: string) {
     if (t.phase === 'playing' && t.state) {
       // Leaving a running game concedes it.
       t.act(seat, { type: 'concede' });
     }
+    // Write the finished game now: once a seat is empty the debounced save skips the table, and a restart would
+    // bring the game back as "playing".
+    if (t.state) await this.saveAll();
     this.byUser.delete(userId);
     t.seats[seat] = null;
     this.sendToUser(userId, { t: 'table.state', table: null });

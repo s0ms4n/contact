@@ -16,7 +16,11 @@ import { schema, type Db } from './db/index.js';
 import { eq } from 'drizzle-orm';
 
 export async function buildApp(db: Db, cfg: Config, art = new ArtSync(db, cfg)) {
-  const app = Fastify({ logger: process.env.NODE_ENV !== 'test', bodyLimit: 20 * 1024 * 1024 });
+  const app = Fastify({
+    logger: process.env.NODE_ENV !== 'test',
+    bodyLimit: 20 * 1024 * 1024,
+    trustProxy: cfg.trustProxy ?? false,
+  });
   await app.register(cookie);
   registerAuth(app, db, cfg);
   let defs = await loadDefs(db);

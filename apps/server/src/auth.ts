@@ -39,6 +39,7 @@ const limited = (key: string) => {
   return !!f && f.reset > Date.now() && f.n >= 10;
 };
 const fail = (key: string) => {
+  if (failures.size > 5000) for (const [k, v] of failures) if (v.reset <= Date.now()) failures.delete(k); // never grow without bound
   const f = failures.get(key);
   if (!f || f.reset <= Date.now()) failures.set(key, { n: 1, reset: Date.now() + 15 * 60_000 });
   else f.n++;
@@ -61,6 +62,8 @@ export function registerAuth(app: FastifyInstance, db: Db, cfg: Config) {
   app.post('/api/auth/register', async (req, reply) => {
     const body = credentialsSchema.safeParse(req.body);
     if (!body.success) return reply.code(400).send({ error: 'invalid', issues: body.error.issues });
+    if (cfg.signup === 'closed' && (await db.select({ id: users.id }).from(users).limit(1)).length > 0)
+      return reply.code(403).send({ error: 'signup-closed' }); // before the expensive hash
     const passwordHash = await hash(body.data.password);
     // Serialise registration so exactly one "first user" becomes admin, and apply the signup policy atomically.
     const result = await db.transaction(async (tx) => {
