@@ -5,6 +5,7 @@ import { ArtSync, readArt } from './art.js';
 import { registerAuth, requireAdmin } from './auth.js';
 import { searchCards, upsertCards } from './cards.js';
 import { loadDefs } from './defs.js';
+import { registerAppearance } from './appearance.js';
 import { registerCollection } from './collection.js';
 import { registerDecks } from './decks.js';
 import { TableManager } from './tables.js';
@@ -22,6 +23,7 @@ export async function buildApp(db: Db, cfg: Config, art = new ArtSync(db, cfg)) 
   const tables = new TableManager(db, () => defs, cfg.tableSaveDelayMs);
   registerDecks(app, db, () => defs);
   registerCollection(app, db, () => defs);
+  registerAppearance(app, db);
   await registerWs(app, tables);
 
   app.get('/api/health', async () => ({ ok: true }));

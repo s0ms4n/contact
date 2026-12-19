@@ -5,23 +5,42 @@ import { act, useTableUi } from '../../lib/tableUi';
 import { attachmentsOf, costOf, defOf, inspirationOf, isHidden, type Defs } from '../../lib/tableModel';
 import { CardArt } from '../CardArt';
 import { HoloCard } from '../HoloCard';
+import { useLookUrl } from '../../lib/appearance';
+import { useSocket } from '../../lib/socket';
 
 export const CARD_MIME = 'application/x-contact-card';
 
-export function CardBack({ className = '' }: { className?: string }) {
+/**
+ * A card back. With a seat it wears that player's sleeve (or Scene sleeve, for Scenes), if they have set one.
+ */
+export function CardBack({
+  className = '',
+  seat,
+  scene = false,
+}: {
+  className?: string;
+  seat?: 0 | 1;
+  scene?: boolean;
+}) {
+  const name = useSocket((s) => (seat === undefined ? undefined : s.table?.seats[seat]?.username));
+  const sleeve = useLookUrl(name, scene ? 'scene' : 'sleeve');
   return (
     <div
       className={`card-back relative aspect-[63/88] w-full overflow-hidden rounded-[5%/3.6%] border border-white/15 ${className}`}
       aria-label="Face-down card"
     >
-      <div className="absolute inset-[7%] grid place-items-center rounded-[4%/3%] border border-white/20">
-        <span
-          className="text-[0.5em] font-black uppercase tracking-[0.25em] text-white/50"
-          style={{ fontSize: 'calc(var(--cw) * 0.11)' }}
-        >
-          Contact
-        </span>
-      </div>
+      {sleeve ? (
+        <img src={sleeve} alt="" draggable={false} className="absolute inset-0 h-full w-full object-cover" />
+      ) : (
+        <div className="absolute inset-[7%] grid place-items-center rounded-[4%/3%] border border-white/20">
+          <span
+            className="text-[0.5em] font-black uppercase tracking-[0.25em] text-white/50"
+            style={{ fontSize: 'calc(var(--cw) * 0.11)' }}
+          >
+            Contact
+          </span>
+        </div>
+      )}
     </div>
   );
 }
@@ -160,11 +179,11 @@ export const GameCard = memo(function GameCard({
                   <CardArt card={def} />
                 </div>
                 <div className="absolute inset-0 grid place-items-center">
-                  <CardBack className="opacity-85" />
+                  <CardBack className="opacity-85" seat={c?.owner} scene={def?.type === 'scene'} />
                 </div>
               </div>
             ) : (
-              <CardBack />
+              <CardBack seat={c?.owner} scene={def?.type === 'scene'} />
             )
           ) : (
             <HoloCard tier={foilTier(def)} tilt={7}>

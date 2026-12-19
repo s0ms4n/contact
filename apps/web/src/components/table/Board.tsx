@@ -5,6 +5,8 @@ import { defOf, inspirationOf, isHidden, sides, type Defs, type Seat } from '../
 import { CARD_MIME, CardBack, GameCard } from './GameCard';
 import { FloatMenu, type MenuItem } from './FloatMenu';
 import { Trays } from './Trays';
+import { useLookUrl } from '../../lib/appearance';
+import { useSocket } from '../../lib/socket';
 
 interface P {
   view: GameView;
@@ -55,7 +57,11 @@ function Pile({
   menu,
   mine,
   drop,
+  seat,
+  scene = false,
 }: P & {
+  seat: Seat;
+  scene?: boolean;
   label: string;
   count: number;
   top?: string;
@@ -79,7 +85,7 @@ function Pile({
           <GameCard view={view} defs={defs} id={top} scale={0.62} noTap />
         </div>
       ) : (
-        <CardBack />
+        <CardBack seat={seat} scene={scene} />
       )}
       <span
         className="absolute -bottom-1 -right-1 grid min-w-[1.6em] place-items-center rounded-full bg-bg px-1 text-xs font-bold ring-1 ring-line"
@@ -144,7 +150,7 @@ function Support({ view, defs, p, seat }: P & { p: PlayerView; seat: Seat }) {
           >
             <div className="relative" style={{ width: 'calc(var(--cw) * 0.62)' }}>
               {id ? (
-                <CardBack />
+                <CardBack seat={seat} />
               ) : (
                 <div className="aspect-[63/88] rounded-[5%/3.6%] border border-dashed border-line/60" />
               )}
@@ -181,6 +187,7 @@ function Support({ view, defs, p, seat }: P & { p: PlayerView; seat: Seat }) {
         <Pile
           view={view}
           defs={defs}
+          seat={seat}
           label="Deck"
           count={p.deck.length}
           mine={mine}
@@ -189,6 +196,8 @@ function Support({ view, defs, p, seat }: P & { p: PlayerView; seat: Seat }) {
         <Pile
           view={view}
           defs={defs}
+          seat={seat}
+          scene
           label="Scene Deck"
           count={p.sceneDeck.length}
           mine={mine}
@@ -197,6 +206,7 @@ function Support({ view, defs, p, seat }: P & { p: PlayerView; seat: Seat }) {
         <Pile
           view={view}
           defs={defs}
+          seat={seat}
           label="Retired"
           count={p.retirement.length}
           top={retire}
@@ -282,7 +292,7 @@ function Hand({ view, defs, p, seat }: P & { p: PlayerView; seat: Seat }) {
               <GameCard view={view} defs={defs} id={id} />
             ) : (
               <div style={{ width: 'calc(var(--cw) * 0.62)' }}>
-                <CardBack />
+                <CardBack seat={seat} />
               </div>
             )}
           </div>
@@ -356,6 +366,24 @@ function Lanes({ view, defs }: P) {
   );
 }
 
+/** A player's play mat, behind their half of the table. */
+function Mat({ seat, top }: { seat: Seat; top: boolean }) {
+  const name = useSocket((s) => s.table?.seats[seat]?.username);
+  const url = useLookUrl(name, 'mat');
+  if (!url) return null;
+  return (
+    <div
+      aria-hidden
+      data-testid={top ? 'mat-opp' : 'mat-me'}
+      className={`pointer-events-none absolute inset-x-0 -z-10 h-1/2 bg-cover bg-center opacity-60 ${top ? 'top-0' : 'bottom-0'}`}
+      style={{
+        backgroundImage: `url(${url})`,
+        maskImage: `linear-gradient(to ${top ? 'bottom' : 'top'}, #000 55%, transparent)`,
+      }}
+    />
+  );
+}
+
 export function Board({ view, defs }: P) {
   const { me, opp, meId, oppId } = sides(view);
   const clear = () => {
@@ -365,10 +393,12 @@ export function Board({ view, defs }: P) {
   };
   return (
     <div
-      className="table-felt relative flex min-h-0 flex-1 flex-col justify-between gap-1 overflow-hidden px-3 py-2"
+      className="table-felt relative isolate flex min-h-0 flex-1 flex-col justify-between gap-1 overflow-hidden px-3 py-2"
       onClick={clear}
       data-testid="board"
     >
+      <Mat seat={oppId} top />
+      <Mat seat={meId} top={false} />
       <Hand view={view} defs={defs} p={opp} seat={oppId} />
       <Support view={view} defs={defs} p={opp} seat={oppId} />
       <Adventure view={view} defs={defs} p={opp} seat={oppId} />

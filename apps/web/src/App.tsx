@@ -11,6 +11,7 @@ import { CollectionPage } from './pages/Collection';
 import { DeckEditorPage } from './pages/DeckEditor';
 import { DecksPage } from './pages/Decks';
 import { JoinPage, PlayPage } from './pages/Play';
+import { SettingsPage } from './pages/Settings';
 import { TablePage } from './pages/Table';
 import { LoginPage } from './pages/Login';
 
@@ -135,6 +136,12 @@ function Nav() {
                 <div className="font-medium">{user.username}</div>
                 {user.isAdmin && <div className="text-xs text-mute">Administrator</div>}
               </div>
+              <Link
+                to="/settings"
+                className="block w-full rounded-md px-2 py-1.5 text-left text-sm text-mute hover:bg-raised hover:text-ink"
+              >
+                Settings
+              </Link>
               <button
                 onClick={() => void logout()}
                 className="w-full rounded-md px-2 py-1.5 text-left text-sm text-mute hover:bg-raised hover:text-ink"
@@ -242,6 +249,7 @@ export default function App() {
           <Route path="/decks" element={<DecksPage />} />
           <Route path="/decks/:id" element={<DeckEditorPage />} />
           <Route path="/play" element={<PlayPage />} />
+          <Route path="/settings" element={<SettingsPage />} />
           <Route path="/join/:code" element={<JoinPage />} />
           <Route path="/table" element={<TablePage />} />
           <Route path="/login" element={<LoginPage />} />

@@ -9,6 +9,7 @@ import { FxLayer } from '../components/table/Fx';
 import { GameCard } from '../components/table/GameCard';
 import { LogPanel, Preview, ResolutionZone, useCardNames } from '../components/table/Side';
 import { btnGhost, btnPrimary } from '../components/ui';
+import { useLook } from '../lib/appearance';
 import { useSocket } from '../lib/socket';
 import { act, useDefs, useTableUi } from '../lib/tableUi';
 import { sides, type Defs, type Seat } from '../lib/tableModel';
@@ -62,11 +63,19 @@ function Setup({ view, defs }: { view: GameView; defs: Defs }) {
   );
 }
 
-const REASON: Record<string, string> = {
-  'story-complete': 'completed their Story',
-  concede: 'conceded',
-  'deck-out': 'ran out of cards',
-};
+/** One sentence on why the game ended, written from the winner and loser (not just "who did what"). */
+function reasonText(reason: string | undefined, winner: string, loser: string) {
+  switch (reason) {
+    case 'story-complete':
+      return `${winner} completed their Story.`;
+    case 'concede':
+      return `${loser} conceded.`;
+    case 'deck-out':
+      return `${loser} ran out of cards.`;
+    default:
+      return reason ?? '';
+  }
+}
 
 function Over({
   view,
@@ -91,8 +100,8 @@ function Over({
           {draw ? 'Draw' : won ? 'You win!' : `${names[view.winner as Seat]} wins`}
         </h2>
         {view.reason && !draw && (
-          <p className="mt-2 text-mute">
-            {names[view.winner as Seat]} {REASON[view.reason] ?? view.reason}.
+          <p className="mt-2 text-mute" data-testid="over-reason">
+            {reasonText(view.reason, names[view.winner as Seat], names[view.winner === 0 ? 1 : 0])}
           </p>
         )}
         <div className="mt-6 flex justify-center gap-3">
@@ -315,6 +324,11 @@ export function TablePage() {
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
   }, []);
+  const seatNames = table?.seats.map((x) => x?.username).join(',') ?? '';
+  useEffect(() => {
+    // everyone's table look (mat and sleeves), fetched once per player
+    for (const n of seatNames.split(',')) if (n) void useLook.getState().load(n);
+  }, [seatNames]);
   useEffect(() => () => useTableUi.setState({ selected: null, hovered: null, mode: { kind: 'none' } }), []);
 
   if (!loaded) return null;
