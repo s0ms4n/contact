@@ -58,15 +58,21 @@ so `docker pull` stays small (target under 200 MB) and we don't redistribute Has
    - `GET /api/art/status` reports progress for an admin progress bar. `ART_SYNC=off` disables downloading.
    - The default source is PonyRec's image storage. Their permission hasn't been asked yet; see CARD-DATA.md.
 
-## Rules engine
+## Rules engine: a shared table (see docs/SIMULATOR-DESIGN.md)
 
-- State: per-player zones (main deck, scene deck, hand, 3 Adventure lanes, 4 stages with Plans, Scene Area, Retirement
-  Area), turn/phase/step, and a resolution queue. Setup includes mulligan and the asymmetric starting Scene.
-- Effects: a small declarative JSON op set (draw, reveal, move, +/- Inspiration, adorn, search...) with a TypeScript escape
-  hatch. A card without implemented text falls back to a "manual" prompt so any card is playable.
-- Tests: one scenario per rule (e.g. "tie retires both", "Promote blocked by a Plan at the target stage", "Intervene
-  takes the lowest Plan") plus a fuzz test (random legal play never throws and invariants hold).
-- Ambiguities are named rulings in `rulings.ts` so one line flips a reading.
+- **Players trigger card effects themselves**, as in a good tabletop simulator: they move cards between zones, tap, flip,
+  add Inspiration/cost modifiers with a duration, attach Items, Presents and Treats, reveal or look at the top of the
+  deck, and show what they mean with pings and targeting arrows. No per-card scripting is needed; card text is shown beside the card.
+- **Automatic**: setup (shuffle, draw, mulligan, Plans, starting Scenes, coin flip), start of turn (untap, draw, add Scene),
+  skipping Contact on turns 1-2, expiring "until end of turn / this Contact" modifiers, cleaning up Items and tokens
+  when a character leaves, and the two ways to end a game (Stage IV, empty deck).
+- **Contact helpers** (`boost`, `resolve_lane`, `promote`, `intervene`) do the arithmetic and bookkeeping but never apply card text.
+- Rules mismatches produce **warnings**, not blocks. Hard errors exist only to keep the table consistent.
+- Pure, seeded reducer `apply(ctx, state, actor, action) -> { state, events, warnings }`; hidden information is removed
+  by `viewFor`/`redactEvents` before anything leaves the server. Replays, reconnects and undo come from the action log.
+- Ambiguities are named rulings in `packages/engine/src/rulings.ts`.
+- Typed effects parsed from card text (Appear, Farewell, Pre-plan, passive, tap-activated) stay in the data as hints
+  for the UI (for example, highlighting a card's Appear text when it is played), not as automation.
 
 ## Collection and decks
 

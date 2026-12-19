@@ -1,0 +1,56 @@
+import type { CardId } from './state.js';
+
+/** Where a card goes. It always goes to its owner's side of the table. */
+export type ZoneRef =
+  | { zone: 'deck' | 'sceneDeck'; pos?: 'top' | 'bottom' }
+  | { zone: 'hand' | 'scenes' | 'retirement' | 'revealed' | 'looking' | 'removed' }
+  | { zone: 'adventure'; slot: number }
+  | { zone: 'plan'; stage: number };
+
+export type Action =
+  // setup
+  | { type: 'mulligan' }
+  | { type: 'keep' }
+  // moving things around
+  | { type: 'move'; card: CardId; to: ZoneRef; faceDown?: boolean }
+  | { type: 'draw'; n?: number }
+  | { type: 'reveal_top'; n: number; zone?: 'deck' | 'sceneDeck' }
+  | { type: 'look_top'; n: number }
+  | { type: 'shuffle'; zone: 'deck' | 'sceneDeck' }
+  | { type: 'tap'; card: CardId; tapped?: boolean }
+  | { type: 'flip'; card: CardId; faceDown?: boolean }
+  // playing cards (helper: pays Harmony, places the card, announces it)
+  | {
+      type: 'play';
+      card: CardId;
+      slot?: number;
+      target?: CardId;
+      pay?: CardId[];
+      costOverride?: number;
+      force?: boolean;
+    }
+  | { type: 'attach'; card: CardId; to: CardId }
+  | { type: 'create_token'; number: string; to: CardId }
+  // decorations players use to run effects by hand
+  | {
+      type: 'add_mod';
+      card: CardId;
+      inspiration?: number;
+      cost?: number;
+      until?: 'turn' | 'contact' | 'permanent';
+      source?: CardId;
+      label?: string;
+    }
+  | { type: 'remove_mod'; card: CardId; mod: string }
+  | { type: 'marker'; card: CardId; key: string; delta: number }
+  | { type: 'ping'; card?: CardId; text?: string }
+  | { type: 'arrow'; from: CardId; to: CardId; text?: string }
+  | { type: 'roll'; sides?: number }
+  | { type: 'coin' }
+  // turn flow and Contact helpers
+  | { type: 'next_phase' }
+  | { type: 'boost'; scene: CardId; target: CardId; amount: number; label?: string }
+  | { type: 'resolve_lane'; lane: number }
+  | { type: 'promote'; lane: number; force?: boolean }
+  | { type: 'intervene'; lane: number }
+  | { type: 'concede' };

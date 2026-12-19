@@ -1,0 +1,434 @@
+import { describe, expect, it } from 'vitest';
+import type { CardDef } from '../types.js';
+import { apply, createGame, type Ctx, type GameDeck } from './engine.js';
+import type { Action } from './actions.js';
+import { EngineError, type GameState } from './state.js';
+import { redactEvents, viewFor } from './view.js';
+
+const d = (number: string, type: CardDef['type'], x: Partial<CardDef> = {}): CardDef => ({
+  number,
+  name: number,
+  type,
+  set: 'T',
+  keywords: [],
+  text: '',
+  ...x,
+});
+
+function fixture() {
+  const defs = new Map<string, CardDef>();
+  const add = (c: CardDef) => defs.set(c.number, c);
+  for (let i = 0; i < 12; i++) add(d(`C${i}`, 'character', { cost: 1, inspiration: 2 + (i % 3) }));
+  add(d('BIG', 'character', { cost: 2, inspiration: 6 }));
+  add(d('EV', 'event', { cost: 1 }));
+  add(d('IT1', 'item', { cost: 1 }));
+  add(d('IT2', 'item', { cost: 1 }));
+  add(
+    d('PRE', 'character', {
+      cost: 1,
+      inspiration: 1,
+      effects: [{ trigger: 'preplan', text: '[Pre-plan] x' }],
+    }),
+  );
+  add(d('TK-PRESENT', 'token', { name: "Test's Present" }));
+  for (let i = 0; i < 15; i++) add(d(`S${i}`, 'scene'));
+  for (let st = 1; st <= 4; st++) add(d(`ST${st}`, 'story', { stage: st as 1 | 2 | 3 | 4, storyTitle: 'Q' }));
+  add(d('MC', 'main_character'));
+  const main = ['EV', 'IT1', 'IT2', 'BIG'];
+  for (let i = 0; i < 12; i++) main.push(`C${i}`, `C${i}`, `C${i}`);
+  main.push('PRE', 'PRE', 'PRE', 'PRE');
+  const deck: GameDeck = {
+    mainCharacter: 'MC',
+    main,
+    scene: Array.from({ length: 15 }, (_, i) => `S${i}`),
+    story: ['ST1', 'ST2', 'ST3', 'ST4'],
+  };
+  const ctx: Ctx = { defs };
+  return { ctx, deck };
+}
+
+/** A started game; player 0 always goes first so tests are readable. */
+function started(seed = 1) {
+  const { ctx, deck } = fixture();
+  let { state } = createGame(ctx, [deck, deck], seed);
+  if (state.first !== 0) ({ state } = createGame(ctx, [deck, deck], seed + 1));
+  for (let s = seed + 2; state.first !== 0; s++) ({ state } = createGame(ctx, [deck, deck], s));
+  const go = (st: GameState, p: 0 | 1, a: Action) => apply(ctx, st, p, a).state;
+  state = go(state, 0, { type: 'keep' });
+  state = go(state, 1, { type: 'keep' });
+  return { ctx, state, go };
+}
+
+const err = (f: () => unknown) => {
+  try {
+    f();
+  } catch (e) {
+    return (e as EngineError).code;
+  }
+  return null;
+};
+const hand = (st: GameState, p: 0 | 1, num: string) =>
+  st.players[p].hand.find((id) => st.cards[id]!.number === num);
+
+/** Put a specific card into a player's hand by pulling it from their deck (test helper). */
+function give(ctx: Ctx, st: GameState, p: 0 | 1, num: string): { st: GameState; id: string } {
+  const id =
+    st.players[p].deck.find((x) => st.cards[x]!.number === num) ??
+    st.players[p].hand.find((x) => st.cards[x]!.number === num);
+  if (!id) throw new Error(`no ${num}`);
+  if (st.players[p].hand.includes(id)) return { st, id };
+  return { st: apply(ctx, st, p, { type: 'move', card: id, to: { zone: 'hand' } }).state, id };
+}
+
+describe('setup', () => {
+  it('deals 5, lets each player keep, then places Plans and Scenes', () => {
+    const { ctx, deck } = fixture();
+    const { state } = createGame(ctx, [deck, deck], 7);
+    expect(state.status).toBe('setup');
+    expect(state.players[0].hand).toHaveLength(5);
+    expect(err(() => apply(ctx, state, 0, { type: 'draw' }))).toBe('not-started');
+    const a = apply(ctx, state, 0, { type: 'keep' }).state;
+    expect(a.status).toBe('setup');
+    const g = apply(ctx, a, 1, { type: 'keep' }).state;
+    expect(g.status).toBe('playing');
+    for (const p of [0, 1] as const) {
+      expect(g.players[p].plans.every(Boolean)).toBe(true);
+      expect(g.players[p].scenes).toHaveLength(1);
+    }
+    const first = g.first;
+    expect(g.cards[g.players[first].scenes[0]!]!.faceDown).toBe(true); // first player's Scene is face-down
+    expect(g.cards[g.players[first === 0 ? 1 : 0].scenes[0]!]!.faceDown).toBe(false);
+    expect(g.turn).toMatchObject({ n: 1, active: first, phase: 'main' });
+    expect(g.players[first].hand).toHaveLength(5); // no draw on the game's first turn
+  });
+
+  it('allows exactly one free mulligan', () => {
+    const { ctx, deck } = fixture();
+    const { state } = createGame(ctx, [deck, deck], 3);
+    const before = [...state.players[0].hand];
+    const m = apply(ctx, state, 0, { type: 'mulligan' }).state;
+    expect(m.players[0].hand).toHaveLength(5);
+    expect(m.players[0].hand).not.toEqual(before);
+    expect(m.players[0].deck).toHaveLength(state.players[0].deck.length);
+    expect(err(() => apply(ctx, m, 0, { type: 'mulligan' }))).toBe('already-ready');
+  });
+
+  it('is deterministic from the seed', () => {
+    const { ctx, deck } = fixture();
+    const a = createGame(ctx, [deck, deck], 42).state;
+    const b = createGame(ctx, [deck, deck], 42).state;
+    const c = createGame(ctx, [deck, deck], 43).state;
+    expect(a).toEqual(b);
+    const order = (g: GameState) => g.players[0].deck.map((id) => g.cards[id]!.number);
+    expect(order(a)).toEqual(order(b));
+    expect(order(a)).not.toEqual(order(c)); // ids are assigned after shuffling, so only the cards behind them differ
+  });
+});
+
+describe('turn flow', () => {
+  it('skips Contact on the first two turns and runs the automatic start steps', () => {
+    let { ctx, state, go } = started();
+    expect(state.turn.n).toBe(1);
+    state = go(state, 0, { type: 'next_phase' }); // main -> end (no Contact)
+    expect(state.turn.phase).toBe('end');
+    state = go(state, 0, { type: 'next_phase' }); // -> player 1, turn 2
+    expect(state.turn).toMatchObject({ n: 2, active: 1, phase: 'main' });
+    expect(state.players[1].hand).toHaveLength(6); // second player draws
+    expect(state.players[1].scenes).toHaveLength(1); // first turn adds no Scene (R8)
+    state = go(state, 1, { type: 'next_phase' });
+    state = go(state, 1, { type: 'next_phase' });
+    expect(state.turn).toMatchObject({ n: 3, active: 0 });
+    expect(state.players[0].hand).toHaveLength(6);
+    expect(state.players[0].scenes).toHaveLength(2);
+    expect(
+      state.players[0].scenes.every((id) => !state.cards[id]!.faceDown || id === state.players[0].scenes[0]),
+    ).toBe(true);
+    expect(err(() => go(state, 1, { type: 'next_phase' }))).toBe('not-your-turn');
+    void ctx;
+  });
+
+  it('untaps on your turn and expires turn/contact modifiers', () => {
+    let { ctx, state, go } = started();
+    const { st, id } = give(ctx, state, 0, 'C0');
+    state = go(st, 0, { type: 'play', card: id });
+    expect(state.cards[state.players[0].scenes[0]!]!.tapped).toBe(true);
+    state = go(state, 0, { type: 'add_mod', card: id, inspiration: 3, until: 'turn' });
+    state = go(state, 0, { type: 'add_mod', card: id, inspiration: 1, until: 'permanent' });
+    state = go(state, 0, { type: 'next_phase' });
+    expect(state.cards[id]!.mods.map((m) => m.until)).toEqual(['permanent']);
+    state = go(go(state, 0, { type: 'next_phase' }), 1, { type: 'next_phase' });
+    state = go(state, 1, { type: 'next_phase' });
+    expect(state.cards[state.players[0].scenes[0]!]!.tapped).toBe(false);
+    expect(state.cards[id]!.tapped).toBe(false);
+  });
+
+  it('loses on drawing from an empty deck', () => {
+    let { state, go } = started();
+    state = { ...state, players: [{ ...state.players[0], deck: [] }, state.players[1]] };
+    state = go(state, 0, { type: 'draw' });
+    expect(state).toMatchObject({ status: 'over', winner: 1, reason: 'deck-out' });
+  });
+});
+
+describe('playing cards', () => {
+  it('pays Harmony by tapping Scenes, preferring face-down ones', () => {
+    let { ctx, state, go } = started();
+    state = go(state, 0, { type: 'next_phase' });
+    state = go(state, 0, { type: 'next_phase' });
+    state = go(go(state, 1, { type: 'next_phase' }), 1, { type: 'next_phase' }); // turn 3, two Scenes
+    const [a, b] = state.players[0].scenes as [string, string];
+    expect(state.cards[a]!.faceDown).toBe(true); // the starting Scene
+    const { st, id } = give(ctx, state, 0, 'C1');
+    const r = apply(ctx, st, 0, { type: 'play', card: id });
+    expect(r.state.cards[a]!.tapped).toBe(true);
+    expect(r.state.cards[b]!.tapped).toBe(false);
+    expect(r.state.players[0].adventure.filter(Boolean)).toEqual([id]);
+  });
+
+  it('refuses to play without enough untapped Scenes unless forced', () => {
+    let { ctx, state } = started();
+    const { st, id } = give(ctx, state, 0, 'BIG'); // costs 2, only 1 Scene
+    expect(err(() => apply(ctx, st, 0, { type: 'play', card: id }))).toBe('insufficient-harmony');
+    expect(apply(ctx, st, 0, { type: 'play', card: id, force: true }).state.players[0].adventure[0]).toBe(id);
+    expect(apply(ctx, st, 0, { type: 'play', card: id, costOverride: 1 }).state.players[0].adventure[0]).toBe(
+      id,
+    );
+  });
+
+  it('uses cost modifiers on the card in hand', () => {
+    let { ctx, state, go } = started();
+    const { st, id } = give(ctx, state, 0, 'BIG');
+    state = go(st, 0, { type: 'add_mod', card: id, cost: -1, until: 'turn' });
+    expect(apply(ctx, state, 0, { type: 'play', card: id }).state.players[0].adventure[0]).toBe(id);
+  });
+
+  it('adorns one Item per character; a new Item retires the old one; leaving play cleans up', () => {
+    let { ctx, state, go } = started();
+    let id: string;
+    ({ st: state, id } = give(ctx, state, 0, 'C2'));
+    state = go(state, 0, { type: 'play', card: id, force: true });
+    const ch = id;
+    for (const num of ['IT1', 'IT2']) {
+      ({ st: state, id } = give(ctx, state, 0, num));
+      state = go(state, 0, { type: 'play', card: id, target: ch, force: true });
+    }
+    const items = Object.values(state.cards).filter((c) => c.attachedTo === ch);
+    expect(items.map((c) => c.number)).toEqual(['IT2']);
+    expect(state.players[0].retirement.map((x) => state.cards[x]!.number)).toContain('IT1');
+    state = go(state, 0, { type: 'create_token', number: 'TK-PRESENT', to: ch });
+    state = go(state, 0, { type: 'move', card: ch, to: { zone: 'retirement' } });
+    expect(Object.values(state.cards).filter((c) => c.attachedTo === ch)).toHaveLength(0);
+    expect(state.players[0].retirement.map((x) => state.cards[x]!.number)).toEqual(
+      expect.arrayContaining(['IT1', 'IT2', 'C2']),
+    );
+  });
+
+  it('keeps state when moving a character to another slot, and drops source mods when it leaves', () => {
+    let { ctx, state, go } = started();
+    let id: string;
+    ({ st: state, id } = give(ctx, state, 0, 'C3'));
+    state = go(state, 0, { type: 'play', card: id, slot: 0, force: true });
+    ({ st: state, id: id } = { st: state, id });
+    const src = id;
+    let other: string;
+    ({ st: state, id: other } = give(ctx, state, 0, 'C4'));
+    state = go(state, 0, { type: 'play', card: other, slot: 1, force: true });
+    state = go(state, 0, { type: 'add_mod', card: other, inspiration: 2, until: 'permanent', source: src });
+    state = go(state, 0, { type: 'tap', card: src });
+    state = go(state, 0, { type: 'move', card: src, to: { zone: 'adventure', slot: 2 } });
+    expect(state.cards[src]!.tapped).toBe(true);
+    expect(state.cards[other]!.mods).toHaveLength(1);
+    expect(err(() => go(state, 0, { type: 'move', card: other, to: { zone: 'adventure', slot: 2 } }))).toBe(
+      'slot-occupied',
+    );
+    state = go(state, 0, { type: 'move', card: src, to: { zone: 'retirement' } });
+    expect(state.cards[other]!.mods).toHaveLength(0);
+  });
+});
+
+/** Both players have a character in each of the given lanes and it is player 0's Contact phase. */
+function contactReady(lanes: { mine?: [number, string]; theirs?: [number, string] }[]) {
+  const { ctx, state: s0, go } = started();
+  let state = s0;
+  state = go(state, 0, { type: 'next_phase' });
+  state = go(state, 0, { type: 'next_phase' });
+  state = go(go(state, 1, { type: 'next_phase' }), 1, { type: 'next_phase' }); // turn 3
+  lanes.forEach((l, lane) => {
+    for (const [who, spec] of [
+      [0, l.mine],
+      [1, l.theirs],
+    ] as const) {
+      if (!spec) continue;
+      const { st, id } = give(ctx, state, who, spec[1]);
+      state = apply(ctx, st, who, { type: 'play', card: id, slot: lane, force: true }).state;
+    }
+  });
+  state = go(state, 0, { type: 'next_phase' });
+  expect(state.turn.phase).toBe('contact');
+  return { ctx, state, go };
+}
+const inLane = (st: GameState, p: 0 | 1, lane: number) => st.players[p].adventure[lane]!;
+
+describe('Contact', () => {
+  it('higher Inspiration wins and the loser retires', () => {
+    const { ctx, state, go } = contactReady([{ mine: [0, 'BIG'], theirs: [0, 'C0'] }]);
+    const [m, t] = [inLane(state, 0, 0), inLane(state, 1, 0)];
+    const r = apply(ctx, state, 0, { type: 'resolve_lane', lane: 0 });
+    expect(r.events.find((e) => e.t === 'contact')?.data).toMatchObject({ totals: [6, 2], loser: 'theirs' });
+    expect(r.state.players[1].retirement).toContain(t);
+    expect(r.state.players[0].adventure[0]).toBe(m);
+    void go;
+  });
+
+  it('a tie retires both, and a boost can break it', () => {
+    const { ctx, state, go } = contactReady([{ mine: [0, 'C0'], theirs: [0, 'C0'] }]);
+    const tie = apply(ctx, state, 0, { type: 'resolve_lane', lane: 0 }).state;
+    expect(tie.players[0].adventure[0]).toBeNull();
+    expect(tie.players[1].adventure[0]).toBeNull();
+
+    const scene = state.players[0].scenes[1]!;
+    const boosted = go(state, 0, { type: 'boost', scene, target: inLane(state, 0, 0), amount: 1 });
+    expect(boosted.cards[scene]!.faceDown).toBe(true);
+    const win = apply(ctx, boosted, 0, { type: 'resolve_lane', lane: 0 });
+    expect(win.events.find((e) => e.t === 'contact')?.data).toMatchObject({
+      totals: [3, 2],
+      loser: 'theirs',
+    });
+    // the boost lasts only until Contact ends
+    const end = go(win.state, 0, { type: 'next_phase' });
+    expect(end.cards[inLane(end, 0, 0)]!.mods).toHaveLength(0);
+  });
+
+  it('an open lane needs Promote or Intervene, never resolve_lane', () => {
+    const { ctx, state } = contactReady([{ mine: [0, 'C0'] }]);
+    expect(err(() => apply(ctx, state, 0, { type: 'resolve_lane', lane: 0 }))).toBe('choose-action');
+    expect(err(() => apply(ctx, state, 0, { type: 'resolve_lane', lane: 5 }))).toBe('bad-lane');
+  });
+
+  it('Promote is blocked by a Plan on the next stage; Intervene takes the lowest Plan', () => {
+    let { ctx, state, go } = contactReady([{ mine: [0, 'C0'] }, { mine: [0, 'C1'] }, { mine: [0, 'C2'] }]);
+    expect(err(() => go(state, 0, { type: 'promote', lane: 0 }))).toBe('promote-blocked');
+    const foePlans = state.players[1].plans.map((x) => x!);
+    const r = apply(ctx, state, 0, { type: 'intervene', lane: 0 });
+    expect(r.state.players[1].plans[0]).toBeNull();
+    expect(r.state.players[1].revealed).toEqual([foePlans[0]]);
+    expect(r.events.find((e) => e.t === 'intervene')).toMatchObject({ card: foePlans[0], n: 1 });
+    state = r.state;
+    state = go(state, 0, { type: 'promote', lane: 1 });
+    expect(state.players[0].stage).toBe(1);
+    expect(state.lanesDone).toEqual([true, true, false]);
+    // stage II is still blocked by the opponent's second Plan
+    expect(err(() => go(state, 0, { type: 'promote', lane: 2 }))).toBe('promote-blocked');
+    expect(go(state, 0, { type: 'promote', lane: 2, force: true }).players[0].stage).toBe(2);
+  });
+
+  it('reaching Stage IV wins the game', () => {
+    let { ctx, state, go } = contactReady([{ mine: [0, 'C0'] }]);
+    state.players[1].plans = [null, null, null, null];
+    for (let i = 0; i < 4; i++) state = go(state, 0, { type: 'promote', lane: 0 });
+    expect(state).toMatchObject({ status: 'over', winner: 0, reason: 'story-complete' });
+    expect(err(() => apply(ctx, state, 0, { type: 'draw' }))).toBe('game-over');
+  });
+
+  it('a contested lane cannot Promote or Intervene', () => {
+    const { ctx, state } = contactReady([{ mine: [0, 'C0'], theirs: [0, 'C1'] }]);
+    expect(err(() => apply(ctx, state, 0, { type: 'promote', lane: 0 }))).toBe('lane-contested');
+    expect(err(() => apply(ctx, state, 0, { type: 'intervene', lane: 0 }))).toBe('lane-contested');
+  });
+
+  it('warns when lanes are resolved out of order', () => {
+    const { ctx, state } = contactReady([
+      { mine: [0, 'C0'], theirs: [0, 'C1'] },
+      { mine: [0, 'C0'], theirs: [0, 'C1'] },
+    ]);
+    expect(apply(ctx, state, 0, { type: 'resolve_lane', lane: 1 }).warnings.map((w) => w.code)).toContain(
+      'lane-order',
+    );
+  });
+});
+
+describe('table actions and permissions', () => {
+  it('reveal_top is public, look_top is private, and cards move on from there', () => {
+    let { ctx, state, go } = started();
+    const top3 = state.players[0].deck.slice(0, 3);
+    const rv = apply(ctx, state, 0, { type: 'reveal_top', n: 3 });
+    expect(rv.state.players[0].revealed).toEqual(top3);
+    expect(rv.events[0]).toMatchObject({ t: 'reveal', cards: top3 });
+    state = go(state, 0, { type: 'look_top', n: 2 });
+    expect(state.players[0].looking).toHaveLength(2);
+    const id = state.players[0].looking[0]!;
+    state = go(state, 0, { type: 'move', card: id, to: { zone: 'deck', pos: 'bottom' } });
+    expect(state.players[0].deck.at(-1)).toBe(id);
+    void ctx;
+  });
+
+  it('only touches your own cards, except decorations and retiring an opposing character', () => {
+    let { ctx, state, go } = started();
+    const theirs = state.players[1].hand[0]!;
+    expect(err(() => go(state, 0, { type: 'move', card: theirs, to: { zone: 'retirement' } }))).toBe(
+      'not-yours',
+    );
+    expect(err(() => go(state, 0, { type: 'tap', card: theirs }))).toBe('not-yours');
+    let id: string;
+    ({ st: state, id } = give(ctx, state, 1, 'C5'));
+    state = go(state, 1, { type: 'play', card: id, force: true });
+    state = go(state, 0, { type: 'add_mod', card: id, inspiration: -3, until: 'turn', label: 'Effect' });
+    expect(state.cards[id]!.mods).toHaveLength(1);
+    state = go(state, 0, { type: 'move', card: id, to: { zone: 'retirement' } });
+    expect(state.players[1].retirement).toContain(id);
+  });
+
+  it('tokens vanish when moved anywhere but their character', () => {
+    let { ctx, state, go } = started();
+    let id: string;
+    ({ st: state, id } = give(ctx, state, 0, 'C6'));
+    state = go(state, 0, { type: 'play', card: id, force: true });
+    state = go(state, 0, { type: 'create_token', number: 'TK-PRESENT', to: id });
+    const tok = Object.values(state.cards).find((c) => c.attachedTo === id)!.id;
+    state = go(state, 0, { type: 'move', card: tok, to: { zone: 'hand' } });
+    expect(state.players[0].removed).toContain(tok);
+    expect(state.players[0].hand).not.toContain(tok);
+  });
+
+  it('roll and coin are deterministic given the state', () => {
+    const { ctx, state } = started(9);
+    const a = apply(ctx, state, 0, { type: 'roll', sides: 20 }).events[0]!.n;
+    const b = apply(ctx, state, 0, { type: 'roll', sides: 20 }).events[0]!.n;
+    expect(a).toBe(b);
+    expect(a).toBeGreaterThanOrEqual(1);
+    expect(a).toBeLessThanOrEqual(20);
+  });
+});
+
+describe('what each player can see', () => {
+  it("hides decks, the opponent's hand and everyone's Plans, and keeps their identities out of `cards`", () => {
+    const { state } = started();
+    const v = viewFor(state, 0);
+    expect(v.players[0].hand).toEqual(state.players[0].hand);
+    expect(v.players[1].hand.every((x) => x === '?')).toBe(true);
+    expect(v.players[1].hand).toHaveLength(state.players[1].hand.length);
+    expect(v.players[0].deck.every((x) => x === '?')).toBe(true);
+    expect(v.players[0].plans.every((x) => x === '?')).toBe(true); // not even your own
+    for (const id of [
+      ...state.players[1].hand,
+      ...state.players[0].deck,
+      ...state.players[0].plans.filter(Boolean),
+    ]) {
+      expect(v.cards[id as string]).toBeUndefined();
+    }
+    expect('rng' in v).toBe(false);
+    expect(JSON.stringify(v)).not.toContain(state.cards[state.players[1].hand[0]!]!.id + '"');
+  });
+
+  it('redacts events that move cards into hidden zones, and private looks', () => {
+    const { ctx, state } = started();
+    const r = apply(ctx, state, 0, { type: 'draw' });
+    const seenByOpponent = redactEvents(r.events, 1)[0]!;
+    expect(seenByOpponent.card).toBeUndefined();
+    expect(redactEvents(r.events, 0)[0]!.card).toBeDefined();
+    const look = apply(ctx, state, 0, { type: 'look_top', n: 2 });
+    const lv = redactEvents(look.events, 1)[0]!;
+    expect(lv.cards).toBeUndefined();
+    expect(lv.n).toBe(2);
+  });
+});

@@ -54,7 +54,7 @@ face-up**.
 
 Main Character reaches stage IV (a rule action, nothing can stop it), or the opponent must draw from an empty Main Deck.
 
-## Timing and the "chain": decided
+## Timing and the "chain": decided (and see SIMULATOR-DESIGN.md)
 
 The guide states: "You can only play cards during your own Main Phase. There are no instants or interrupts."
 The only moments a non-turn player acts are the opponent's **Ins Boosts** during Contact (alternating, turn player first,
@@ -92,3 +92,10 @@ What we build instead, for the same clarity and feel:
 | After Intervene | discard or return to hand per card           | Pre-plan fires; otherwise it goes to the owner's hand |
 | Start of turn   | untap, draw, scene                           | adds unwrapping Presents                              |
 | Term set        | Harmony, Rest Zone, Advance Story            | Force of Harmony, Retirement Area, Promote            |
+
+## Rulings added while building the table (see `packages/engine/src/rulings.ts`)
+
+- R8 A player's first turn doesn't add a Scene (the starting Scene is that Scene). From the guide's walkthrough.
+- R9 Only the game's very first turn skips the draw. The guide's walkthrough also skips the second player's first
+  draw, which contradicts its own rules text.
+- R10 The 10-card hand limit is a warning at end of turn, not a block.
