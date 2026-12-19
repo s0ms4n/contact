@@ -125,6 +125,11 @@ describe('auth', () => {
     expect((await app.inject({ url: '/api/cards?sort=bogus' })).statusCode).toBe(400);
   });
 
+  it('does not expose the art source URL', async () => {
+    const r = (await app.inject({ url: '/api/cards?limit=1' })).json();
+    expect(r.cards[0]).not.toHaveProperty('artSource');
+  });
+
   it('treats LIKE wildcards in search literally', async () => {
     const r = (await app.inject({ url: '/api/cards?q=%25' })).json();
     expect(r.total).toBe(0);

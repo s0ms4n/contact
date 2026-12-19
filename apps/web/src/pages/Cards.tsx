@@ -1,0 +1,320 @@
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { CardArt } from '../components/CardArt';
+import { CardDetail } from '../components/CardDetail';
+import { HoloCard } from '../components/HoloCard';
+import {
+  SET_LABEL,
+  TYPE_LABEL,
+  TYPE_ORDER,
+  baseRarity,
+  defaultFilters,
+  facets,
+  filterCards,
+  foilLevel,
+  loadCards,
+  type Card,
+  type Filters,
+  type SortKey,
+} from '../lib/cards';
+
+const SORTS: [SortKey, string][] = [
+  ['number', 'Number'],
+  ['name', 'Name'],
+  ['cost', 'Cost'],
+  ['inspiration', 'Inspiration'],
+  ['type', 'Type'],
+  ['set', 'Set'],
+  ['rarity', 'Rarity'],
+];
+const PAGE = 90;
+
+const chip = (on: boolean) =>
+  `rounded-full border px-3 py-1 text-sm transition-colors ${on ? 'border-accent bg-accent/20 text-ink' : 'border-line text-mute hover:border-mute hover:text-ink'}`;
+
+function Toggle<T extends string>({
+  items,
+  value,
+  onChange,
+  label,
+}: {
+  items: [T, string][];
+  value: T[];
+  onChange(v: T[]): void;
+  label: string;
+}) {
+  return (
+    <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={label}>
+      {items.map(([k, text]) => (
+        <button
+          key={k}
+          className={chip(value.includes(k))}
+          aria-pressed={value.includes(k)}
+          onClick={() => onChange(value.includes(k) ? value.filter((x) => x !== k) : [...value, k])}
+        >
+          {text}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function CardsPage() {
+  const [cards, setCards] = useState<Card[] | null>(null);
+  const [error, setError] = useState(false);
+  const [f, setF] = useState<Filters>(defaultFilters);
+  const [view, setView] = useState<'grid' | 'table'>(
+    () => (localStorage.getItem('contact.cardview') as 'grid' | 'table') ?? 'grid',
+  );
+  const [open, setOpen] = useState<number | null>(null);
+  const [shown, setShown] = useState(PAGE);
+  const sentinel = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    loadCards().then(setCards, () => setError(true));
+  }, []);
+  useEffect(() => localStorage.setItem('contact.cardview', view), [view]);
+
+  const q = useDeferredValue(f); // typing stays responsive while a long list re-filters
+  const list = useMemo(() => (cards ? filterCards(cards, q) : []), [cards, q]);
+  const fx = useMemo(() => (cards ? facets(cards) : null), [cards]);
+  useEffect(() => setShown(PAGE), [q]);
+
+  // reveal more cards as the sentinel scrolls into view
+  useEffect(() => {
+    const el = sentinel.current;
+    if (!el) return;
+    const io = new IntersectionObserver((e) => e[0]?.isIntersecting && setShown((n) => n + PAGE), {
+      rootMargin: '600px',
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [list.length, view]);
+
+  const set = (p: Partial<Filters>) => setF((x) => ({ ...x, ...p }));
+  const step = useCallback(
+    (d: number) => setOpen((i) => (i === null ? i : Math.min(list.length - 1, Math.max(0, i + d)))),
+    [list.length],
+  );
+  const close = useCallback(() => setOpen(null), []);
+  const active =
+    f.q ||
+    f.types.length ||
+    f.sets.length ||
+    f.rarities.length ||
+    f.minCost !== null ||
+    f.maxCost !== null ||
+    f.unreleased ||
+    f.variants;
+
+  if (error)
+    return <p className="p-8 text-center text-mute">Could not load the cards. Is the server running?</p>;
+  if (!cards || !fx) return <p className="p-8 text-center text-mute">Loading cards…</p>;
+  if (cards.length === 0)
+    return (
+      <p className="p-8 text-center text-mute">
+        This server has no card data yet. An admin can import it, or place JSON files in{' '}
+        <code>data/cards</code>.
+      </p>
+    );
+
+  const visible = list.slice(0, shown);
+  return (
+    <div className="mx-auto max-w-[1500px] px-4 pb-16 pt-4">
+      <div className="sticky top-14 z-20 -mx-4 space-y-3 border-b border-line bg-bg/85 px-4 py-3 backdrop-blur">
+        <div className="flex flex-wrap items-center gap-2">
+          <input
+            value={f.q}
+            onChange={(e) => set({ q: e.target.value })}
+            placeholder="Search name, text, keyword or number…"
+            aria-label="Search cards"
+            className="min-w-[14rem] flex-1 rounded-lg border border-line bg-surface px-3 py-2 outline-none placeholder:text-mute focus:border-accent"
+          />
+          <select
+            value={f.sort}
+            onChange={(e) => set({ sort: e.target.value as SortKey })}
+            aria-label="Sort by"
+            className="rounded-lg border border-line bg-surface px-2 py-2"
+          >
+            {SORTS.map(([k, t]) => (
+              <option key={k} value={k}>
+                Sort: {t}
+              </option>
+            ))}
+          </select>
+          <button
+            className={chip(false)}
+            onClick={() => set({ dir: f.dir === 'asc' ? 'desc' : 'asc' })}
+            aria-label="Toggle sort direction"
+          >
+            {f.dir === 'asc' ? '↑ Asc' : '↓ Desc'}
+          </button>
+          <div className="flex overflow-hidden rounded-lg border border-line" role="group" aria-label="View">
+            {(['grid', 'table'] as const).map((v) => (
+              <button
+                key={v}
+                onClick={() => setView(v)}
+                aria-pressed={view === v}
+                className={`px-3 py-2 text-sm ${view === v ? 'bg-accent/25 text-ink' : 'text-mute hover:text-ink'}`}
+              >
+                {v === 'grid' ? 'Grid' : 'Table'}
+              </button>
+            ))}
+          </div>
+        </div>
+        <Toggle
+          label="Type"
+          items={TYPE_ORDER.filter((t) => cards.some((c) => c.type === t)).map((t) => [t, TYPE_LABEL[t]])}
+          value={f.types}
+          onChange={(types) => set({ types })}
+        />
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <Toggle
+            label="Set"
+            items={fx.sets.map((s) => [s, s])}
+            value={f.sets}
+            onChange={(sets) => set({ sets })}
+          />
+          <Toggle
+            label="Rarity"
+            items={fx.rarities.map((r) => [r, r])}
+            value={f.rarities}
+            onChange={(rarities) => set({ rarities })}
+          />
+          <label className="flex items-center gap-2 text-sm text-mute">
+            Cost
+            {(['minCost', 'maxCost'] as const).map((k, i) => (
+              <span key={k} className="flex items-center gap-2">
+                {i === 1 && '–'}
+                <input
+                  type="number"
+                  min={0}
+                  max={fx.maxCost}
+                  value={f[k] ?? ''}
+                  placeholder={i ? 'max' : 'min'}
+                  aria-label={k === 'minCost' ? 'Minimum cost' : 'Maximum cost'}
+                  onChange={(e) => set({ [k]: e.target.value === '' ? null : Number(e.target.value) })}
+                  className="w-16 rounded-md border border-line bg-surface px-2 py-1 text-ink outline-none focus:border-accent"
+                />
+              </span>
+            ))}
+          </label>
+          <label className="flex items-center gap-2 text-sm text-mute">
+            <input
+              type="checkbox"
+              checked={f.variants}
+              onChange={(e) => set({ variants: e.target.checked })}
+            />{' '}
+            Show variants
+          </label>
+          <label className="flex items-center gap-2 text-sm text-mute">
+            <input
+              type="checkbox"
+              checked={f.unreleased}
+              onChange={(e) => set({ unreleased: e.target.checked })}
+            />{' '}
+            Show unreleased
+          </label>
+          {active && (
+            <button
+              className="text-sm text-accent2 hover:underline"
+              onClick={() => setF({ ...defaultFilters, sort: f.sort, dir: f.dir })}
+            >
+              Clear filters
+            </button>
+          )}
+          <span className="ml-auto text-sm text-mute" aria-live="polite">
+            {list.length.toLocaleString()} card{list.length === 1 ? '' : 's'}
+          </span>
+        </div>
+      </div>
+
+      {list.length === 0 ? (
+        <p className="py-20 text-center text-mute">No cards match those filters.</p>
+      ) : view === 'grid' ? (
+        <div
+          className="grid gap-4 pt-5"
+          style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))' }}
+        >
+          {visible.map((c, i) => (
+            <button
+              key={c.number}
+              onClick={() => setOpen(i)}
+              className="group text-left outline-none"
+              aria-label={c.name}
+            >
+              <HoloCard foil={foilLevel(c)} tilt={14}>
+                <CardArt card={c} />
+              </HoloCard>
+              <div className="mt-1.5 truncate px-0.5 text-sm font-medium group-focus-visible:text-accent2">
+                {c.name}
+              </div>
+              <div className="truncate px-0.5 text-xs text-mute">
+                {c.number}
+                {c.cost !== undefined && ` · ${c.cost}`}
+                {c.inspiration !== undefined && ` / ${c.inspiration}`}
+              </div>
+            </button>
+          ))}
+        </div>
+      ) : (
+        <div className="mt-5 overflow-x-auto rounded-xl border border-line">
+          <table className="w-full min-w-[760px] text-left text-sm">
+            <thead className="bg-surface text-xs uppercase tracking-wide text-mute">
+              <tr>
+                <th className="w-14 p-2" />
+                {(
+                  [
+                    ['number', 'Number'],
+                    ['name', 'Name'],
+                    ['type', 'Type'],
+                    ['cost', 'Cost'],
+                    ['inspiration', 'Insp.'],
+                    ['rarity', 'Rarity'],
+                  ] as [SortKey, string][]
+                ).map(([k, t]) => (
+                  <th
+                    key={k}
+                    className="cursor-pointer select-none p-2 hover:text-ink"
+                    onClick={() =>
+                      set(f.sort === k ? { dir: f.dir === 'asc' ? 'desc' : 'asc' } : { sort: k, dir: 'asc' })
+                    }
+                    aria-sort={f.sort === k ? (f.dir === 'asc' ? 'ascending' : 'descending') : 'none'}
+                  >
+                    {t} {f.sort === k && (f.dir === 'asc' ? '▲' : '▼')}
+                  </th>
+                ))}
+                <th className="p-2">Text</th>
+              </tr>
+            </thead>
+            <tbody>
+              {visible.map((c, i) => (
+                <tr
+                  key={c.number}
+                  onClick={() => setOpen(i)}
+                  className="cursor-pointer border-t border-line/70 hover:bg-raised/70"
+                >
+                  <td className="p-1.5">
+                    <div className="w-10">
+                      <CardArt card={c} />
+                    </div>
+                  </td>
+                  <td className="p-2 text-mute">{c.number}</td>
+                  <td className="p-2 font-medium">{c.name}</td>
+                  <td className="p-2 text-mute">{TYPE_LABEL[c.type]}</td>
+                  <td className="p-2">{c.cost ?? '–'}</td>
+                  <td className="p-2">{c.inspiration ?? '–'}</td>
+                  <td className="p-2 text-mute">{baseRarity(c.rarity) || '–'}</td>
+                  <td className="max-w-md truncate p-2 text-mute" title={c.text}>
+                    {c.text}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      <div ref={sentinel} className="h-8" />
+      {open !== null && list[open] && <CardDetail card={list[open]} onClose={close} onStep={step} />}
+    </div>
+  );
+}

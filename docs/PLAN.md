@@ -104,9 +104,10 @@ A player may upload images to personalize their side of the table. Everything fa
   `nosniff`, a sandboxing CSP and immutable caching. Admins can turn uploads off (`UPLOADS=off`), cap per-user storage, and remove a user's images.
 - **Seen by your opponent**: `TableInfo.seats[].style` carries the three URLs so both players render the same table. Each player can
   switch **"show opponents' custom images"** off locally and see the default look instead, so nobody is forced to look at someone else's upload.
-- **UI**: a "Table style" panel (profile page and the lobby) with drag-and-drop upload, a crop box for sleeves, a live
-  preview on a sample table, reset buttons, and a few built-in mats and sleeves to start from. The table uses CSS
-  variables for these images, so the default and custom looks go through the same code path.
+- **UI**: a "Table style" section in **profile settings** (reached from the main menu), never in the lobby or during a
+  game. It has drag-and-drop upload, a crop box for sleeves, a live preview on a sample table, reset buttons, and a few
+  built-in mats and sleeves to start from. In a game the table only _reads_ the saved style. The table uses CSS variables for these
+  images, so the default and custom looks go through the same code path.
 
 ## Milestones
 

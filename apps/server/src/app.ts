@@ -56,7 +56,9 @@ export async function buildApp(db: Db, cfg: Config, art = new ArtSync(db, cfg)) 
   app.get('/api/cards', async (req, reply) => {
     const q = cardQuerySchema.safeParse(req.query);
     if (!q.success) return reply.code(400).send({ error: 'invalid', issues: q.error.issues });
-    return searchCards(db, q.data);
+    const r = await searchCards(db, q.data);
+    // The source URL of the art is an implementation detail of the server's art cache; clients use /api/art/:number.
+    return { total: r.total, cards: r.cards.map(({ artSource: _src, ...card }) => card) };
   });
 
   app.post('/api/admin/cards/import', async (req, reply) => {
