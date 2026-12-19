@@ -30,6 +30,8 @@ export const ZONE_TYPES: Record<Zone, CardType[]> = {
   story: ['story'],
 };
 
+export const ROMAN = ['', 'I', 'II', 'III', 'IV'];
+
 export const emptyList = (): DeckList => ({ mainCharacter: null, main: [], scene: [], story: [] });
 
 export function zoneOf(c: Pick<Card, 'type'>): Zone | null {
@@ -85,6 +87,16 @@ export function canAdd(list: DeckList, card: Card, defs: ReadonlyMap<string, Car
       : { ok: true };
   if (zoneList(list, z).length >= ZONE_LIMIT[z])
     return { ok: false, reason: `The ${ZONE_LABEL[z]} is full (${ZONE_LIMIT[z]}).` };
+  if (z === 'story') {
+    // one Story line: a single title, each of the four stages exactly once
+    const have = list.story.map((n) => defs.get(n)).filter((x): x is Card => !!x);
+    const title = have[0]?.storyTitle;
+    if (title && card.storyTitle !== title)
+      return { ok: false, reason: `Your Story cards must all come from “${title}”.` };
+    if (have.some((x) => x.stage === card.stage))
+      return { ok: false, reason: `You already have stage ${ROMAN[card.stage ?? 0] ?? '?'} of this Story.` };
+    return { ok: true };
+  }
   if (!card.everyday && copiesOfKey(list, z, card.copyKey, defs) >= MAX_COPIES) {
     return { ok: false, reason: `At most ${MAX_COPIES} copies of ${card.name}.` };
   }
@@ -242,4 +254,42 @@ export function parseDeck(text: string, defs: ReadonlyMap<string, Card>) {
     }
   }
   return { name, list, unknown: [...new Set(unknown)], skipped };
+}
+
+// ---------------------------------------------------------------- story lines
+
+export interface StoryLine {
+  title: string;
+  /** Stage I to IV, in order. */
+  stages: [Card, Card, Card, Card];
+}
+
+/** Every complete Story line (all four stages present). Variant printings are left out: one card per stage is enough. */
+export function storyLines(cards: readonly Card[]): StoryLine[] {
+  const by = new Map<string, Map<number, Card>>();
+  for (const c of cards) {
+    if (c.type !== 'story' || !c.storyTitle || !c.stage || c.variant) continue;
+    const m = by.get(c.storyTitle) ?? new Map<number, Card>();
+    if (!m.has(c.stage)) m.set(c.stage, c);
+    by.set(c.storyTitle, m);
+  }
+  const out: StoryLine[] = [];
+  for (const [title, m] of by) {
+    const st = [1, 2, 3, 4].map((i) => m.get(i));
+    if (st.every(Boolean)) out.push({ title, stages: st as StoryLine['stages'] });
+  }
+  return out.sort((a, b) => a.title.localeCompare(b.title));
+}
+
+/** Replaces the Story cards with a whole line. */
+export const chooseStoryLine = (list: DeckList, line: StoryLine): DeckList => ({
+  ...list,
+  story: line.stages.map((c) => c.number),
+});
+
+/** What the deck has of its Story: the title and a card (or nothing) for each stage. */
+export function storyProgress(list: DeckList, defs: ReadonlyMap<string, Card>) {
+  const have = list.story.map((n) => defs.get(n)).filter((x): x is Card => !!x);
+  const slots: (Card | null)[] = [1, 2, 3, 4].map((st) => have.find((c) => c.stage === st) ?? null);
+  return { title: have[0]?.storyTitle ?? null, slots };
 }

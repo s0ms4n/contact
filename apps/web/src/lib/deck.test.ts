@@ -3,6 +3,9 @@ import type { DeckList } from '@contact/engine';
 import type { Card } from './cards';
 import {
   addCard,
+  chooseStoryLine,
+  storyLines,
+  storyProgress,
   canAdd,
   costCurve,
   countsOf,
@@ -35,6 +38,12 @@ const cards: Card[] = [
   c('S-1', { type: 'scene' }),
   c('S-E', { type: 'scene', everyday: true }),
   c('ST-1', { type: 'story', stage: 1, storyTitle: 'T' }),
+  c('ST-2', { type: 'story', stage: 2, storyTitle: 'T' }),
+  c('ST-3', { type: 'story', stage: 3, storyTitle: 'T' }),
+  c('ST-4', { type: 'story', stage: 4, storyTitle: 'T' }),
+  c('ST-4B', { type: 'story', stage: 4, storyTitle: 'T', variant: 'art' }),
+  c('OT-1', { type: 'story', stage: 1, storyTitle: 'Other' }),
+  c('OT-2', { type: 'story', stage: 2, storyTitle: 'Other' }),
   c('M-1', { type: 'main_character' }),
   c('M-2', { type: 'main_character' }),
   c('TK-1', { type: 'token' }),
@@ -65,7 +74,7 @@ describe('adding and removing', () => {
   });
   it('refuses cards beyond a full zone and tokens', () => {
     let l = emptyList();
-    l = { ...l, story: ['ST-1', 'ST-1', 'ST-1', 'ST-1'] };
+    l = { ...l, story: ['ST-1', 'ST-2', 'ST-3', 'ST-4'] };
     expect(canAdd(l, get('ST-1'), defs)).toMatchObject({ ok: false });
     expect(canAdd(l, get('TK-1'), defs)).toMatchObject({ ok: false });
     expect(canAdd({ ...l, main: Array(50).fill('E-1') }, get('C-2'), defs)).toMatchObject({
@@ -151,5 +160,36 @@ describe('deck text', () => {
     const r = parseDeck('Scene Deck\n2 C-1\n1 S-1', defs);
     expect(r.list.main).toEqual(['C-1', 'C-1']);
     expect(r.list.scene).toEqual(['S-1']);
+  });
+});
+
+describe('story lines', () => {
+  it('finds complete lines only, one card per stage', () => {
+    const lines = storyLines(cards);
+    expect(lines.map((l) => l.title)).toEqual(['T']); // "Other" lacks stages 3 and 4
+    expect(lines[0]!.stages.map((x) => x.number)).toEqual(['ST-1', 'ST-2', 'ST-3', 'ST-4']); // variant ignored
+  });
+  it('replaces the Story cards with a whole line', () => {
+    const l = chooseStoryLine({ ...emptyList(), story: ['OT-1'] }, storyLines(cards)[0]!);
+    expect(l.story).toEqual(['ST-1', 'ST-2', 'ST-3', 'ST-4']);
+  });
+  it('keeps the four Story cards on one title and one card per stage', () => {
+    let l = addCard(emptyList(), get('ST-2'), defs);
+    expect(canAdd(l, get('OT-1'), defs)).toMatchObject({ ok: false, reason: expect.stringContaining('“T”') });
+    expect(canAdd(l, get('ST-4B'), defs)).toEqual({ ok: true }); // a different stage of the same line is fine
+    l = addCard(l, get('ST-4'), defs);
+    expect(canAdd(l, get('ST-4B'), defs)).toMatchObject({
+      ok: false,
+      reason: expect.stringContaining('stage IV'),
+    });
+    expect(canAdd(l, get('ST-2'), defs)).toMatchObject({
+      ok: false,
+      reason: expect.stringContaining('stage II'),
+    });
+  });
+  it('reports which stages are filled', () => {
+    const p = storyProgress({ ...emptyList(), story: ['ST-3', 'ST-1'] }, defs);
+    expect(p.title).toBe('T');
+    expect(p.slots.map((x) => x?.number ?? null)).toEqual(['ST-1', null, 'ST-3', null]);
   });
 });

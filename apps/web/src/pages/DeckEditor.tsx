@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router';
 import { CardArt } from '../components/CardArt';
 import { CardDetail } from '../components/CardDetail';
+import { StorySection } from '../components/Story';
 import { Icon, Modal, btnGhost, btnPrimary, GridSkeleton } from '../components/ui';
 import { loadCards, type Card } from '../lib/cards';
 import { useCollection } from '../lib/collectionStore';
@@ -13,12 +14,14 @@ import {
   ZONE_TYPES,
   addCard,
   canAdd,
+  chooseStoryLine,
   costCurve,
   countsOf,
   formatDeck,
   parseDeck,
   removeOne,
   shortfall,
+  storyLines,
   totalCards,
   typeCounts,
   type Zone,
@@ -234,6 +237,7 @@ function Editor({ deck, cards }: { deck: DeckSummary; cards: Card[] }) {
 
   const issues = useMemo(() => validateDeck(list, defs), [list, defs]);
   const counts = useMemo(() => countsOf(list), [list]);
+  const lines = useMemo(() => storyLines(cards), [cards]);
   const missing = useMemo(
     () => (loaded ? shortfall(list, mine, cards, defs) : []),
     [list, mine, cards, defs, loaded],
@@ -358,17 +362,29 @@ function Editor({ deck, cards }: { deck: DeckSummary; cards: Card[] }) {
 
         {panel && (
           <div className="space-y-4 px-4 pb-6">
-            {ZONES.map((z) => (
-              <ZoneSection
-                key={z}
-                zone={z}
-                list={list}
-                defs={defs}
-                onAdd={add}
-                onRemove={remove}
-                onOpen={setOpen}
-              />
-            ))}
+            {ZONES.map((z) =>
+              z === 'story' ? (
+                <StorySection
+                  key={z}
+                  list={list}
+                  defs={defs}
+                  lines={lines}
+                  onChoose={(l) => edit((x) => chooseStoryLine(x, l))}
+                  onRemove={remove}
+                  onOpen={setOpen}
+                />
+              ) : (
+                <ZoneSection
+                  key={z}
+                  zone={z}
+                  list={list}
+                  defs={defs}
+                  onAdd={add}
+                  onRemove={remove}
+                  onOpen={setOpen}
+                />
+              ),
+            )}
 
             {issues.length > 0 && (
               <section className="rounded-xl border border-line p-3" aria-label="Deck problems">

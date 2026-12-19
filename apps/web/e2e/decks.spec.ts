@@ -195,4 +195,68 @@ test.describe('deck builder', () => {
     expect(text).toContain('Main Deck');
     expect(text).toMatch(/1 BP01-\w+ Twilight Sparkle/);
   });
+
+  test('choose a Story fills all four stages and clears the Story problems', async ({ page }) => {
+    await freshUser(page, 'story');
+    await newDeck(page);
+    const aside = page.locator('aside[aria-label=Deck]');
+    const story = aside.getByRole('region', { name: 'Story Deck' });
+    await expect(story).toContainText('No Story chosen yet.');
+    await expect(aside.getByText(/Story deck needs 4 cards/)).toBeVisible();
+
+    await story.getByRole('button', { name: 'Choose a story…' }).click();
+    const dlg = page.getByRole('dialog', { name: 'Choose a Story' });
+    expect(await dlg.getByRole('listitem').count()).toBeGreaterThan(20);
+    await dlg.getByLabel('Search stories').fill('lesson zero');
+    await expect(dlg.getByRole('listitem')).toHaveCount(1);
+    await dlg.getByRole('button', { name: 'Use Lesson Zero' }).click();
+
+    await expect(story).toContainText('Lesson Zero');
+    await expect(story).toContainText('4/4');
+    for (const st of ['I', 'II', 'III', 'IV'])
+      await expect(story.getByRole('button', { name: new RegExp(`^Stage ${st}:`) })).toBeVisible();
+    await expect(aside.getByText(/Story deck needs|Story cards must|All four Story/)).toHaveCount(0);
+
+    // changing story replaces all four; the picker marks the current one
+    await story.getByRole('button', { name: 'Change story…' }).click();
+    await expect(page.getByRole('button', { name: 'Lesson Zero (chosen)' })).toBeVisible();
+    await page.getByLabel('Search stories').fill('baby cakes');
+    await page.getByRole('button', { name: 'Use Baby Cakes' }).click();
+    await expect(story).toContainText('Baby Cakes');
+    await expect(story).toContainText('4/4');
+
+    // the choice is saved
+    await expect(aside.getByText('Saved')).toBeVisible();
+    await page.reload();
+    await expect(
+      page.locator('aside[aria-label=Deck]').getByRole('region', { name: 'Story Deck' }),
+    ).toContainText('Baby Cakes');
+  });
+
+  test('Story cards from one title only, one per stage, and a slot can be cleared', async ({ page }) => {
+    await freshUser(page, 'story');
+    await newDeck(page);
+    const aside = page.locator('aside[aria-label=Deck]');
+    const story = aside.getByRole('region', { name: 'Story Deck' });
+    await page.getByRole('button', { name: 'Story Deck', exact: true }).first().click();
+    await tile(page, 0).getByRole('button', { name: '+ Add' }).click();
+    await expect(story).toContainText('1/4');
+    const title = (await story.locator('strong').textContent())!;
+
+    // a card from another story is refused, with the reason on hover; the same card's stage again is too
+    const refused = page
+      .locator('div.group')
+      .filter({ has: page.locator('button[disabled][title*="must all come from"]') });
+    await expect(refused.first()).toBeVisible();
+    await expect(page.locator('button[disabled][title*="must all come from"]').first()).toHaveAttribute(
+      'title',
+      new RegExp(title),
+    );
+    await expect(tile(page, 0).getByText('1 in deck')).toBeVisible();
+
+    // clear one stage with the ✕ on its slot
+    await story.getByRole('button', { name: /^Remove / }).click();
+    await expect(story).toContainText('0/4');
+    await expect(story).toContainText('No Story chosen yet.');
+  });
 });
