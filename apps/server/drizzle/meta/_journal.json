@@ -15,6 +15,13 @@
       "when": 1797668243936,
       "tag": "0001_tidy_robin_chapel",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797672164142,
+      "tag": "0002_black_power_man",
+      "breakpoints": true
     }
   ]
 }

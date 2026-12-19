@@ -73,3 +73,40 @@ export const collectionEntries = pgTable(
   },
   (t) => [primaryKey({ columns: [t.userId, t.cardNumber] })],
 );
+
+export const decks = pgTable(
+  'decks',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    name: text('name').notNull(),
+    mainCharacter: text('main_character'),
+    main: jsonb('main').$type<string[]>().notNull().default([]),
+    scene: jsonb('scene').$type<string[]>().notNull().default([]),
+    story: jsonb('story').$type<string[]>().notNull().default([]),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('decks_user_idx').on(t.userId)],
+);
+
+/** One row per started game: seed + deck snapshots + action log are enough to rebuild it exactly. */
+export const games = pgTable(
+  'games',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    code: text('code').notNull(),
+    seed: integer('seed').notNull(),
+    /** Per seat: user id, username, deck name and the deck list as played. */
+    seats: jsonb('seats')
+      .$type<{ userId: string; username: string; deckName: string; deck: unknown }[]>()
+      .notNull(),
+    log: jsonb('log').$type<{ p: 0 | 1; a: unknown }[]>().notNull().default([]),
+    status: text('status').notNull().default('playing'),
+    winner: text('winner'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('games_status_idx').on(t.status)],
+);

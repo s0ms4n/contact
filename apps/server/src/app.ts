@@ -4,6 +4,10 @@ import { cardFileSchema, cardQuerySchema } from '@contact/shared';
 import { ArtSync, readArt } from './art.js';
 import { registerAuth, requireAdmin } from './auth.js';
 import { searchCards, upsertCards } from './cards.js';
+import { loadDefs } from './defs.js';
+import { registerDecks } from './decks.js';
+import { TableManager } from './tables.js';
+import { registerWs } from './ws.js';
 import type { Config } from './config.js';
 import { schema, type Db } from './db/index.js';
 import { eq } from 'drizzle-orm';
@@ -12,6 +16,10 @@ export async function buildApp(db: Db, cfg: Config, art = new ArtSync(db, cfg)) 
   const app = Fastify({ logger: process.env.NODE_ENV !== 'test', bodyLimit: 20 * 1024 * 1024 });
   await app.register(cookie);
   registerAuth(app, db, cfg);
+  let defs = await loadDefs(db);
+  const tables = new TableManager(db, () => defs, cfg.tableSaveDelayMs);
+  registerDecks(app, db, () => defs);
+  await registerWs(app, tables);
 
   app.get('/api/health', async () => ({ ok: true }));
 
@@ -39,7 +47,11 @@ export async function buildApp(db: Db, cfg: Config, art = new ArtSync(db, cfg)) 
     },
   );
 
-  app.addHook('onClose', async () => art.stop());
+  app.addHook('onClose', async () => {
+    art.stop();
+    await tables.close();
+  });
+  app.decorate('tables', tables);
 
   app.get('/api/cards', async (req, reply) => {
     const q = cardQuerySchema.safeParse(req.query);
@@ -51,8 +63,16 @@ export async function buildApp(db: Db, cfg: Config, art = new ArtSync(db, cfg)) 
     if (!requireAdmin(req, reply)) return;
     const body = cardFileSchema.safeParse(req.body);
     if (!body.success) return reply.code(400).send({ error: 'invalid', issues: body.error.issues });
-    return { imported: await upsertCards(db, body.data.cards) };
+    const imported = await upsertCards(db, body.data.cards);
+    defs = await loadDefs(db);
+    return { imported };
   });
 
   return app;
+}
+
+declare module 'fastify' {
+  interface FastifyInstance {
+    tables: TableManager;
+  }
 }

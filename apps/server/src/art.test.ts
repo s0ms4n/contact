@@ -129,6 +129,7 @@ describe('art routes', () => {
         artSync: 'on',
         artDelayMs: 20,
         artHosts: [HOST],
+        tableSaveDelayMs: 20,
       },
       art,
     );

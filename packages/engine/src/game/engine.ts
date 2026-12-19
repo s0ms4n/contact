@@ -212,9 +212,8 @@ function beginTurn(w: W, active: PlayerId) {
   emit(w, { t: 'turn', p: active, n: s.turn.n });
   for (const id of [...P.scenes, ...P.adventure.filter((x): x is CardId => !!x)]) card(w, id).tapped = false;
   const playersFirstTurn = s.turn.n <= 2;
-  const skipDraw =
-    s.turn.n === 1 || (playersFirstTurn && active !== s.first && w.R.secondPlayerSkipsFirstDraw);
-  if (!skipDraw) draw(w, active, 1);
+  // Only the game's very first turn skips the draw; the second player draws normally.
+  if (s.turn.n !== 1) draw(w, active, 1);
   if (s.status === 'over') return;
   if (!playersFirstTurn || w.R.firstTurnAddsScene) {
     const top = P.sceneDeck[0];
@@ -355,7 +354,7 @@ function mustBeActive(w: W, actor: PlayerId) {
 function run(w: W, actor: PlayerId, a: Action) {
   const s = w.s;
   const P = s.players[actor];
-  if ('card' in a && a.card && !OPPONENT_OK.includes(a.type) && a.type !== 'move') mustOwn(w, actor, a.card);
+  if ('card' in a && a.card && !OPPONENT_OK.includes(a.type)) mustOwn(w, actor, a.card);
 
   switch (a.type) {
     case 'mulligan':
@@ -376,13 +375,9 @@ function run(w: W, actor: PlayerId, a: Action) {
     }
 
     case 'move': {
-      const c = card(w, a.card);
-      const loc = locate(s, a.card);
-      if (c.owner !== actor) {
-        // Effects often retire an opposing character; nothing else of the opponent's is yours to move.
-        if (!(loc?.zone === 'adventure' && a.to.zone === 'retirement'))
-          throw new EngineError('not-yours', 'That card belongs to your opponent');
-      }
+      // Nobody moves their opponent's cards. An effect that would retire one is shown with a ping or arrow,
+      // and the opponent retires it themselves.
+      mustOwn(w, actor, a.card);
       moveCard(w, a.card, a.to, { faceDown: a.faceDown });
       return;
     }

@@ -14,6 +14,8 @@ export interface Config {
   artDelayMs: number;
   /** Hosts art may be fetched from (SSRF guard). */
   artHosts: string[];
+  /** Debounce before game logs are written to the database. */
+  tableSaveDelayMs: number;
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
@@ -26,6 +28,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     cardDataDir: env.CARD_DATA_DIR ?? '../../data/cards',
     artDir: env.ART_DIR ?? './data/art',
     artSync: env.ART_SYNC === 'off' ? 'off' : 'on',
+    tableSaveDelayMs: 400,
     artDelayMs: Math.max(250, Number(env.ART_DELAY_MS ?? 1500)),
     artHosts: (env.ART_HOSTS ?? 'fls-a2841c3f-fe05-483e-b40d-dfcab0102e85.laravel.cloud')
       .split(',')

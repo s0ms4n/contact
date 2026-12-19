@@ -374,7 +374,10 @@ describe('table actions and permissions', () => {
     state = go(state, 1, { type: 'play', card: id, force: true });
     state = go(state, 0, { type: 'add_mod', card: id, inspiration: -3, until: 'turn', label: 'Effect' });
     expect(state.cards[id]!.mods).toHaveLength(1);
-    state = go(state, 0, { type: 'move', card: id, to: { zone: 'retirement' } });
+    // an effect that retires their character is a targeted effect: they retire it themselves
+    expect(err(() => go(state, 0, { type: 'move', card: id, to: { zone: 'retirement' } }))).toBe('not-yours');
+    state = go(state, 0, { type: 'arrow', from: state.players[0].mainCharacter, to: id, text: 'Retire' });
+    state = go(state, 1, { type: 'move', card: id, to: { zone: 'retirement' } });
     expect(state.players[1].retirement).toContain(id);
   });
 

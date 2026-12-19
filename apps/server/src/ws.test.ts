@@ -1,0 +1,368 @@
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import WebSocket from 'ws';
+import type { ServerMessage } from '@contact/shared';
+import { buildApp } from './app.js';
+import type { Config } from './config.js';
+import { createDb, type Db } from './db/index.js';
+
+const cfg: Config = {
+  port: 0,
+  host: '127.0.0.1',
+  databaseUrl: 'memory://',
+  signup: 'open',
+  secureCookies: false,
+  cardDataDir: '',
+  artDir: '',
+  artSync: 'off',
+  artDelayMs: 250,
+  artHosts: [],
+  tableSaveDelayMs: 10,
+};
+
+type App = Awaited<ReturnType<typeof buildApp>>;
+let app: App;
+let db: Db;
+let close: () => Promise<void>;
+let base = '';
+
+// ---------------------------------------------------------------- helpers
+
+async function http(path: string, method: string, body: unknown, cookie?: string) {
+  const res = await fetch(base + path, {
+    method,
+    headers: { 'content-type': 'application/json', ...(cookie ? { cookie } : {}) },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  return {
+    status: res.status,
+    json: (await res.json().catch(() => null)) as any,
+    cookie: (res.headers.get('set-cookie') ?? '').split(';')[0]!,
+  };
+}
+
+class Client {
+  msgs: ServerMessage[] = [];
+  private waiters: { pred: (m: ServerMessage) => boolean; resolve: (m: ServerMessage) => void }[] = [];
+  ws: WebSocket;
+  closeCode: Promise<number>;
+  constructor(cookie?: string) {
+    this.ws = new WebSocket(base.replace('http', 'ws') + '/ws', { headers: cookie ? { cookie } : {} });
+    this.ws.on('message', (raw) => {
+      const m = JSON.parse(raw.toString()) as ServerMessage;
+      this.msgs.push(m);
+      const i = this.waiters.findIndex((w) => w.pred(m));
+      if (i >= 0) {
+        this.msgs.pop(); // delivered to a waiter, so it is consumed
+        this.waiters.splice(i, 1)[0]!.resolve(m);
+      }
+    });
+    this.closeCode = new Promise((r) => this.ws.on('close', (c) => r(c)));
+  }
+  open() {
+    return new Promise<void>((r, j) => (this.ws.on('open', () => r()), this.ws.on('error', j)));
+  }
+  send(m: unknown) {
+    this.ws.send(JSON.stringify(m));
+  }
+  /** Resolves with the next message (already received or future) matching `pred`, consuming it. */
+  next<T extends ServerMessage['t']>(
+    t: T,
+    pred: (m: Extract<ServerMessage, { t: T }>) => boolean = () => true,
+    ms = 3000,
+  ) {
+    const test = (m: ServerMessage) => m.t === t && pred(m as never);
+    const i = this.msgs.findIndex(test);
+    if (i >= 0) return Promise.resolve(this.msgs.splice(i, 1)[0] as Extract<ServerMessage, { t: T }>);
+    return new Promise<Extract<ServerMessage, { t: T }>>((resolve, reject) => {
+      const timer = setTimeout(
+        () => reject(new Error(`timed out waiting for ${t}; got ${this.msgs.map((m) => m.t).join(',')}`)),
+        ms,
+      );
+      this.waiters.push({ pred: test, resolve: (m) => (clearTimeout(timer), resolve(m as never)) });
+    });
+  }
+  async quiet(ms = 80) {
+    await new Promise((r) => setTimeout(r, ms));
+  }
+  close() {
+    this.ws.close();
+  }
+}
+
+const card = (number: string, type: string, x: object = {}) => ({
+  number,
+  name: number,
+  type,
+  set: 'T',
+  ...x,
+});
+const FIXTURE = (() => {
+  const cards: object[] = [];
+  const main: string[] = [];
+  for (let i = 0; i < 13; i++) {
+    cards.push(card(`C${i}`, 'character', { cost: 1, inspiration: 2 + (i % 3) }));
+    for (let k = 0; k < (i === 12 ? 2 : 4); k++) main.push(`C${i}`);
+  }
+  const scene: string[] = [];
+  for (let i = 0; i < 15; i++) {
+    cards.push(card(`S${i}`, 'scene'));
+    scene.push(`S${i}`);
+  }
+  const story: string[] = [];
+  for (let st = 1; st <= 4; st++) {
+    cards.push(card(`ST${st}`, 'story', { stage: st, storyTitle: 'Q' }));
+    story.push(`ST${st}`);
+  }
+  cards.push(card('MC', 'main_character'));
+  return { cards, list: { mainCharacter: 'MC', main, scene, story } };
+})();
+
+interface Player {
+  cookie: string;
+  id: string;
+  deckId: string;
+  c: Client;
+}
+async function player(name: string): Promise<Player> {
+  const r = await http('/api/auth/register', 'POST', { username: name, password: 'password123' });
+  expect(r.status).toBe(201);
+  const deck = await http('/api/decks', 'POST', { name: `${name}'s deck`, list: FIXTURE.list }, r.cookie);
+  expect(deck.json.valid).toBe(true);
+  const c = new Client(r.cookie);
+  await c.open();
+  await c.next('hello');
+  await c.next('table.state');
+  return { cookie: r.cookie, id: r.json.id, deckId: deck.json.id, c };
+}
+
+/** Two players at a started game, both past the mulligan step. */
+async function startedGame(a: string, b: string) {
+  const A = await player(a);
+  const B = await player(b);
+  A.c.send({ t: 'table.create' });
+  const st = await A.c.next('table.state', (m) => !!m.table);
+  B.c.send({ t: 'table.join', code: st.table!.code });
+  await B.c.next('table.state', (m) => m.table?.seats[1]?.username === b);
+  for (const P of [A, B]) {
+    P.c.send({ t: 'table.deck', deckId: P.deckId });
+    P.c.send({ t: 'table.ready', ready: true });
+  }
+  const sa = await A.c.next('game.snapshot');
+  const sb = await B.c.next('game.snapshot');
+  for (const P of [A, B]) P.c.send({ t: 'game.action', action: { type: 'keep' } });
+  const pa = await A.c.next('game.update', (m) => m.view.status === 'playing');
+  const pb = await B.c.next('game.update', (m) => m.view.status === 'playing');
+  const first = (await Promise.resolve(sa.view.first)) as 0 | 1;
+  return { A, B, sa, sb, pa, pb, code: st.table!.code, first, players: [A, B] as const };
+}
+
+beforeAll(async () => {
+  process.env.NODE_ENV = 'test';
+  const d = await createDb('memory://');
+  db = d.db;
+  close = d.close;
+  app = await buildApp(db, cfg);
+  await app.listen({ port: 0, host: '127.0.0.1' });
+  base = `http://127.0.0.1:${(app.server.address() as { port: number }).port}`;
+  // the first account is the admin; it loads the fixture cards once for every test
+  const admin = await http('/api/auth/register', 'POST', { username: 'root', password: 'password123' });
+  const imp = await http('/api/admin/cards/import', 'POST', { set: 'T', cards: FIXTURE.cards }, admin.cookie);
+  expect(imp.json.imported).toBe(FIXTURE.cards.length);
+});
+afterAll(async () => {
+  await app.close();
+  await close();
+});
+
+// ---------------------------------------------------------------- tests
+
+describe('websocket', () => {
+  it('rejects connections without a session', async () => {
+    const c = new Client();
+    c.ws.on('error', () => {});
+    expect(await c.closeCode).toBe(4401);
+  });
+
+  it('runs a lobby into a game and hides secret information from each side', async () => {
+    const g = await startedGame('alice', 'bob');
+    expect(g.sa.view.status).toBe('setup'); // the mulligan window, before anyone keeps
+    const [mine, theirs] = [g.sa.view.players[0], g.sa.view.players[1]];
+    expect(mine.hand).toHaveLength(5);
+    expect(mine.hand.every((id) => id !== '?')).toBe(true); // alice sees her own hand
+    expect(theirs.hand.every((id) => id === '?')).toBe(true); // but not bob's
+    expect(mine.plans.every((id) => id === null)).toBe(true); // Plans are only placed once both players keep
+    expect(g.sb.view.players[1].hand.every((id) => id !== '?')).toBe(true);
+    expect(JSON.stringify(g.sa.view)).not.toContain('"rng"');
+    // once the game starts, Plans exist and nobody can see them, not even their owner
+    for (const [view, me] of [
+      [g.pa.view, 0],
+      [g.pb.view, 1],
+    ] as const) {
+      for (const p of [0, 1] as const) expect(view.players[p].plans).toEqual(['?', '?', '?', '?']);
+      expect(view.viewer).toBe(me);
+    }
+    // the other player's cards are not in alice's card table at all
+    for (const id of g.sb.view.players[1].hand) expect(g.sa.view.cards[id]).toBeUndefined();
+    g.A.c.close();
+    g.B.c.close();
+  });
+
+  it('applies actions for everyone, redacts hidden moves for the opponent, and reports errors to the sender', async () => {
+    const g = await startedGame('carol', 'dave');
+    const [mover, watcher] = g.first === 0 ? [g.A, g.B] : [g.B, g.A];
+    const seat = g.first;
+    mover.c.send({ t: 'game.action', action: { type: 'draw' }, reqId: 'r1' });
+    const mine = await mover.c.next('game.update', (m) => m.reqId === 'r1');
+    const theirs = await watcher.c.next('game.update', (m) => m.seq === mine.seq);
+    expect(mine.events[0]?.card).toBeDefined(); // you see what you drew
+    expect(theirs.events[0]?.card).toBeUndefined(); // they only learn that you drew
+    expect(theirs.view.players[seat].hand).toHaveLength(6);
+    expect(theirs.view.players[seat].hand.every((id) => id === '?')).toBe(true);
+    expect(theirs.reqId).toBeUndefined();
+
+    // can't touch the opponent's cards; the error goes only to the sender, tagged with the request id
+    const foeCard = mine.view.players[seat === 0 ? 1 : 0].mainCharacter;
+    mover.c.send({ t: 'game.action', action: { type: 'tap', card: foeCard }, reqId: 'r2' });
+    const e = await mover.c.next('error', (m) => m.reqId === 'r2');
+    expect(e.code).toBe('not-yours');
+    await watcher.c.quiet();
+    expect(watcher.c.msgs.filter((m) => m.t === 'error')).toHaveLength(0);
+
+    // bad payloads never reach the engine
+    mover.c.send({
+      t: 'game.action',
+      action: { type: 'move', card: 'x', to: { zone: 'nowhere' } },
+      reqId: 'r3',
+    });
+    expect((await mover.c.next('error', (m) => m.reqId === 'r3')).code).toBe('bad-message');
+    mover.c.ws.send('not json');
+    expect((await mover.c.next('error', (m) => m.code === 'bad-json')).code).toBe('bad-json');
+    g.A.c.close();
+    g.B.c.close();
+  });
+
+  it('broadcasts pings and arrows as fx without changing the game', async () => {
+    const g = await startedGame('erin', 'frank');
+    const seq = (await Promise.resolve(g.sa.seq)) as number;
+    void seq;
+    g.A.c.send({
+      t: 'game.action',
+      action: { type: 'ping', card: g.sa.view.players[0].mainCharacter, text: 'look' },
+    });
+    const fx = await g.B.c.next('game.fx');
+    expect(fx.events[0]).toMatchObject({ t: 'ping', text: 'look' });
+    await g.A.c.next('game.fx');
+    g.A.c.send({ t: 'sync' });
+    const snap = await g.A.c.next('game.snapshot');
+    g.B.c.send({ t: 'sync' });
+    expect((await g.B.c.next('game.snapshot')).seq).toBe(snap.seq); // fx did not advance the sequence
+    g.A.c.close();
+    g.B.c.close();
+  });
+
+  it('undo needs the opponent to agree, and can be declined', async () => {
+    const g = await startedGame('gina', 'hank');
+    const [mover, other] = g.first === 0 ? [g.A, g.B] : [g.B, g.A];
+    const seat = g.first;
+    mover.c.send({ t: 'game.action', action: { type: 'draw' } });
+    const upd = await mover.c.next(
+      'game.update',
+      (m) => m.by === seat && m.view.players[seat].hand.length === 6,
+    );
+    await other.c.next('game.update', (m) => m.seq === upd.seq);
+
+    mover.c.send({ t: 'game.undo' });
+    expect((await other.c.next('undo.pending')).undo).toMatchObject({ by: seat, steps: 1 });
+    await mover.c.next('undo.pending');
+    other.c.send({ t: 'game.undo.respond', accept: false });
+    expect((await mover.c.next('undo.done')).accepted).toBe(false);
+
+    mover.c.send({ t: 'game.undo' });
+    await other.c.next('undo.pending');
+    other.c.send({ t: 'game.undo.respond', accept: true });
+    const snap = await mover.c.next('game.snapshot', (m) => m.seq > upd.seq);
+    expect(snap.view.players[seat].hand).toHaveLength(5); // the draw is gone
+    expect(
+      (await other.c.next('game.snapshot', (m) => m.seq > upd.seq)).view.players[seat].hand,
+    ).toHaveLength(5);
+
+    // the one asking can't approve their own request, and nothing is left to undo after the opponent's own acts
+    mover.c.send({ t: 'game.undo' });
+    expect(
+      (await mover.c.next('error', (m) => m.code === 'nothing-to-undo' || m.code === 'not-undoable')).code,
+    ).toMatch(/nothing-to-undo|not-undoable/);
+    g.A.c.close();
+    g.B.c.close();
+  });
+
+  it('lets a player reconnect to the game in progress', async () => {
+    const g = await startedGame('ivy', 'jack');
+    g.B.c.close();
+    const gone = await g.A.c.next('presence', (m) => !m.connected);
+    expect(gone.seat).toBe(1);
+    const again = new Client(g.B.cookie);
+    await again.open();
+    await again.next('hello');
+    const st = await again.next('table.state', (m) => !!m.table);
+    expect(st.table).toMatchObject({ phase: 'playing', you: 1 });
+    const snap = await again.next('game.snapshot');
+    expect(snap.view.viewer).toBe(1);
+    expect(snap.view.players[1].hand.every((id) => id !== '?')).toBe(true);
+    expect((await g.A.c.next('presence', (m) => m.connected)).seat).toBe(1);
+    again.close();
+    g.A.c.close();
+  });
+
+  it('keeps games across a server restart by replaying the action log', async () => {
+    const g = await startedGame('kate', 'liam');
+    const [mover] = g.first === 0 ? [g.A, g.B] : [g.B, g.A];
+    mover.c.send({ t: 'game.action', action: { type: 'draw', n: 2 } });
+    await mover.c.next('game.update', (m) => m.view.players[g.first].hand.length === 7);
+    await app.tables.saveAll();
+    const before = app.tables.tableOf(g.A.id)!;
+    const second = await buildApp(db, cfg);
+    expect(await second.tables.restore()).toBeGreaterThanOrEqual(1);
+    const after = second.tables.tableOf(g.A.id)!;
+    expect(after.state).toEqual(before.state);
+    expect(after.log).toEqual(before.log);
+    expect(after.seatOf(g.B.id)).toBe(1);
+    await second.close();
+    g.A.c.close();
+    g.B.c.close();
+  });
+
+  it('ends on concede and offers a rematch', async () => {
+    const g = await startedGame('mia', 'ned');
+    g.A.c.send({ t: 'game.action', action: { type: 'concede' } });
+    const over = await g.B.c.next('game.update', (m) => m.view.status === 'over');
+    expect(over.view.winner).toBe(1);
+    expect((await g.B.c.next('table.state', (m) => m.table?.phase === 'over')).table?.phase).toBe('over');
+    g.A.c.send({ t: 'game.action', action: { type: 'draw' } });
+    expect((await g.A.c.next('error', (m) => m.code === 'not-playing')).code).toBe('not-playing');
+    g.B.c.send({ t: 'table.rematch' });
+    expect((await g.A.c.next('table.state', (m) => m.table?.phase === 'lobby')).table?.seats[0]?.ready).toBe(
+      false,
+    );
+    g.A.c.close();
+    g.B.c.close();
+  });
+
+  it("refuses another user's deck, a full table and an unknown code", async () => {
+    const A = await player('olga');
+    const B = await player('paul');
+    const C = await player('quin');
+    A.c.send({ t: 'table.create' });
+    const code = (await A.c.next('table.state', (m) => !!m.table)).table!.code;
+    A.c.send({ t: 'table.deck', deckId: B.deckId });
+    expect((await A.c.next('error')).code).toBe('no-such-deck');
+    B.c.send({ t: 'table.join', code });
+    await B.c.next('table.state', (m) => !!m.table);
+    C.c.send({ t: 'table.join', code });
+    expect((await C.c.next('error')).code).toBe('table-full');
+    C.c.send({ t: 'table.join', code: 'ZZZZZ' });
+    expect((await C.c.next('error')).code).toBe('no-such-table');
+    A.c.send({ t: 'game.action', action: { type: 'draw' } });
+    expect((await A.c.next('error')).code).toBe('not-playing');
+    for (const P of [A, B, C]) P.c.close();
+  });
+});

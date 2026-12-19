@@ -14,6 +14,7 @@ const cfg: Config = {
   artSync: 'off',
   artDelayMs: 250,
   artHosts: [],
+  tableSaveDelayMs: 20,
 };
 
 type App = Awaited<ReturnType<typeof buildApp>>;

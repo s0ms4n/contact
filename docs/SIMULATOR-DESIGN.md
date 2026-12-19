@@ -17,35 +17,35 @@ automates only what is purely mechanical. Card text is shown beside the card; no
 
 Everything else is a player action, with **warnings instead of blocks** where the rules would object (not your turn,
 a slot you can't use, hand over 10 at end of turn). Hard errors exist only for things that would corrupt the table
-(an occupied slot, moving a card you don't own, Promote into an opponent's Plan without `force`).
+(an occupied slot, moving a card you don't own (never allowed), Promote into an opponent's Plan without `force`).
 
 ## What cards ask for
 
 Read from all 722 distinct card texts in `data/cards` (counts are texts that mention the idea). Each maps to a table
 action; none needs card-specific engine code.
 
-| Need (texts)                                                                                      | Table action                                                                      |
-| ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| Choose a character and give +/- Inspiration, mostly until end of turn or this Contact (about 314) | `add_mod` with a duration; shown as a coloured badge, removable                   |
-| Choose a target in either Adventure Area (319)                                                    | `arrow` / `ping` for targeting, then the action                                   |
-| Draw (110), draw then discard                                                                     | `draw`, `move` hand to Retirement                                                 |
-| Add a card to hand from Retirement or from a revealed set (62)                                    | `move` to hand                                                                    |
-| Reveal the top N, pick one, rest to bottom or Retirement (28)                                     | `reveal_top` (public staging), then `move` each                                   |
-| Look at the top N privately (10)                                                                  | `look_top` (private staging), then `move` or reorder                              |
-| Put the top N of the deck into Retirement                                                         | `move` from deck, or `reveal_top` then `move`                                     |
-| Retire a character (38)                                                                           | `move` an opposing Adventure card to Retirement (allowed)                         |
-| Tap and untap (61), Adventure tap abilities                                                       | `tap`                                                                             |
-| Flip a Scene for an Ins Boost or Explore (37)                                                     | `boost` (flip plus a Contact modifier), or `flip`                                 |
-| Plans: look at, move, reveal (52)                                                                 | `intervene`, `move` to or from a Plan slot                                        |
-| Story effects when promoted (about 180)                                                           | `promote` announces the Story card; the player applies its text                   |
-| You win the game (43)                                                                             | automatic when Stage IV is reached                                                |
-| Cost reduced or increased (50)                                                                    | `add_mod` with `cost`; `play` uses it                                             |
-| Move a character to an empty Slot (12)                                                            | `move` within the Adventure Area, keeping its state                               |
-| Presents and Treats on characters (89)                                                            | `create_token` (attach), unwrap = `move` the token to removed after its effect    |
-| Adorn items (72), one per character                                                               | `play` an item onto a character; a second item replaces the first                 |
-| Count-based bonuses ("for each...") (30), continuous bonuses                                      | player adds a modifier tied to its source card, so it ends when the source leaves |
-| Dice, coin                                                                                        | `roll`, `coin` (seeded, so replays match)                                         |
-| Conditions ("if there is any... in your Retirement Area") (155)                                   | nothing: players read the public zones                                            |
+| Need (texts)                                                                                      | Table action                                                                                                      |
+| ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Choose a character and give +/- Inspiration, mostly until end of turn or this Contact (about 314) | `add_mod` with a duration; shown as a coloured badge, removable                                                   |
+| Choose a target in either Adventure Area (319)                                                    | `arrow` / `ping` for targeting, then the action                                                                   |
+| Draw (110), draw then discard                                                                     | `draw`, `move` hand to Retirement                                                                                 |
+| Add a card to hand from Retirement or from a revealed set (62)                                    | `move` to hand                                                                                                    |
+| Reveal the top N, pick one, rest to bottom or Retirement (28)                                     | `reveal_top` (public staging), then `move` each                                                                   |
+| Look at the top N privately (10)                                                                  | `look_top` (private staging), then `move` or reorder                                                              |
+| Put the top N of the deck into Retirement                                                         | `move` from deck, or `reveal_top` then `move`                                                                     |
+| Retire a character (38)                                                                           | `arrow` or `ping` at the target; the **owner** retires it with their own `move`. Nobody moves an opponent's card. |
+| Tap and untap (61), Adventure tap abilities                                                       | `tap`                                                                                                             |
+| Flip a Scene for an Ins Boost or Explore (37)                                                     | `boost` (flip plus a Contact modifier), or `flip`                                                                 |
+| Plans: look at, move, reveal (52)                                                                 | `intervene`, `move` to or from a Plan slot                                                                        |
+| Story effects when promoted (about 180)                                                           | `promote` announces the Story card; the player applies its text                                                   |
+| You win the game (43)                                                                             | automatic when Stage IV is reached                                                                                |
+| Cost reduced or increased (50)                                                                    | `add_mod` with `cost`; `play` uses it                                                                             |
+| Move a character to an empty Slot (12)                                                            | `move` within the Adventure Area, keeping its state                                                               |
+| Presents and Treats on characters (89)                                                            | `create_token` (attach), unwrap = `move` the token to removed after its effect                                    |
+| Adorn items (72), one per character                                                               | `play` an item onto a character; a second item replaces the first                                                 |
+| Count-based bonuses ("for each...") (30), continuous bonuses                                      | player adds a modifier tied to its source card, so it ends when the source leaves                                 |
+| Dice, coin                                                                                        | `roll`, `coin` (seeded, so replays match)                                                                         |
+| Conditions ("if there is any... in your Retirement Area") (155)                                   | nothing: players read the public zones                                                                            |
 
 No text in the corpus needs counters beyond Treats, so generic `marker` counters exist but are optional.
 
@@ -74,6 +74,5 @@ No text in the corpus needs counters beyond Treats, so generic `marker` counters
 
 - R8 `firstTurnAddsScene` = false. The guide's walkthrough gives each player 1 Scene on their first turn, so the starting
   Scene is that Scene.
-- R9 `secondPlayerSkipsFirstDraw` = false. The rules say only the game's very first turn skips the draw. The guide's
-  walkthrough skips the second player's too; it conflicts with its own rules text.
+- Only the game's very first turn skips the draw; the second player draws normally (decided).
 - R10 hand limit 10 is a warning, not a block.

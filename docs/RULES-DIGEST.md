@@ -96,6 +96,5 @@ What we build instead, for the same clarity and feel:
 ## Rulings added while building the table (see `packages/engine/src/rulings.ts`)
 
 - R8 A player's first turn doesn't add a Scene (the starting Scene is that Scene). From the guide's walkthrough.
-- R9 Only the game's very first turn skips the draw. The guide's walkthrough also skips the second player's first
-  draw, which contradicts its own rules text.
+- Only the game's very first turn skips the draw; the second player draws normally (decided by the project owner).
 - R10 The 10-card hand limit is a warning at end of turn, not a block.
