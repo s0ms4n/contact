@@ -119,6 +119,13 @@ export async function makeLegalDeck(page: Page, name: string, list?: LegalDeck) 
 /** A page that has joined as a brand-new user, in its own browser context. */
 export async function newPlayer(browser: Browser, prefix: string) {
   const context = await browser.newContext();
+  await context.addInitScript(() => {
+    try {
+      localStorage.setItem('contact.debug', '1');
+    } catch {
+      /* opaque origins such as about:blank have no storage */
+    }
+  });
   const page = await context.newPage();
   const username = await freshUser(page, prefix);
   return { context, page, username };
@@ -291,3 +298,47 @@ export async function handCardOfType(page: Page, type: string) {
 
 export const cardEl = (page: Page, id: string) => page.locator(`[data-cid="${id}"]`).first();
 export const menuItem = (page: Page, name: string | RegExp) => page.getByRole('menuitem', { name });
+
+/** Sends a game action straight through the page's socket and waits for the server's answer. */
+export const doAction = (page: Page, action: unknown) =>
+  page.evaluate(
+    (a) =>
+      (window as any).__contact.socket
+        .getState()
+        .act(a)
+        .then(
+          () => 'ok',
+          (e: Error) => e.message,
+        ),
+    action,
+  );
+
+/** Draws until the player holds a card of this type (a normal deck is mostly characters, so this is quick). */
+export async function ensureInHand(page: Page, type: string) {
+  for (let i = 0; i < 12; i++) {
+    const id = await handCardOfType(page, type);
+    if (id) return id;
+    await doAction(page, { type: 'draw' });
+    await expect.poll(async () => (await gameView(page))!.hand.length).toBeGreaterThan(0);
+  }
+  throw new Error(`no ${type} found in 12 draws`);
+}
+
+/** Plays the turn forward (no Contact on turns 1 and 2) until `who` is the active player in the Main Phase of turn `n`. */
+export async function advanceTo(
+  g: { first: { page: Page }; second: { page: Page } },
+  who: 'first' | 'second',
+  n: number,
+) {
+  for (let guard = 0; guard < 20; guard++) {
+    const v = (await gameView(g.first.page))!;
+    const activeIsFirst = v.turn.active === v.viewer;
+    const target = who === 'first';
+    if (v.turn.n === n && activeIsFirst === target && v.turn.phase === 'main') return;
+    const active = activeIsFirst ? g.first.page : g.second.page;
+    const before = JSON.stringify(v.turn);
+    await doAction(active, { type: 'next_phase' });
+    await expect.poll(async () => JSON.stringify((await gameView(g.first.page))!.turn)).not.toBe(before);
+  }
+  throw new Error('could not reach the requested turn');
+}

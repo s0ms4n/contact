@@ -54,7 +54,12 @@ export function viewFor(state: GameState, viewer: PlayerId): GameView {
   for (const [id, c] of Object.entries(state.cards)) if (!secret.has(id)) cards[id] = c;
   const { rng: _rng, players: _p, cards: _c, ...rest } = state;
   (void _rng, _p, _c);
-  return { ...rest, viewer, players, cards };
+  // a target the viewer cannot see is shown as a hidden card rather than by its id
+  const resolving = rest.resolving.map((r) => ({
+    ...r,
+    targets: r.targets.map((t) => (cards[t] ? t : HIDDEN)),
+  }));
+  return { ...rest, resolving, viewer, players, cards };
 }
 
 /** Strip identities from events the viewer isn't entitled to (cards moving into hidden zones, private looks). */

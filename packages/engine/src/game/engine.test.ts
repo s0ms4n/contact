@@ -365,10 +365,11 @@ describe('table actions and permissions', () => {
   it('only touches your own cards, except decorations and retiring an opposing character', () => {
     let { ctx, state, go } = started();
     const theirs = state.players[1].hand[0]!;
+    // their hand is hidden from you, so you cannot name it at all
     expect(err(() => go(state, 0, { type: 'move', card: theirs, to: { zone: 'retirement' } }))).toBe(
-      'not-yours',
+      'hidden-card',
     );
-    expect(err(() => go(state, 0, { type: 'tap', card: theirs }))).toBe('not-yours');
+    expect(err(() => go(state, 0, { type: 'tap', card: theirs }))).toBe('hidden-card');
     let id: string;
     ({ st: state, id } = give(ctx, state, 1, 'C5'));
     state = go(state, 1, { type: 'play', card: id, force: true });
@@ -472,9 +473,13 @@ describe('resolution zone', () => {
     const oppPlan = state.players[1].plans[0]!;
     const myPlan = state.players[0].plans[0]!;
     const oppDeck = state.players[1].deck[0]!;
-    for (const t of [oppHand, oppPlan, myPlan, oppDeck]) {
-      expect(err(() => go(state, 0, { type: 'resolve_start', card: id, targets: [t] }))).toBe('bad-target');
+    // an opponent's hidden cards cannot be named; your own Plan is yours but still not a legal target
+    for (const t of [oppHand, oppPlan, oppDeck]) {
+      expect(err(() => go(state, 0, { type: 'resolve_start', card: id, targets: [t] }))).toBe('hidden-card');
     }
+    expect(err(() => go(state, 0, { type: 'resolve_start', card: id, targets: [myPlan] }))).toBe(
+      'bad-target',
+    );
     expect(err(() => go(state, 0, { type: 'resolve_start', card: id, targets: ['nope'] }))).toBe(
       'bad-target',
     );

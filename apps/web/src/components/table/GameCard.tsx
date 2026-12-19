@@ -111,7 +111,7 @@ export const GameCard = memo(function GameCard({
     e.stopPropagation();
     if (hidden) return;
     if (e.altKey) return void act({ type: 'ping', card: id });
-    pick(id);
+    pick(id, e.currentTarget.getBoundingClientRect());
   };
   const onDragStart = (e: DragEvent) => {
     if (!mine || hidden) return e.preventDefault();
@@ -180,7 +180,7 @@ export const GameCard = memo(function GameCard({
 });
 
 /** What a click on a card does: finish a pending two-step action, or open the card's menu. */
-export function pick(id: string) {
+export function pick(id: string, anchor?: DOMRect) {
   const ui = useTableUi.getState();
   const m = ui.mode;
   if (m.kind === 'arrow') {
@@ -194,8 +194,11 @@ export function pick(id: string) {
     void act({ type: 'play', card: m.card, target: id, force: true });
   } else if (m.kind === 'boost') {
     ui.setMode({ kind: 'none' });
-    ui.say('Choose how much Inspiration the Boost gives from the Scene menu.');
+    void act({ type: 'boost', scene: m.scene, target: id, amount: m.amount });
+  } else if (m.kind === 'attach') {
+    ui.setMode({ kind: 'none' });
+    void act({ type: 'attach', card: m.card, to: id });
   } else {
-    ui.select(ui.selected === id ? null : id);
+    ui.select(ui.selected === id ? null : id, anchor);
   }
 }

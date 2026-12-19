@@ -4,6 +4,7 @@ import { act, useTableUi } from '../../lib/tableUi';
 import { defOf, inspirationOf, isHidden, sides, type Defs, type Seat } from '../../lib/tableModel';
 import { CARD_MIME, CardBack, GameCard } from './GameCard';
 import { FloatMenu, type MenuItem } from './FloatMenu';
+import { Trays } from './Trays';
 
 interface P {
   view: GameView;
@@ -68,13 +69,15 @@ function Pile({
       className={`relative block ${count ? '' : 'opacity-40'}`}
       style={{ width: 'calc(var(--cw) * 0.62)' }}
       aria-label={`${label}: ${count} card${count === 1 ? '' : 's'}`}
-      onClick={(e) => menu && setAnchor(e.currentTarget.getBoundingClientRect())}
+      onClick={(e) => menu?.length && setAnchor(e.currentTarget.getBoundingClientRect())}
     >
       {count > 1 && (
         <span className="absolute inset-0 translate-x-[3px] translate-y-[3px] rounded-[5%/3.6%] border border-white/10 bg-raised" />
       )}
       {top && !isHidden(top) && view.cards[top] ? (
-        <GameCard view={view} defs={defs} id={top} scale={0.62} noTap />
+        <div className="pointer-events-none">
+          <GameCard view={view} defs={defs} id={top} scale={0.62} noTap />
+        </div>
       ) : (
         <CardBack />
       )}
@@ -199,7 +202,10 @@ function Support({ view, defs, p, seat }: P & { p: PlayerView; seat: Seat }) {
           top={retire}
           mine={mine}
           menu={[
-            { label: 'Browse Retirement', run: () => useTableUi.getState().say('Browse is coming next') },
+            {
+              label: 'Browse Retirement',
+              run: () => useTableUi.getState().openDialog({ kind: 'browse', seat }),
+            },
           ]}
           drop={mine ? (id) => void act({ type: 'move', card: id, to: { zone: 'retirement' } }) : undefined}
         />
@@ -359,7 +365,7 @@ export function Board({ view, defs }: P) {
   };
   return (
     <div
-      className="table-felt flex min-h-0 flex-1 flex-col justify-between gap-1 overflow-hidden px-3 py-2"
+      className="table-felt relative flex min-h-0 flex-1 flex-col justify-between gap-1 overflow-hidden px-3 py-2"
       onClick={clear}
       data-testid="board"
     >
@@ -370,6 +376,7 @@ export function Board({ view, defs }: P) {
       <Adventure view={view} defs={defs} p={me} seat={meId} />
       <Support view={view} defs={defs} p={me} seat={meId} />
       <Hand view={view} defs={defs} p={me} seat={meId} />
+      <Trays view={view} defs={defs} />
     </div>
   );
 }

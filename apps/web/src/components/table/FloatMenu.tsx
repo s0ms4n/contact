@@ -57,7 +57,7 @@ export function FloatMenu({
       ref={ref}
       role="menu"
       aria-label={title}
-      className="pop-in fixed z-50 min-w-[190px] max-w-[260px] rounded-xl border border-line bg-surface/95 p-1 shadow-2xl backdrop-blur"
+      className="pop-in fixed z-[60] min-w-[190px] max-w-[260px] rounded-xl border border-line bg-surface/95 p-1 shadow-2xl backdrop-blur"
       style={{ left: pos?.left ?? -999, top: pos?.top ?? -999, visibility: pos ? 'visible' : 'hidden' }}
     >
       {title && (

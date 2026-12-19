@@ -3,6 +3,8 @@ import { Navigate } from 'react-router';
 import type { GameView } from '@contact/engine';
 import { Board } from '../components/table/Board';
 import { CardMenu } from '../components/table/CardMenu';
+import { Dialogs } from '../components/table/Dialogs';
+import { Trays } from '../components/table/Trays';
 import { FxLayer } from '../components/table/Fx';
 import { GameCard } from '../components/table/GameCard';
 import { LogPanel, Preview, ResolutionZone, useCardNames } from '../components/table/Side';
@@ -123,7 +125,11 @@ function TopBar({ view, names }: { view: GameView; names: [string, string] }) {
         ? 'Click a card to make it a target'
         : mode.kind === 'adorn'
           ? 'Click one of your characters to put the Item on'
-          : null;
+          : mode.kind === 'boost'
+            ? 'Click the character this Scene should boost'
+            : mode.kind === 'attach'
+              ? 'Click the character to move the Item to'
+              : null;
 
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line bg-surface/70 px-4 py-2">
@@ -213,6 +219,14 @@ function TopBar({ view, names }: { view: GameView; names: [string, string] }) {
         </span>
       )}
       <div className="ml-auto flex items-center gap-2">
+        <button
+          className={`${btnGhost} !px-3 !py-1.5 text-sm`}
+          onClick={() => useTableUi.getState().openDialog({ kind: 'help' })}
+          aria-label="How the table works"
+          title="How the table works"
+        >
+          ?
+        </button>
         {leaving ? (
           <>
             <span className="text-sm text-mute">{playing ? 'Concede and leave?' : 'Leave?'}</span>
@@ -352,6 +366,7 @@ export function TablePage() {
         )}
       </div>
       <CardMenu view={view} defs={defs} />
+      <Dialogs view={view} defs={defs} />
       <Preview view={view} defs={defs} />
       <FxLayer viewer={view.viewer} />
     </div>

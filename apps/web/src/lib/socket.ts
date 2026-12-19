@@ -122,6 +122,7 @@ export const useSocket = create<SocketStore>((set, get) => {
   };
 });
 
-// Tests drive and inspect the socket through this handle. It does not exist in production builds.
-if (import.meta.env.DEV && typeof window !== 'undefined')
+// Tests drive and inspect the socket through this handle. Production builds only expose it when the browser has
+// localStorage['contact.debug'] = '1' (the browser tests set it), so players never see it.
+if (typeof window !== 'undefined' && (import.meta.env.DEV || localStorage.getItem('contact.debug') === '1'))
   (window as unknown as { __contact?: unknown }).__contact = { socket: useSocket };

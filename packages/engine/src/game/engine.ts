@@ -353,9 +353,36 @@ function mustBeActive(w: W, actor: PlayerId) {
   if (w.s.turn.active !== actor) throw new EngineError('not-your-turn', 'It is not your turn');
 }
 
+/** Every card id an action names. */
+function referencedCards(a: Action): string[] {
+  const out: string[] = [];
+  const r = a as unknown as Record<string, unknown>;
+  for (const k of ['card', 'target', 'scene', 'from', 'to', 'source'])
+    if (typeof r[k] === 'string') out.push(r[k] as string);
+  for (const k of ['pay', 'targets'])
+    if (Array.isArray(r[k]))
+      out.push(...(r[k] as unknown[]).filter((x): x is string => typeof x === 'string'));
+  return out;
+}
+
+/**
+ * You can act on a card you own, or one you can see. An opponent's hand, deck, Plans and private look are not
+ * visible, so naming one is refused (it would also let a player probe what is where).
+ */
+function mustSee(w: W, actor: PlayerId, a: Action) {
+  for (const id of referencedCards(a)) {
+    const c = w.s.cards[id];
+    if (!c || c.owner === actor) continue;
+    const zone = locate(w.s, id)?.zone;
+    if (zone && HIDDEN_ZONES.includes(zone) && !w.s.resolving.some((x) => x.card === id))
+      throw new EngineError('hidden-card', 'You cannot see that card');
+  }
+}
+
 function run(w: W, actor: PlayerId, a: Action) {
   const s = w.s;
   const P = s.players[actor];
+  mustSee(w, actor, a);
   if ('card' in a && a.card && !OPPONENT_OK.includes(a.type)) mustOwn(w, actor, a.card);
 
   switch (a.type) {

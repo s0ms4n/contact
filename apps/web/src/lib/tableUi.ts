@@ -10,14 +10,26 @@ export type Mode =
   | { kind: 'arrow'; from: string }
   | { kind: 'target'; entry: string }
   | { kind: 'adorn'; card: string } // choose the character an Item goes on
-  | { kind: 'boost'; scene: string }; // choose the character an Ins Boost helps
+  | { kind: 'boost'; scene: string; amount: number } // choose the character an Ins Boost helps
+  | { kind: 'attach'; card: string }; // move an Item to another character
+
+/** Windows over the table. */
+export type Dialog =
+  | { kind: 'mod'; card: string }
+  | { kind: 'token'; card: string }
+  | { kind: 'browse'; seat: 0 | 1 }
+  | { kind: 'help' };
 
 interface TableUi {
   selected: string | null;
+  /** Where the selected card was clicked, so its menu opens beside it even if the card is drawn twice. */
+  anchor: DOMRect | null;
+  dialog: Dialog | null;
   hovered: string | null;
   mode: Mode;
   notice: { text: string; at: number } | null;
-  select(id: string | null): void;
+  select(id: string | null, anchor?: DOMRect | null): void;
+  openDialog(d: Dialog | null): void;
   hover(id: string | null): void;
   setMode(m: Mode): void;
   say(text: string): void;
@@ -25,10 +37,13 @@ interface TableUi {
 
 export const useTableUi = create<TableUi>((set) => ({
   selected: null,
+  anchor: null,
+  dialog: null,
   hovered: null,
   mode: { kind: 'none' },
   notice: null,
-  select: (id) => set({ selected: id }),
+  select: (id, anchor = null) => set({ selected: id, anchor: id ? anchor : null }),
+  openDialog: (dialog) => set({ dialog, selected: null }),
   hover: (id) => set({ hovered: id }),
   setMode: (mode) => set({ mode, selected: null }),
   say: (text) => set({ notice: { text, at: Date.now() } }),

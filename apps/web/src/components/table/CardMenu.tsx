@@ -16,7 +16,8 @@ const mod = (card: string, inspiration: number) =>
 /** The menu for the selected card. What is offered depends on whose card it is and where it sits. */
 export function CardMenu({ view, defs }: { view: GameView; defs: Defs }) {
   const id = useTableUi((s) => s.selected);
-  const { setMode, select } = useTableUi.getState();
+  const anchor = useTableUi((s) => s.anchor);
+  const { setMode, select, openDialog } = useTableUi.getState();
   const items = useMemo<MenuItem[]>(() => {
     if (!id || !view.cards[id]) return [];
     const c = view.cards[id]!;
@@ -76,6 +77,11 @@ export function CardMenu({ view, defs }: { view: GameView; defs: Defs }) {
           out.push({ label: '+1 Inspiration this turn', run: () => mod(id, 1) });
           out.push({ label: '+2 Inspiration this turn', run: () => mod(id, 2) });
           out.push({ label: '−1 Inspiration this turn', run: () => mod(id, -1) });
+          out.push({ label: 'Other modifier…', run: () => openDialog({ kind: 'mod', card: id }) });
+          out.push({
+            label: 'Add a token (Present, Treat)…',
+            run: () => openDialog({ kind: 'token', card: id }),
+          });
           out.push({
             label: 'Add a counter',
             run: () => void act({ type: 'marker', card: id, key: 'counter', delta: 1 }),
@@ -92,6 +98,8 @@ export function CardMenu({ view, defs }: { view: GameView; defs: Defs }) {
             });
         }
         out.push({ heading: true, label: 'Move' });
+        if (z === 'attached' && d?.type === 'item')
+          out.push({ label: 'Move to another character…', run: () => setMode({ kind: 'attach', card: id }) });
         out.push({
           label: 'Retire',
           run: () => void act({ type: 'move', card: id, to: { zone: 'retirement' } }),
@@ -107,6 +115,13 @@ export function CardMenu({ view, defs }: { view: GameView; defs: Defs }) {
           label: c.faceDown ? 'Turn face up' : 'Turn face down',
           run: () => void act({ type: 'flip', card: id }),
         });
+        out.push({ heading: true, label: 'Ins Boost: flip this Scene to help a character' });
+        const printed = d?.inspiration;
+        for (const amount of [...new Set([printed ?? 1, 1, 2, 3])].sort((x, y) => x - y))
+          out.push({
+            label: `Boost +${amount}${amount === printed ? ' (printed)' : ''}…`,
+            run: () => setMode({ kind: 'boost', scene: id, amount }),
+          });
       }
       if (z === 'retirement') {
         out.push({
@@ -147,14 +162,9 @@ export function CardMenu({ view, defs }: { view: GameView; defs: Defs }) {
   }, [id, view, defs, setMode]);
 
   if (!id || !items.length) return null;
-  const el = document.querySelector(`[data-cid="${CSS.escape(id)}"]`);
-  if (!el) return null;
+  const rect = anchor ?? document.querySelector(`[data-cid="${CSS.escape(id)}"]`)?.getBoundingClientRect();
+  if (!rect) return null;
   return (
-    <FloatMenu
-      anchor={el.getBoundingClientRect()}
-      items={items}
-      title={defOf(defs, view, id)?.name}
-      onClose={() => select(null)}
-    />
+    <FloatMenu anchor={rect} items={items} title={defOf(defs, view, id)?.name} onClose={() => select(null)} />
   );
 }
