@@ -25,7 +25,7 @@ but your own server.
 ## Run it with Docker
 
 ```sh
-git clone <this repository> contact && cd contact
+git clone https://github.com/RazorGold/contact.git && cd contact
 docker compose up -d
 ```
 

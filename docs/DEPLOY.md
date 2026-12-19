@@ -5,7 +5,7 @@ Contact is one container (the app) plus Postgres. `docker-compose.yml` starts bo
 ## Quick start
 
 ```sh
-git clone <this repository> contact && cd contact
+git clone https://github.com/RazorGold/contact.git && cd contact
 docker compose up -d --build        # first run builds the image; later runs reuse it
 ```
 
@@ -18,11 +18,18 @@ other people (a public address), register before you share it. To stop anyone el
 
 ### Using a published image instead of building
 
-Once releases are published, skip the build:
+The repository and its images are private. Sign in to GitHub's registry first, with a personal access token that has the
+`read:packages` scope (and access to the repository):
 
 ```sh
-CONTACT_IMAGE=ghcr.io/<owner>/<repo>:1.0.0 docker compose pull app
-CONTACT_IMAGE=ghcr.io/<owner>/<repo>:1.0.0 docker compose up -d
+echo "$GITHUB_TOKEN" | docker login ghcr.io -u <your-github-username> --password-stdin
+```
+
+Then skip the build:
+
+```sh
+CONTACT_IMAGE=ghcr.io/razorgold/contact:1.0.0 docker compose pull app
+CONTACT_IMAGE=ghcr.io/razorgold/contact:1.0.0 docker compose up -d
 ```
 
 (Put `CONTACT_IMAGE=...` in a `.env` file next to the compose file so you do not retype it.) Images are built for
