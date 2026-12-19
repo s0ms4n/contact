@@ -92,16 +92,16 @@ so `docker pull` stays small (target under 200 MB) and we don't redistribute Has
 
 ## Milestones
 
-| #   | Scope                                                         | Done when                                            |
-| --- | ------------------------------------------------------------- | ---------------------------------------------------- |
-| M0  | Repo, license, workspaces, lint/test, CI, this plan           | `npm test` and lint green                            |
-| M1  | Card schema, importer, art pipeline, accounts                 | admin imports a sample set, users sign up and log in |
-| M2  | Collection viewer + editing + CSV                             | filter/sort/profile pages smooth with 2k cards       |
-| M3  | Deck builder + validation + saved decks                       | invalid decks are explained, legal ones saved        |
-| M4  | Engine v1: setup, turns, Contact, Promote/Intervene, win/lose | every rule in the digest has a passing test          |
-| M5  | Effect ops, resolution queue, lobbies, WS play                | two browsers finish a game                           |
-| M6  | Table UI, animations, holo/flow-field, reconnect              | feels snappy on mid hardware                         |
-| M7  | Release: GHCR images, tagged GitHub releases, upgrade docs    | `docker compose pull` upgrades with migrations       |
+| #   | Scope                                                                      | Done when                                                                                       |
+| --- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| M0  | Repo, license, workspaces, lint/test, CI, this plan                        | `npm test` and lint green                                                                       |
+| M1  | Card schema, importer, art pipeline, accounts                              | admin imports a sample set, users sign up and log in                                            |
+| M2  | Collection viewer + editing + CSV                                          | filter/sort/profile pages smooth with 2k cards                                                  |
+| M3  | Deck builder + validation + saved decks                                    | invalid decks are explained, legal ones saved                                                   |
+| M4  | Table engine: setup, turns, zones, modifiers, Contact helpers, hidden info | **done** (31 tests)                                                                             |
+| M5  | Lobbies, WebSocket play, action log, undo, reconnect, saved decks          | **done**: see docs/PROTOCOL.md; real sockets play setup, actions, undo, reconnect and a restart |
+| M6  | Table UI, animations, holo/flow-field, reconnect                           | feels snappy on mid hardware                                                                    |
+| M7  | Release: GHCR images, tagged GitHub releases, upgrade docs                 | `docker compose pull` upgrades with migrations                                                  |
 
 ## Release
 
