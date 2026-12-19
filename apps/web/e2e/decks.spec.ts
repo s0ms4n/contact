@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { freshUser, search, tiles, watchErrors } from './helpers';
+import { freshUser, legalDeckList, search, tiles, watchErrors } from './helpers';
 
 const tile = (page: Page, n: number) => page.locator('div.group').nth(n);
 
@@ -13,39 +13,15 @@ async function newDeck(page: Page) {
   await expect(tiles(page).first()).toBeVisible();
 }
 
-/** A legal deck as pasted text, built from the live card list so the test does not depend on specific cards. */
+/** The shared legal deck as pasted text. */
 async function legalDeckText(page: Page) {
-  const r = await page.request.get('/api/cards?limit=500&offset=0');
-  const total = (await r.json()).total as number;
-  const all: any[] = [];
-  for (let o = 0; o < total; o += 500)
-    all.push(...(await (await page.request.get(`/api/cards?limit=500&offset=${o}`)).json()).cards);
-  const ok = all.filter((c) => c.status === 'released' && !c.variant);
-  const pick = (type: string, size: number, perCard = 4) => {
-    const out: string[] = [];
-    const seen = new Map<string, number>();
-    for (const c of ok.filter((x) => x.type === type)) {
-      const k = seen.get(c.copyKey) ?? 0;
-      if (k >= perCard || out.length >= size) continue;
-      seen.set(c.copyKey, k + 1);
-      out.push(c.number);
-    }
-    return out;
-  };
-  const main = [...pick('character', 40), ...pick('event', 10)];
-  while (main.length < 50) main.push(...pick('item', 50 - main.length));
-  const stories = ok.filter((c) => c.type === 'story');
-  const title = stories[0].storyTitle;
-  const four = [1, 2, 3, 4].map(
-    (st) => stories.find((c) => c.storyTitle === title && c.stage === st)!.number,
-  );
-  const mc = ok.find((c) => c.type === 'main_character').number;
+  const d = await legalDeckList(page);
   const lines = (nums: string[]) => {
     const m = new Map<string, number>();
     nums.forEach((n) => m.set(n, (m.get(n) ?? 0) + 1));
     return [...m].map(([n, k]) => `${k} ${n}`).join('\n');
   };
-  return `# Legal test deck\n\nMain Character\n1 ${mc}\n\nMain Deck\n${lines(main.slice(0, 50))}\n\nScene Deck\n${lines(pick('scene', 15))}\n\nStory Deck\n${lines(four)}\n`;
+  return `# Legal test deck\n\nMain Character\n1 ${d.mainCharacter}\n\nMain Deck\n${lines(d.main)}\n\nScene Deck\n${lines(d.scene)}\n\nStory Deck\n${lines(d.story)}\n`;
 }
 
 test.describe('deck builder', () => {

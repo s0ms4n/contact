@@ -1,4 +1,4 @@
-import { expect, type Page } from '@playwright/test';
+import { expect, type Browser, type BrowserContext, type Page } from '@playwright/test';
 
 export const PASSWORD = 'correct-horse-battery';
 
@@ -65,4 +65,168 @@ export async function signOut(page: Page) {
     .last()
     .click();
   await page.getByRole('button', { name: 'Sign out' }).click();
+}
+
+export interface LegalDeck {
+  mainCharacter: string;
+  main: string[];
+  scene: string[];
+  story: string[];
+}
+
+/** A legal deck built from the live card list, so tests do not depend on particular cards. */
+export async function legalDeckList(page: Page): Promise<LegalDeck> {
+  const first = await (await page.request.get('/api/cards?limit=500&offset=0')).json();
+  const all: any[] = [...first.cards];
+  for (let o = 500; o < first.total; o += 500)
+    all.push(...(await (await page.request.get(`/api/cards?limit=500&offset=${o}`)).json()).cards);
+  const ok = all.filter((c) => c.status === 'released' && !c.variant);
+  const pick = (type: string, size: number, perCard = 4) => {
+    const out: string[] = [];
+    const seen = new Map<string, number>();
+    for (const c of ok.filter((x) => x.type === type)) {
+      const k = seen.get(c.copyKey) ?? 0;
+      if (k >= perCard || out.length >= size) continue;
+      seen.set(c.copyKey, k + 1);
+      out.push(c.number);
+    }
+    return out;
+  };
+  const main = [...pick('character', 40), ...pick('event', 10)];
+  while (main.length < 50) main.push(...pick('item', 50 - main.length));
+  const stories = ok.filter((c) => c.type === 'story');
+  const title = stories[0].storyTitle;
+  const story = [1, 2, 3, 4].map(
+    (st) => stories.find((c) => c.storyTitle === title && c.stage === st)!.number,
+  );
+  return {
+    mainCharacter: ok.find((c) => c.type === 'main_character').number,
+    main: main.slice(0, 50),
+    scene: pick('scene', 15),
+    story,
+  };
+}
+
+/** Saves a legal deck to the signed-in user's account and returns its id. */
+export async function makeLegalDeck(page: Page, name: string, list?: LegalDeck) {
+  const r = await page.request.post('/api/decks', {
+    data: { name, list: list ?? (await legalDeckList(page)) },
+  });
+  expect(r.ok()).toBe(true);
+  return (await r.json()).id as string;
+}
+
+/** A page that has joined as a brand-new user, in its own browser context. */
+export async function newPlayer(browser: Browser, prefix: string) {
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  const username = await freshUser(page, prefix);
+  return { context, page, username };
+}
+
+type Frame = string | Buffer;
+/**
+ * Sits between a page and its game WebSocket so a test can misbehave on purpose: drop the connection, close new
+ * connections as soon as they open (a server that accepts and then hangs up), or lose chosen server messages.
+ */
+export async function controlSocket(page: Page) {
+  const ctl = {
+    opened: 0,
+    openedAt: [] as number[],
+    /** Everything the page sent, parsed. */
+    sent: [] as any[],
+    /** Close the next n connections immediately. */
+    refuse: 0,
+    /** Return false to swallow a server message before the page sees it. */
+    keep: null as null | ((msg: any) => boolean),
+    current: null as null | { page: { close(o?: { code?: number; reason?: string }): void } },
+    /** Cut the live connection, as a network failure would. */
+    drop() {
+      ctl.current?.page.close({ code: 1001, reason: 'test: connection dropped' });
+    },
+  };
+  await page.routeWebSocket(/\/ws$/, (ws) => {
+    ctl.opened++;
+    ctl.openedAt.push(Date.now());
+    if (ctl.refuse > 0) {
+      ctl.refuse--;
+      ws.close({ code: 1013, reason: 'test: try again later' });
+      return;
+    }
+    const server = ws.connectToServer();
+    ctl.current = { page: ws };
+    ws.onMessage((m: Frame) => {
+      try {
+        ctl.sent.push(JSON.parse(String(m)));
+      } catch {
+        /* not JSON */
+      }
+      server.send(m);
+    });
+    ws.onClose(() => server.close());
+    server.onMessage((m: Frame) => {
+      let parsed: unknown = null;
+      try {
+        parsed = JSON.parse(String(m));
+      } catch {
+        /* not JSON: pass it on */
+      }
+      if (ctl.keep && parsed && !ctl.keep(parsed)) return;
+      ws.send(m);
+    });
+    server.onClose((code, reason) => ws.close({ code: code ?? 1000, reason }));
+  });
+  return ctl;
+}
+
+export const socketState = (page: Page) =>
+  page.evaluate(() => {
+    const s = (window as any).__contact.socket.getState();
+    return {
+      status: s.status as string,
+      table: s.table as null | {
+        code: string;
+        phase: string;
+        you: 0 | 1;
+        seats: ({ username: string; connected: boolean; ready: boolean; deckName: string | null } | null)[];
+      },
+      seq: (s.game?.seq ?? null) as number | null,
+      gameStatus: (s.game?.view?.status ?? null) as string | null,
+    };
+  });
+
+export const sendMessage = (page: Page, msg: unknown) =>
+  page.evaluate((m) => (window as any).__contact.socket.getState().send(m), msg);
+
+/** Two new users at one table with legal decks, both Ready: the game has started. */
+export async function startGame(browser: Browser) {
+  const host = await newPlayer(browser, 'host');
+  const guest = await newPlayer(browser, 'guest');
+  const hostDeck = await makeLegalDeck(host.page, 'Host deck');
+  const guestDeck = await makeLegalDeck(guest.page, 'Guest deck');
+  await host.page.goto('/play');
+  await host.page.getByRole('button', { name: 'Create a table' }).click();
+  const code = (await host.page.getByTestId('table-code').textContent())!.trim();
+  await guest.page.goto('/play');
+  await guest.page.getByLabel('Table code').fill(code);
+  await guest.page.getByRole('button', { name: 'Join', exact: true }).click();
+  for (const [p, deck] of [
+    [host.page, hostDeck],
+    [guest.page, guestDeck],
+  ] as const) {
+    await p.getByLabel('Your deck').selectOption(deck);
+    await p.getByRole('button', { name: 'Ready', exact: true }).click();
+  }
+  await expect(host.page).toHaveURL(/\/table$/);
+  await expect(guest.page).toHaveURL(/\/table$/);
+  return {
+    hostSeat: 0 as const,
+    host,
+    guest,
+    code,
+    async close() {
+      await host.context.close();
+      await guest.context.close();
+    },
+  };
 }
