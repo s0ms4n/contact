@@ -22,7 +22,17 @@ export default defineConfig({
     viewport: { width: 1360, height: 900 },
     trace: 'retain-on-failure',
   },
-  projects: [{ name: 'chromium', use: { browserName: 'chromium' } }],
+  // The account tests need an empty database (the first account becomes the admin), so they run before anything else
+  // registers a user.
+  projects: [
+    { name: 'accounts', testMatch: /auth\.spec\.ts/, use: { browserName: 'chromium' } },
+    {
+      name: 'chromium',
+      testIgnore: /auth\.spec\.ts/,
+      dependencies: ['accounts'],
+      use: { browserName: 'chromium' },
+    },
+  ],
   webServer: EXTERNAL
     ? []
     : [

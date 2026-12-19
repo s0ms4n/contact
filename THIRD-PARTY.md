@@ -13,7 +13,7 @@ Only free dependencies under permissive licenses (MIT, Apache-2.0, BSD, ISC) are
 | postgres (postgres.js)         | production Postgres driver                       | Unlicense       |
 | @electric-sql/pglite           | embedded Postgres for tests and local dev        | Apache-2.0      |
 | @node-rs/argon2                | password hashing                                 | MIT             |
-| tsx                            | run TypeScript in dev                            | MIT             |
+| tsx                            | runs the TypeScript server (dev and the image)   | MIT             |
 | @fastify/websocket             | WebSocket endpoint                               | MIT             |
 | ws                             | WebSocket implementation (also the test client)  | MIT             |
 | react, react-dom               | web UI                                           | MIT             |

@@ -128,9 +128,9 @@ test.describe('table mechanics', () => {
     await doAction(a, { type: 'play', card: ia, slot: 0, force: true });
     await advanceTo(g, 'second', 2);
     await doAction(b, { type: 'play', card: ib, slot: 0, force: true });
-    // give the second player's character a clear edge so the result is certain
-    await doAction(b, { type: 'add_mod', card: ib, inspiration: 20, until: 'turn' });
     await advanceTo(g, 'first', 3);
+    // give the second player's character a clear edge so the result is certain (set this turn, so it has not expired)
+    expect(await doAction(b, { type: 'add_mod', card: ib, inspiration: 20, until: 'turn' })).toBe('ok');
     await a.getByRole('button', { name: /Go to Contact/ }).click();
     await expect(a.getByRole('button', { name: 'Resolve' })).toBeVisible();
     await expect(b.getByRole('button', { name: 'Resolve' })).toHaveCount(0); // only the active player resolves lanes
