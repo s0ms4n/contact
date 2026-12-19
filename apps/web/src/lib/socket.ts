@@ -123,4 +123,5 @@ export const useSocket = create<SocketStore>((set, get) => {
 });
 
 // Tests drive and inspect the socket through this handle. It does not exist in production builds.
-if (import.meta.env.DEV) (window as unknown as { __contact?: unknown }).__contact = { socket: useSocket };
+if (import.meta.env.DEV && typeof window !== 'undefined')
+  (window as unknown as { __contact?: unknown }).__contact = { socket: useSocket };
