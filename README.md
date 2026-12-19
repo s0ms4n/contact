@@ -30,3 +30,11 @@ Card art downloads slowly in the background on first start (about 70 minutes, 17
 
 Apache-2.0, see [LICENSE](LICENSE) and [NOTICE](NOTICE). Forks are welcome; keep the NOTICE and credit this repo.
 Unofficial fan project, not affiliated with Hasbro or Kayou. No card text or artwork is included.
+
+## Collections
+
+Each account has a collection (normal and foil copies per card, up to 99 each). The web app edits it at `/collection`:
+per-set progress, owned/missing filters, CSV or pasted-list import (add to, or replace, counts) and CSV export.
+Other players can view it at `/collection/<username>` unless the owner sets it to private (it then looks like a missing user).
+API: `GET /api/collection`, `PUT /api/collection/:number`, `POST /api/collection/import`,
+`GET /api/users/:username/collection`, `GET`/`PUT /api/me/settings`.

@@ -25,3 +25,25 @@ export const cardQuerySchema = z.object({
   offset: z.coerce.number().int().min(0).default(0),
 });
 export type CardQuery = z.infer<typeof cardQuerySchema>;
+
+export const MAX_COPIES = 99;
+const copies = z.number().int().min(0).max(MAX_COPIES);
+
+export const collectionEntrySchema = z.object({
+  number: z.string().min(1).max(40),
+  qty: copies,
+  foilQty: copies.default(0),
+});
+export type CollectionEntry = z.infer<typeof collectionEntrySchema>;
+
+/** Set one card's counts (0 and 0 removes it from the collection). */
+export const collectionSetSchema = z.object({ qty: copies, foilQty: copies.default(0) });
+
+/** Bulk import: `set` replaces counts for the listed cards, `add` adds to what you already have. Other cards are untouched. */
+export const collectionImportSchema = z.object({
+  mode: z.enum(['set', 'add']),
+  entries: z.array(collectionEntrySchema).min(1).max(5000),
+});
+export type CollectionImport = z.infer<typeof collectionImportSchema>;
+
+export const profileSettingsSchema = z.object({ visibility: z.enum(['public', 'private']) });

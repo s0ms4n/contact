@@ -76,6 +76,7 @@ export interface Filters {
   maxCost: number | null;
   unreleased: boolean;
   variants: boolean;
+  owned: 'all' | 'owned' | 'missing';
   sort: SortKey;
   dir: 'asc' | 'desc';
 }
@@ -88,6 +89,7 @@ export const defaultFilters: Filters = {
   maxCost: null,
   unreleased: false,
   variants: false,
+  owned: 'all',
   sort: 'number',
   dir: 'asc',
 };
@@ -98,12 +100,21 @@ const norm = (s: string) =>
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '');
 
-export function filterCards(cards: readonly Card[], f: Filters): Card[] {
+export function filterCards(
+  cards: readonly Card[],
+  f: Filters,
+  have?: ReadonlyMap<string, { qty: number; foilQty: number }>,
+): Card[] {
   const q = norm(f.q.trim());
   const terms = q ? q.split(/\s+/) : [];
   const out = cards.filter((c) => {
     if (!f.unreleased && c.status && c.status !== 'released') return false;
     if (!f.variants && c.variant) return false;
+    if (have && f.owned !== 'all') {
+      const o = have.get(c.number);
+      const n = o ? o.qty + o.foilQty : 0;
+      if (f.owned === 'owned' ? n === 0 : n > 0) return false;
+    }
     if (f.types.length && !f.types.includes(c.type)) return false;
     if (f.sets.length && !f.sets.includes(c.set)) return false;
     if (f.rarities.length && !f.rarities.includes(baseRarity(c.rarity))) return false;

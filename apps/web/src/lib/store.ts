@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { api, ApiError } from './api';
+import { useCollection } from './collectionStore';
 
 export interface User {
   id: string;
@@ -28,13 +29,16 @@ export const useAuth = create<AuthState>((set) => ({
     }
   },
   async login(username, password) {
+    useCollection.getState().reset();
     set({ user: await api<User>('/api/auth/login', { body: { username, password } }) });
   },
   async register(username, password) {
+    useCollection.getState().reset();
     set({ user: await api<User>('/api/auth/register', { body: { username, password } }) });
   },
   async logout() {
     await api('/api/auth/logout', { body: {} });
+    useCollection.getState().reset();
     set({ user: null });
   },
 }));

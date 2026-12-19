@@ -4,6 +4,7 @@ import { FlowField } from './components/FlowField';
 import { api } from './lib/api';
 import { useAuth, useSettings } from './lib/store';
 import { CardsPage } from './pages/Cards';
+import { CollectionPage } from './pages/Collection';
 import { LoginPage } from './pages/Login';
 
 /** "Fetching card art: 312 / 1355" while the server is filling its art cache for the first time. */
@@ -61,6 +62,11 @@ function Nav() {
           <NavLink to="/cards" className={link}>
             Cards
           </NavLink>
+          {user && (
+            <NavLink to="/collection" className={link}>
+              Collection
+            </NavLink>
+          )}
         </nav>
         <div className="ml-auto flex items-center gap-3">
           <ArtProgress />
@@ -116,6 +122,8 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Navigate to="/cards" replace />} />
           <Route path="/cards" element={<CardsPage />} />
+          <Route path="/collection" element={<CollectionPage />} />
+          <Route path="/collection/:username" element={<CollectionPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="*" element={<p className="p-10 text-center text-mute">Nothing here.</p>} />
         </Routes>

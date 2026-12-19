@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
 import { SET_LABEL, TYPE_LABEL, foilLevel, isShining, type Card } from '../lib/cards';
+import type { Owned } from '../lib/collection';
 import { CardArt } from './CardArt';
+import { OwnedControl } from './OwnedControl';
 import { HoloCard } from './HoloCard';
 
 const Stat = ({ label, value }: { label: string; value: string | number }) => (
@@ -15,10 +17,14 @@ export function CardDetail({
   card,
   onClose,
   onStep,
+  owned,
+  onSet,
 }: {
   card: Card;
   onClose(): void;
   onStep(delta: number): void;
+  owned?: Owned;
+  onSet?: (next: Owned) => void;
 }) {
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
@@ -69,6 +75,12 @@ export function CardDetail({
             {card.rarity && <Stat label="Rarity" value={card.rarity} />}
             {card.stage && <Stat label="Stage" value={['', 'I', 'II', 'III', 'IV'][card.stage]!} />}
           </div>
+          {onSet && (
+            <div className="rounded-lg border border-line p-3">
+              <div className="mb-2 text-[11px] uppercase tracking-wide text-mute">In your collection</div>
+              <OwnedControl owned={owned} onChange={onSet} />
+            </div>
+          )}
           {card.keywords.length > 0 && (
             <div className="flex flex-wrap gap-1.5">
               {card.keywords.map((k) => (

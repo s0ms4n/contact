@@ -1,7 +1,9 @@
-import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { CardArt } from '../components/CardArt';
 import { CardDetail } from '../components/CardDetail';
 import { HoloCard } from '../components/HoloCard';
+import { OwnedControl } from '../components/OwnedControl';
+import { ownedCount, type Owned, type OwnedMap } from '../lib/collection';
 import {
   SET_LABEL,
   TYPE_LABEL,
@@ -61,6 +63,30 @@ function Toggle<T extends string>({
 export function CardsPage() {
   const [cards, setCards] = useState<Card[] | null>(null);
   const [error, setError] = useState(false);
+  useEffect(() => {
+    loadCards().then(setCards, () => setError(true));
+  }, []);
+  if (error)
+    return <p className="p-8 text-center text-mute">Could not load the cards. Is the server running?</p>;
+  if (!cards) return <p className="p-8 text-center text-mute">Loading cards…</p>;
+  return <CardBrowser cards={cards} />;
+}
+
+/**
+ * The searchable, sortable card list. With `owned` it also shows what you have (dimming what you are missing)
+ * and can filter by it; with `onSet` the counts are editable.
+ */
+export function CardBrowser({
+  cards,
+  owned,
+  onSet,
+  extra,
+}: {
+  cards: Card[];
+  owned?: OwnedMap;
+  onSet?: (number: string, next: Owned) => void;
+  extra?: ReactNode;
+}) {
   const [f, setF] = useState<Filters>(defaultFilters);
   const [view, setView] = useState<'grid' | 'table'>(
     () => (localStorage.getItem('contact.cardview') as 'grid' | 'table') ?? 'grid',
@@ -69,14 +95,11 @@ export function CardsPage() {
   const [shown, setShown] = useState(PAGE);
   const sentinel = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    loadCards().then(setCards, () => setError(true));
-  }, []);
   useEffect(() => localStorage.setItem('contact.cardview', view), [view]);
 
   const q = useDeferredValue(f); // typing stays responsive while a long list re-filters
-  const list = useMemo(() => (cards ? filterCards(cards, q) : []), [cards, q]);
-  const fx = useMemo(() => (cards ? facets(cards) : null), [cards]);
+  const list = useMemo(() => filterCards(cards, q, owned), [cards, q, owned]);
+  const fx = useMemo(() => facets(cards), [cards]);
   useEffect(() => setShown(PAGE), [q]);
 
   // reveal more cards as the sentinel scrolls into view
@@ -104,11 +127,9 @@ export function CardsPage() {
     f.minCost !== null ||
     f.maxCost !== null ||
     f.unreleased ||
-    f.variants;
+    f.variants ||
+    f.owned !== 'all';
 
-  if (error)
-    return <p className="p-8 text-center text-mute">Could not load the cards. Is the server running?</p>;
-  if (!cards || !fx) return <p className="p-8 text-center text-mute">Loading cards…</p>;
   if (cards.length === 0)
     return (
       <p className="p-8 text-center text-mute">
@@ -120,6 +141,7 @@ export function CardsPage() {
   const visible = list.slice(0, shown);
   return (
     <div className="mx-auto max-w-[1500px] px-4 pb-16 pt-4">
+      {extra}
       <div className="sticky top-14 z-20 -mx-4 space-y-3 border-b border-line bg-bg/85 px-4 py-3 backdrop-blur">
         <div className="flex flex-wrap items-center gap-2">
           <input
@@ -198,6 +220,18 @@ export function CardsPage() {
               </span>
             ))}
           </label>
+          {owned && (
+            <select
+              value={f.owned}
+              onChange={(e) => set({ owned: e.target.value as Filters['owned'] })}
+              aria-label="Ownership"
+              className="rounded-md border border-line bg-surface px-2 py-1 text-sm"
+            >
+              <option value="all">All cards</option>
+              <option value="owned">Owned</option>
+              <option value="missing">Missing</option>
+            </select>
+          )}
           <label className="flex items-center gap-2 text-sm text-mute">
             <input
               type="checkbox"
@@ -236,24 +270,43 @@ export function CardsPage() {
           style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))' }}
         >
           {visible.map((c, i) => (
-            <button
-              key={c.number}
-              onClick={() => setOpen(i)}
-              className="group text-left outline-none"
-              aria-label={c.name}
-            >
-              <HoloCard foil={foilLevel(c)} tilt={14}>
-                <CardArt card={c} />
-              </HoloCard>
-              <div className="mt-1.5 truncate px-0.5 text-sm font-medium group-focus-visible:text-accent2">
-                {c.name}
-              </div>
-              <div className="truncate px-0.5 text-xs text-mute">
-                {c.number}
-                {c.cost !== undefined && ` · ${c.cost}`}
-                {c.inspiration !== undefined && ` / ${c.inspiration}`}
-              </div>
-            </button>
+            <div key={c.number} className="group relative">
+              <button
+                onClick={() => setOpen(i)}
+                className="block w-full text-left outline-none"
+                aria-label={c.name}
+              >
+                <div
+                  className={
+                    owned && ownedCount(owned.get(c.number)) === 0
+                      ? 'opacity-45 saturate-50 transition hover:opacity-100 hover:saturate-100'
+                      : ''
+                  }
+                >
+                  <HoloCard foil={foilLevel(c)} tilt={14}>
+                    <CardArt card={c} />
+                  </HoloCard>
+                </div>
+                {owned && ownedCount(owned.get(c.number)) > 0 && (
+                  <span className="absolute right-1.5 top-1.5 rounded-full bg-bg/85 px-2 py-0.5 text-xs font-bold text-accent2 shadow">
+                    ×{ownedCount(owned.get(c.number))}
+                  </span>
+                )}
+                <div className="mt-1.5 truncate px-0.5 text-sm font-medium group-focus-visible:text-accent2">
+                  {c.name}
+                </div>
+                <div className="truncate px-0.5 text-xs text-mute">
+                  {c.number}
+                  {c.cost !== undefined && ` · ${c.cost}`}
+                  {c.inspiration !== undefined && ` / ${c.inspiration}`}
+                </div>
+              </button>
+              {onSet && (
+                <div className="mt-1.5">
+                  <OwnedControl compact owned={owned?.get(c.number)} onChange={(o) => onSet(c.number, o)} />
+                </div>
+              )}
+            </div>
           ))}
         </div>
       ) : (
@@ -283,6 +336,7 @@ export function CardsPage() {
                     {t} {f.sort === k && (f.dir === 'asc' ? '▲' : '▼')}
                   </th>
                 ))}
+                {owned && <th className="p-2">Owned</th>}
                 <th className="p-2">Text</th>
               </tr>
             </thead>
@@ -304,6 +358,19 @@ export function CardsPage() {
                   <td className="p-2">{c.cost ?? '–'}</td>
                   <td className="p-2">{c.inspiration ?? '–'}</td>
                   <td className="p-2 text-mute">{baseRarity(c.rarity) || '–'}</td>
+                  {owned && (
+                    <td className="p-2">
+                      {onSet ? (
+                        <OwnedControl
+                          compact
+                          owned={owned.get(c.number)}
+                          onChange={(o) => onSet(c.number, o)}
+                        />
+                      ) : (
+                        ownedCount(owned.get(c.number)) || '–'
+                      )}
+                    </td>
+                  )}
                   <td className="max-w-md truncate p-2 text-mute" title={c.text}>
                     {c.text}
                   </td>
@@ -314,7 +381,15 @@ export function CardsPage() {
         </div>
       )}
       <div ref={sentinel} className="h-8" />
-      {open !== null && list[open] && <CardDetail card={list[open]} onClose={close} onStep={step} />}
+      {open !== null && list[open] && (
+        <CardDetail
+          card={list[open]}
+          onClose={close}
+          onStep={step}
+          owned={owned?.get(list[open].number)}
+          onSet={onSet && ((o) => onSet(list[open]!.number, o))}
+        />
+      )}
     </div>
   );
 }

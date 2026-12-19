@@ -42,6 +42,24 @@ describe('filterCards', () => {
   });
 });
 
+describe('owned filter', () => {
+  const have = new Map([
+    ['BP01-C2', { qty: 1, foilQty: 0 }],
+    ['BP01-C1', { qty: 0, foilQty: 2 }],
+    ['BP01-C10', { qty: 0, foilQty: 0 }],
+  ]);
+  const g = (owned: 'all' | 'owned' | 'missing') =>
+    filterCards(cards, { ...defaultFilters, owned }, have).map((x) => x.number);
+  it('splits the list into owned and missing, counting foils', () => {
+    expect(g('owned')).toEqual(['BP01-C1', 'BP01-C2']);
+    expect(g('missing')).toEqual(['BP01-C10', 'BP01-ST1']);
+    expect(g('all')).toHaveLength(4);
+  });
+  it('ignores the filter when there is no collection to compare with', () => {
+    expect(filterCards(cards, { ...defaultFilters, owned: 'owned' })).toHaveLength(4);
+  });
+});
+
 describe('sortCards', () => {
   it('sorts numbers naturally (C2 before C10)', () => {
     expect(
