@@ -67,10 +67,18 @@ test.describe('card browser', () => {
     await page.getByRole('button', { name: 'Table' }).click();
     await page.getByRole('columnheader', { name: /^Name/ }).click();
     await expect(page.getByRole('columnheader', { name: /^Name/ })).toHaveAttribute('aria-sort', 'ascending');
-    const names = await page
-      .locator('tbody tr td:nth-child(3)')
-      .evaluateAll((tds) => tds.slice(0, 25).map((t) => t.textContent ?? ''));
-    expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, 'en', { numeric: true })));
+    // the header flips first and the re-sorted rows arrive a moment later, so wait for the order
+    await expect
+      .poll(async () => {
+        const names = await page
+          .locator('tbody tr td:nth-child(3)')
+          .evaluateAll((tds) => tds.slice(0, 25).map((t) => t.textContent ?? ''));
+        return (
+          JSON.stringify(names) ===
+          JSON.stringify([...names].sort((x, y) => x.localeCompare(y, 'en', { numeric: true })))
+        );
+      })
+      .toBe(true);
     await page.reload();
     await expect(page.getByRole('button', { name: 'Table' })).toHaveAttribute('aria-pressed', 'true');
   });
