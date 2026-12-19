@@ -16,6 +16,7 @@ const cfg: Config = {
   artSync: 'off',
   artDelayMs: 250,
   artHosts: [],
+  webDir: '',
   tableSaveDelayMs: 10,
 };
 

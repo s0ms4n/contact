@@ -8,6 +8,7 @@ import { loadDefs } from './defs.js';
 import { registerCollection } from './collection.js';
 import { registerDecks } from './decks.js';
 import { TableManager } from './tables.js';
+import { registerWeb } from './web.js';
 import { registerWs } from './ws.js';
 import type { Config } from './config.js';
 import { schema, type Db } from './db/index.js';
@@ -24,6 +25,7 @@ export async function buildApp(db: Db, cfg: Config, art = new ArtSync(db, cfg)) 
   await registerWs(app, tables);
 
   app.get('/api/health', async () => ({ ok: true }));
+  registerWeb(app, cfg.webDir);
 
   app.get('/api/art/status', async () => art.status());
 

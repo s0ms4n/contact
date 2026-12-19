@@ -9,7 +9,9 @@
   "scripts": {
     "test": "npm run test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "build": "npm run build -w @contact/web",
+    "start": "npm run start -w @contact/server"
   },
   "devDependencies": {
     "prettier": "^3.10.3",

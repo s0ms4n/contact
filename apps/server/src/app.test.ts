@@ -11,6 +11,7 @@ const cfg: Config = {
   secureCookies: false,
   cardDataDir: '',
   artDir: '',
+  webDir: '',
   artSync: 'off',
   artDelayMs: 250,
   artHosts: [],

@@ -14,6 +14,8 @@ export interface Config {
   artDelayMs: number;
   /** Hosts art may be fetched from (SSRF guard). */
   artHosts: string[];
+  /** The built web app to serve (apps/web/dist). Ignored when it does not exist. */
+  webDir: string;
   /** Debounce before game logs are written to the database. */
   tableSaveDelayMs: number;
 }
@@ -27,6 +29,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     secureCookies: env.SECURE_COOKIES === 'true',
     cardDataDir: env.CARD_DATA_DIR ?? '../../data/cards',
     artDir: env.ART_DIR ?? './data/art',
+    webDir: env.WEB_DIR ?? '../web/dist',
     artSync: env.ART_SYNC === 'off' ? 'off' : 'on',
     tableSaveDelayMs: 400,
     artDelayMs: Math.max(250, Number(env.ART_DELAY_MS ?? 1500)),
