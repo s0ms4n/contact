@@ -1,9 +1,18 @@
 name: Release
 # Pushing a tag like v1.0.0 builds the Docker image, publishes it to GitHub Container Registry
 # (ghcr.io/<owner>/<repo>) for linux/amd64 and linux/arm64, and creates a GitHub release.
+# It can also be started by hand (Actions tab > Release > Run workflow) with the name of an existing tag.
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tag to build and release, for example v1.0.0
+        required: true
+
+env:
+  TAG: ${{ inputs.tag || github.ref_name }}
 
 permissions:
   contents: write
@@ -14,6 +23,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
       - uses: docker/setup-qemu-action@v3
       - uses: docker/setup-buildx-action@v3
       - uses: docker/login-action@v3
@@ -26,8 +37,8 @@ jobs:
         with:
           images: ghcr.io/${{ github.repository }}
           tags: |
-            type=semver,pattern={{version}}
-            type=semver,pattern={{major}}.{{minor}}
+            type=semver,pattern={{version}},value=${{ env.TAG }}
+            type=semver,pattern={{major}}.{{minor}},value=${{ env.TAG }}
             type=raw,value=latest
       - uses: docker/build-push-action@v6
         with:
@@ -41,4 +52,4 @@ jobs:
       - name: GitHub release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release create "${GITHUB_REF_NAME}" --title "Contact ${GITHUB_REF_NAME}" --notes-file docs/RELEASE-NOTES.md
+        run: gh release create "$TAG" --verify-tag --title "Contact $TAG" --notes-file docs/RELEASE-NOTES.md
