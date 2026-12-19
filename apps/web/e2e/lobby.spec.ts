@@ -102,8 +102,9 @@ test.describe('lobby', () => {
     await expect(g.host.page).toHaveURL(/\/table$/);
     await expect(g.host.page.getByTestId('table-status')).toContainText(/Turn \d+/);
 
-    await g.guest.page.getByRole('button', { name: 'Leave and concede' }).click();
-    await expect(g.host.page.getByRole('heading', { name: 'Game over' })).toBeVisible();
+    await g.guest.page.getByRole('button', { name: /^(Concede|Leave)$/ }).click(); // "Leave" while still in setup
+    await g.guest.page.getByRole('button', { name: 'Yes' }).click();
+    await expect(g.host.page.getByTestId('over')).toBeVisible();
     await g.close();
   });
 

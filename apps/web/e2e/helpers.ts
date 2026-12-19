@@ -230,3 +230,64 @@ export async function startGame(browser: Browser) {
     },
   };
 }
+
+let typeCache: Map<string, string> | null = null;
+/** Card number -> type ("character", "event"...), loaded once. */
+export async function cardTypes(page: Page) {
+  if (typeCache) return typeCache;
+  const first = await (await page.request.get('/api/cards?limit=500&offset=0')).json();
+  const all: any[] = [...first.cards];
+  for (let o = 500; o < first.total; o += 500)
+    all.push(...(await (await page.request.get(`/api/cards?limit=500&offset=${o}`)).json()).cards);
+  return (typeCache = new Map(all.map((c) => [c.number as string, c.type as string])));
+}
+
+/** What this player's client currently knows about the game (ids are the engine's card ids). */
+export const gameView = (page: Page) =>
+  page.evaluate(() => {
+    const v = (window as any).__contact.socket.getState().game?.view;
+    if (!v) return null;
+    const me = v.players[v.viewer];
+    const opp = v.players[1 - v.viewer];
+    return {
+      viewer: v.viewer as 0 | 1,
+      status: v.status as string,
+      turn: v.turn as { n: number; active: 0 | 1; phase: string },
+      hand: me.hand as string[],
+      oppHand: opp.hand as string[],
+      adventure: me.adventure as (string | null)[],
+      oppAdventure: opp.adventure as (string | null)[],
+      retirement: me.retirement as string[],
+      known: Object.keys(v.cards) as string[],
+      number: Object.fromEntries(Object.values(v.cards).map((c: any) => [c.id, c.number])) as Record<
+        string,
+        string
+      >,
+      tapped: Object.fromEntries(Object.values(v.cards).map((c: any) => [c.id, c.tapped])) as Record<
+        string,
+        boolean
+      >,
+      resolving: v.resolving as { id: string; card: string; targets: string[] }[],
+    };
+  });
+
+/** Both players keep their opening hands. Returns who moves first and who does not. */
+export async function startAndKeep(browser: Browser) {
+  const g = await startGame(browser);
+  for (const p of [g.host.page, g.guest.page]) await p.getByRole('button', { name: 'Keep' }).click();
+  for (const p of [g.host.page, g.guest.page]) await expect(p.getByTestId('board')).toBeVisible();
+  const hostFirst = (await gameView(g.host.page))!.turn.active === (await gameView(g.host.page))!.viewer;
+  const first = hostFirst ? g.host : g.guest;
+  const second = hostFirst ? g.guest : g.host;
+  return { ...g, first, second };
+}
+
+/** The id of a card of the given type in this player's hand, or null. */
+export async function handCardOfType(page: Page, type: string) {
+  const v = (await gameView(page))!;
+  const types = await cardTypes(page);
+  return v.hand.find((id) => types.get(v.number[id]!) === type) ?? null;
+}
+
+export const cardEl = (page: Page, id: string) => page.locator(`[data-cid="${id}"]`).first();
+export const menuItem = (page: Page, name: string | RegExp) => page.getByRole('menuitem', { name });
