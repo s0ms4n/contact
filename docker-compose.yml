@@ -1,13 +1,15 @@
 # Contact: the app plus a Postgres database.
 #
-#   docker compose up -d          build from this folder and start on http://localhost:3000
+#   docker compose up -d          pull the published image and start on http://localhost:3000
+#   docker compose up -d --build  build the image from this folder instead (needs the whole repository)
 #
-# To run a published image instead of building, set CONTACT_IMAGE (see docs/DEPLOY.md).
+# This one file is enough to run Contact: copy it to a server and start it. Pin a version with
+# CONTACT_IMAGE (for example ghcr.io/razorgold/contact:1.0.0). See docs/DEPLOY.md.
 # Settings can go in a `.env` file next to this one; every value below has a default.
 services:
   app:
     build: .
-    image: ${CONTACT_IMAGE:-contact:local}
+    image: ${CONTACT_IMAGE:-ghcr.io/razorgold/contact:latest}
     restart: unless-stopped
     depends_on:
       db:

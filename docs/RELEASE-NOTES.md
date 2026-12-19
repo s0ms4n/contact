@@ -6,12 +6,13 @@ Pony trading card game.
 ## Run it
 
 ```sh
-git clone https://github.com/RazorGold/contact.git && cd contact
-docker compose up -d --build
+docker compose up -d
 ```
 
-Then open `http://localhost:3000` and register: the first account is the administrator. Published images
-(`ghcr.io/razorgold/contact:1.0.0`, amd64 and arm64) can be used instead of building (the repository and images are private, so `docker login ghcr.io` with a token that can read packages first); see `docs/DEPLOY.md`.
+(with `docker-compose.yml` from this repository; it pulls `ghcr.io/razorgold/contact`)
+
+Then open `http://localhost:3000` and register: the first account is the administrator. The image (`ghcr.io/razorgold/contact`, amd64 and arm64; `latest` or the pinned `1.0.0`) is pulled automatically; see
+`docs/DEPLOY.md`.
 
 ## What is in it
 

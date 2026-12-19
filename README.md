@@ -26,8 +26,7 @@ but your own server.
 ## Run it with Docker
 
 ```sh
-git clone https://github.com/RazorGold/contact.git && cd contact
-docker compose up -d
+docker compose up -d      # with docker-compose.yml from this repository; it pulls the published image
 ```
 
 Open <http://localhost:3000>. **The first account you register is the administrator**, so create yours before you share the

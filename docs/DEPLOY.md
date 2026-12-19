@@ -4,9 +4,10 @@ Contact is one container (the app) plus Postgres. `docker-compose.yml` starts bo
 
 ## Quick start
 
+`docker-compose.yml` is the only file you need. Copy it to your server (or clone the repository) and start it:
+
 ```sh
-git clone https://github.com/RazorGold/contact.git && cd contact
-docker compose up -d --build        # first run builds the image; later runs reuse it
+docker compose up -d                # pulls ghcr.io/razorgold/contact and postgres, then starts both
 ```
 
 Open `http://<your-server>:3000`. Check it is healthy with `docker compose ps` (the app shows `healthy` after a few
@@ -16,38 +17,33 @@ seconds) or `curl http://localhost:3000/api/health`.
 other people (a public address), register before you share it. To stop anyone else registering afterwards, set
 `SIGNUP=closed` (see below) and restart; existing accounts keep working.
 
-### Using a published image instead of building
+### Versions and registry access
 
-The repository and its images are private. Sign in to GitHub's registry first, with a personal access token that has the
-`read:packages` scope (and access to the repository):
+`latest` follows the newest release. To stay on one version, set `CONTACT_IMAGE=ghcr.io/razorgold/contact:1.0.0` in a
+`.env` file next to the compose file. Images are built for `linux/amd64` and `linux/arm64` (Raspberry Pi 4/5, Apple
+silicon servers).
 
-```sh
-echo "$GITHUB_TOKEN" | docker login ghcr.io -u <your-github-username> --password-stdin
-```
+If the image's package on GitHub is still private, sign in to the registry first with a personal access token that has the
+`read:packages` scope: `echo "$GITHUB_TOKEN" | docker login ghcr.io -u <your-github-username> --password-stdin`.
+A public package needs no login.
 
-Then skip the build:
+### Building from source instead
 
-```sh
-CONTACT_IMAGE=ghcr.io/razorgold/contact:1.0.0 docker compose pull app
-CONTACT_IMAGE=ghcr.io/razorgold/contact:1.0.0 docker compose up -d
-```
-
-(Put `CONTACT_IMAGE=...` in a `.env` file next to the compose file so you do not retype it.) Images are built for
-`linux/amd64` and `linux/arm64` (Raspberry Pi 4/5, Apple silicon servers).
+With the whole repository: `docker compose up -d --build` builds the image from the Dockerfile and uses that.
 
 ## Settings
 
 Put these in a `.env` file beside `docker-compose.yml` (every one is optional):
 
-| Variable            | Default         | Meaning                                                                        |
-| ------------------- | --------------- | ------------------------------------------------------------------------------ |
-| `CONTACT_PORT`      | `3000`          | Port on the host                                                               |
-| `POSTGRES_PASSWORD` | `contact`       | Database password. Change it if the database port could ever be reached        |
-| `SIGNUP`            | `open`          | `closed` stops new registrations (the admin keeps working)                     |
-| `SECURE_COOKIES`    | `false`         | `true` once the site is served over HTTPS                                      |
-| `TRUST_PROXY`       | `false`         | `true` behind a reverse proxy, so login limits see each visitor's real address |
-| `ART_SYNC`          | `on`            | `off` stops background art downloads                                           |
-| `CONTACT_IMAGE`     | `contact:local` | Image name; set it to a published image to pull instead of build               |
+| Variable            | Default                            | Meaning                                                                        |
+| ------------------- | ---------------------------------- | ------------------------------------------------------------------------------ |
+| `CONTACT_PORT`      | `3000`                             | Port on the host                                                               |
+| `POSTGRES_PASSWORD` | `contact`                          | Database password. Change it if the database port could ever be reached        |
+| `SIGNUP`            | `open`                             | `closed` stops new registrations (the admin keeps working)                     |
+| `SECURE_COOKIES`    | `false`                            | `true` once the site is served over HTTPS                                      |
+| `TRUST_PROXY`       | `false`                            | `true` behind a reverse proxy, so login limits see each visitor's real address |
+| `ART_SYNC`          | `on`                               | `off` stops background art downloads                                           |
+| `CONTACT_IMAGE`     | `ghcr.io/razorgold/contact:latest` | Image to run; pin a version such as `...:1.0.0`                                |
 
 The database is not published on a host port, so only the app can reach it.
 
@@ -98,8 +94,7 @@ docker compose exec -T db psql -U contact contact < contact-backup.sql          
 ## Updating
 
 ```sh
-git pull
-docker compose up -d --build          # or: pull a newer CONTACT_IMAGE, then `docker compose up -d`
+docker compose pull && docker compose up -d     # pull the newest image (or one you pinned)
 ```
 
 Database migrations run by themselves when the app starts. Games in progress are stored as a seed plus the list of moves and
