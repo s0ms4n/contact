@@ -2,8 +2,9 @@ import { defineConfig } from '@playwright/test';
 
 // The suite starts its own API (in-memory database, no art downloads) and web server on spare ports, so it never
 // touches a developer's running instance. On a machine without the browser's system libraries, put them on LD_LIBRARY_PATH.
-const API = 3410;
-const WEB = 5410;
+// E2E_API_PORT / E2E_WEB_PORT let a second run (for example a background soak) go alongside the first.
+const API = Number(process.env.E2E_API_PORT ?? 3410);
+const WEB = Number(process.env.E2E_WEB_PORT ?? 5410);
 
 export default defineConfig({
   testDir: './e2e',
