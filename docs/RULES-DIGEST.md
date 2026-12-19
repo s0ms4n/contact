@@ -1,62 +1,94 @@
 # Rules digest
 
-Source: `mlp_translated_full.pdf` (8 pages of rules, translated). The raw text is in `rules-source.txt`.
-Rule numbers below match the PDF. Each line is something the engine must enforce.
+Sources, in order of authority:
 
-## Deck (102)
-- Main 50 (Character/Event/Item), Scene 15, Story 4, Main Character 1. Max 4 per card number (foils merge, 102.1.1).
-  Unlimited "Everyday" scenes (102.1.2). Stories share a main title, have different subtitles, and are ordered I-IV (102.1.3).
+1. Official Kayou Comprehensive Regulation. We don't have the original. We use v1.0.0 as summarised by the
+   fan-made [Tier 4 Complete Guide](https://tier4.club/wp-content/uploads/2026/04/MLP-TCG-Complete-Guide.pdf) (April 2026,
+   98 pages, text in `source-tier4-guide.txt`). **This is what the engine implements.**
+2. The translated PDF from the original brief (`source-translated-pdf.txt`, 8 pages). It's an older translation of the
+   Chinese rules. Where it disagrees with source 1, source 1 wins. The differences are listed at the bottom.
+3. Card text beats these rules (101.1 in the PDF) and official Q&A beats card text.
 
-## Setup (103)
-Shuffle and cut both decks. Main Character sits left of the Story Zone, stories in ascending order. Pick first
-player. Draw 5. Put the top 4 main-deck cards face-down on the 4 stories (Plans). Flip 1 scene from the Scene Deck
-face-up into the Scene Zone.
+If we get the official English v1.3.0 regulation, it replaces source 1 and the diff goes into `docs/rulings.md`.
 
-## Winning (104, 304.5, 402.2)
-Main Character reaches Stage IV, or the opponent has to draw from an empty Main Deck. Simultaneous wins are a draw.
+## Vocabulary (use the official English terms in the UI)
 
-## Zones (301-308)
-Main deck and scene deck are hidden. The Adventure Zone has 3 spaces per player (column-aligned), all public, and
-characters can't move between spaces. The Story Zone holds the stories, the Main Character and face-down Plans;
-**a Plan at a stage blocks the opponent from progressing to that stage** (304.4). New Plans go on the highest-numbered
-stage that has no Plan (304.7). The Rest Zone is public. Hand: no limit during the turn, discard to 10 in the End Phase
-(no triggers). The Resolution Zone is temporary.
+Force of Harmony = cost. Inspiration = power. Scene Area = lands. Adventure Area (3 lanes) = board.
+Retirement Area = discard. Contact (a phase, and a lane fight, also called a "conversation"). Promote and Intervene
+are the two actions for an uncontested lane. Appear = enters. Farewell = leaves. Pre-plan = fires when a Plan is
+removed. Adorn = attach an item. Ins Boost = a Scene's combat boost. Explore = a Scene's Main Phase ability.
+Presents and Treats = tokens.
 
-## Turn (401-405)
-- **Start**: untap everything, draw (skipped on the first turn), add the top Scene to the Scene Zone.
-- **Main**: any order, any number of times: play a Character into an empty space (pay Harmony by tapping upright
-  Scenes equal to cost), use an Event (then to Rest), attach an Item (one per Character, a new one replaces the old one,
-  and it's discarded when the Character leaves), Activate (tap the Character).
-- **Exchange** (skipped on the first two turns, see G1): per column, left to right:
-  both have Characters -> Exchange; only the Turn Player has one -> choose Advance Story or Disrupt Plan; otherwise skip.
-  - Exchange: Turn Player may flip face-up Scenes for Inspire, then the opponent may, then compare total Inspiration.
-    Higher wins, a tie means both lose, and the loser goes to Rest (Farewell triggers).
-  - Advance Story: allowed only if the opponent has no Plan at the *next* matching stage; the Main Character moves up one
-    and the Story effect triggers.
-  - Disrupt Plan: flip the opponent's Plan at the matching stage; resolve its Preplan effect if it has one;
-    then it goes to Rest or returns to hand (per card).
-- **End**: clear "until end of turn" effects, then discard down to 10.
+## Deck
 
-## Effects (501-502)
-Triggered (Entrance, Farewell, Preplan): mandatory unless stated. Simultaneous triggers: one owner chooses order; for
-both players, the non-Turn Player's go first (501.1.1). Triggers caused mid-resolution wait until the current effect
-finishes (501.1.2). Continuous effects update after the resolution ends (501.2.1). Activated: Main Phase, tapping the
-Character, with a cost. Static rules effects change play legality. Do as much as possible; skip if nothing can resolve.
-Card text beats the rules, and official Q&A beats card text (101.1).
+50 Main (Character, Event, Item), 15 Scene, 4 Story (same main title, stages I-IV), 1 Main Character.
+Max 4 per card number, foil/Shining variants share a number, Everyday scenes are unlimited.
 
-## Gaps and ambiguities (the PDF doesn't say; I need a ruling or card text)
-- **G1** "Skip Exchange during the first two turns": the first two turns of the *game* (one each) or of *each player*?
-  Current reading: game turns 1 and 2.
-- **G2** Advance Story wording: 404.6 says "matching story stage" while 304.4 says a Plan at "that same stage" blocks
-  you. Which stage is checked, the one you're moving to or the one you're on? Current reading: the stage you are moving *to*.
-- **G3** Does a column's Advance/Disrupt choice happen per Character (up to 3 per turn)? Current reading: yes.
-- **G4** Can a Character that was just played take part in the Exchange (no summoning sickness mentioned)? Current
-  reading: yes.
-- **G5** A flipped Scene can't Inspire again (204), so each Scene gives one Inspire per game. Flipped Scenes still tap for Harmony.
-- **G6** Can a tapped Scene be flipped for Inspire? The PDF doesn't forbid it. Current reading: yes, tapping and flipping are independent.
-- **G7** The Scene Deck has 15 cards but one is placed in setup, plus one per turn, so the Scene Deck runs out around turn 15; no loss condition.
-- **G8** Plan reveal when a Plan's Preplan effect needs a target or a choice from the opponent's side.
-- **G9** Reshuffle: no Rest Zone recycling is described, so a deck-out ends the game.
+## Setup
 
-Each gap becomes a configurable "ruling" in the engine (`rulings.ts`) so we can flip a reading in one place when a
-clarification arrives.
+Shuffle Main and Scene decks, the opponent cuts. Main Character goes left of the 4 Stories (I to IV). Coin flip for first
+player. Draw 5 with **one free mulligan** (shuffle back, draw 5). Top 4 cards of the Main Deck go face-down on the
+stages as **Plans** (nobody may look, not even you). Place 1 Scene: the **first player's face-down, the second player's
+face-up**.
+
+## Turn
+
+1. **Start**: untap everything; draw 1 (skip on the game's first turn; an empty deck loses); flip the top Scene face-up into
+   the Scene Area (skip if empty); then start-of-turn effects and unwrapping Presents.
+2. **Main** (only the turn player acts, there is no Main Phase 2): pay Force of Harmony by tapping Scenes (face-down
+   Scenes still tap). Play Characters into an empty lane, play Events (-> Retirement), Adorn Items (1 per Character; it
+   retires with the Character), activate abilities (tap abilities, Plan abilities, Explore).
+3. **Contact** (skipped on the first 2 turns of the game): lanes resolve Left, Middle, Right, one at a time.
+   - Both have a Character: Contact. The turn player may flip any number of face-up Scenes face-down for Ins Boosts
+     (a boost names a character), then the opponent does, then totals compare. Higher wins; a **tie retires both**.
+     The loser goes to Retirement (with Farewell, and its Item). It's automatic: nobody may decline.
+   - Only the turn player has a Character: choose **Promote** or **Intervene**.
+     - Promote: move the Main Character up one stage (first Promote goes to stage I). **Blocked while the opponent
+       has a Plan on the stage you'd move to.** Fire the Story card's effect. Stage IV wins.
+     - Intervene: remove the opponent's **lowest-stage** Plan, flipped face-up. If it has Pre-plan, resolve it.
+       Otherwise it goes to its owner's hand.
+   - Otherwise skip the lane.
+4. **End**: "until end of turn" effects end; discard to 10 (no triggers).
+
+## Winning
+
+Main Character reaches stage IV (a rule action, nothing can stop it), or the opponent must draw from an empty Main Deck.
+
+## Timing and the "chain": decided
+
+The guide states: "You can only play cards during your own Main Phase. There are no instants or interrupts."
+The only moments a non-turn player acts are the opponent's **Ins Boosts** during Contact (alternating, turn player first,
+any number each). There is **no stack and no response window**, so Contact will **not** implement spell chains.
+What we build instead, for the same clarity and feel:
+
+- A **resolution queue**: triggers (Appear, Farewell, Pre-plan, Story) resolve one at a time with an animated, visible
+  log. Simultaneous triggers: one owner orders their own; across players, the non-turn player's first (PDF 501.1.1).
+  Triggers created mid-resolution wait until the current one finishes (501.1.2).
+- A **Contact panel** per lane, showing both Inspiration totals live as boosts are flipped, then the result.
+  The engine keeps a priority hook so that a future set adding an interrupt (or the official regulation, if it differs)
+  can enable windows without a rewrite, but it's off and untested for now.
+
+## Rulings still open (configurable in `rulings.ts` when added)
+
+- R1 Can a tapped Scene (used for Harmony) still flip for an Ins Boost? The guide's text says a Scene can do either,
+  the English Q&A doesn't exist yet. Default: yes. Tapping and flipping are separate states.
+- R2 Presents: are they unwrapped only at the start of your own turn, or at the start of any turn (one retailer page
+  says "yours or theirs")? Default: your own turn only (the guide's wording).
+- R3 Can a Character played this turn take part in Contact? Nothing forbids it. Default: yes.
+- R4 Tapped Characters in Contact: no rule says tapping matters. Default: no effect.
+- R5 When a Plan with no Pre-plan returns to hand and your hand is over 10: normal End-Phase discard.
+- R6 Scene Deck empty: skip the step, no loss.
+- R7 Does a character being the _only_ one in a lane let it act when the opposing lane was emptied mid-Contact (e.g. a
+  Farewell retires the opponent)? Lanes resolve strictly one at a time, so a lane's state is read when it comes up.
+
+## Differences: translated PDF vs English regulation v1.0.0 (we follow the latter)
+
+| Topic           | Translated PDF                               | English guide                                         |
+| --------------- | -------------------------------------------- | ----------------------------------------------------- |
+| Phase name      | Exchange                                     | Contact                                               |
+| Draw 5          | no mulligan                                  | one free mulligan                                     |
+| Starting Scene  | face-up for both                             | first player face-down, second face-up                |
+| Plans           | Disrupt flips the plan at the matching stage | Intervene removes the **lowest-stage** Plan           |
+| After Intervene | discard or return to hand per card           | Pre-plan fires; otherwise it goes to the owner's hand |
+| Start of turn   | untap, draw, scene                           | adds unwrapping Presents                              |
+| Term set        | Harmony, Rest Zone, Advance Story            | Force of Harmony, Retirement Area, Promote            |

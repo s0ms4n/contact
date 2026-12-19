@@ -3,7 +3,8 @@
 
 export type CardType = 'character' | 'event' | 'item' | 'scene' | 'main_character' | 'story';
 
-export type Trigger = 'entrance' | 'farewell' | 'preplan' | 'passive' | 'activated' | 'static' | 'inspire' | 'story';
+export type Trigger =
+  'appear' | 'farewell' | 'preplan' | 'passive' | 'activated' | 'static' | 'inspire' | 'story';
 
 /** Static card definition, as imported by the admin importer. */
 export interface CardDef {

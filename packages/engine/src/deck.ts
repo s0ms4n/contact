@@ -12,14 +12,17 @@ export interface DeckIssue {
   message: string;
 }
 
-/** Validate a deck against rule 102. Returns an empty array when legal. */
+/** Validate a deck against rule 102 (and the English regulation's deck-construction rules). Returns an empty array when legal. */
 export function validateDeck(deck: DeckList, cards: ReadonlyMap<string, CardDef>): DeckIssue[] {
   const issues: DeckIssue[] = [];
   const bad = (code: string, message: string) => issues.push({ code, message });
 
-  if (deck.main.length !== MAIN_DECK_SIZE) bad('main-size', `Main deck needs ${MAIN_DECK_SIZE} cards (has ${deck.main.length}).`);
-  if (deck.scene.length !== SCENE_DECK_SIZE) bad('scene-size', `Scene deck needs ${SCENE_DECK_SIZE} cards (has ${deck.scene.length}).`);
-  if (deck.story.length !== STORY_COUNT) bad('story-size', `Story deck needs ${STORY_COUNT} cards (has ${deck.story.length}).`);
+  if (deck.main.length !== MAIN_DECK_SIZE)
+    bad('main-size', `Main deck needs ${MAIN_DECK_SIZE} cards (has ${deck.main.length}).`);
+  if (deck.scene.length !== SCENE_DECK_SIZE)
+    bad('scene-size', `Scene deck needs ${SCENE_DECK_SIZE} cards (has ${deck.scene.length}).`);
+  if (deck.story.length !== STORY_COUNT)
+    bad('story-size', `Story deck needs ${STORY_COUNT} cards (has ${deck.story.length}).`);
   if (!deck.mainCharacter) bad('no-main-character', 'Choose a Main Character.');
 
   const typeCheck = (nums: string[], allowed: CardDef['type'][], zone: string) => {
@@ -48,8 +51,10 @@ export function validateDeck(deck: DeckList, cards: ReadonlyMap<string, CardDef>
   // 102.1.3: same main title, different subtitles (i.e. distinct stages 1-4).
   const stories = deck.story.map((n) => cards.get(n)).filter((c): c is CardDef => !!c && c.type === 'story');
   if (stories.length === STORY_COUNT) {
-    if (new Set(stories.map((s) => s.storyTitle)).size !== 1) bad('story-title', 'All four Story cards must share one main title.');
-    if (new Set(stories.map((s) => s.stage)).size !== STORY_COUNT) bad('story-stages', 'Story cards must cover stages I to IV once each.');
+    if (new Set(stories.map((s) => s.storyTitle)).size !== 1)
+      bad('story-title', 'All four Story cards must share one main title.');
+    if (new Set(stories.map((s) => s.stage)).size !== STORY_COUNT)
+      bad('story-stages', 'Story cards must cover stages I to IV once each.');
   }
   return issues;
 }
