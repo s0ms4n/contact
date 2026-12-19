@@ -5,42 +5,61 @@ import { SET_LABEL, loadCards, type Card } from '../lib/cards';
 import { parseCollectionText, setProgress, type OwnedMap } from '../lib/collection';
 import { loadUserCollection, useCollection } from '../lib/collectionStore';
 import { useAuth } from '../lib/store';
+import { GridSkeleton, Icon } from '../components/ui';
 import { CardBrowser } from './Cards';
 
 function Progress({ cards, owned }: { cards: Card[]; owned: OwnedMap }) {
   const p = useMemo(() => setProgress(cards, owned), [cards, owned]);
+  const [open, setOpen] = useState(() => window.innerWidth >= 768);
   const rows = [...p].sort(([a], [b]) => a.localeCompare(b));
   const all = rows.reduce((t, [, v]) => ({ owned: t.owned + v.owned, total: t.total + v.total }), {
     owned: 0,
     total: 0,
   });
+  const pct = all.total ? Math.round((all.owned / all.total) * 100) : 0;
   return (
-    <div className="mb-4 grid gap-x-6 gap-y-2 rounded-xl border border-line bg-surface/80 p-4 backdrop-blur sm:grid-cols-2 lg:grid-cols-3">
-      <div className="sm:col-span-2 lg:col-span-3">
-        <div className="flex items-baseline justify-between text-sm">
-          <span className="font-semibold">Overall</span>
-          <span className="text-mute">
-            {all.owned} / {all.total} cards ({all.total ? Math.round((all.owned / all.total) * 100) : 0}%)
-          </span>
+    <section
+      className="mb-3 rounded-xl border border-line bg-surface/80 px-4 py-3 backdrop-blur"
+      aria-label="Collection progress"
+    >
+      <button
+        className="flex w-full items-center gap-3 text-left"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+      >
+        <span className="text-sm font-semibold">Overall</span>
+        <span className="h-2 flex-1 overflow-hidden rounded-full bg-raised">
+          <span
+            className="block h-full rounded-full bg-gradient-to-r from-accent to-accent2 transition-[width] duration-500"
+            style={{ width: `${pct}%` }}
+          />
+        </span>
+        <span className="text-sm text-mute">
+          {all.owned} / {all.total} cards ({pct}%)
+        </span>
+        <span className={`text-mute transition-transform ${open ? 'rotate-180' : ''}`}>{Icon.chevron}</span>
+      </button>
+      {open && (
+        <div className="mt-3 grid grid-cols-2 gap-x-5 gap-y-2.5 sm:grid-cols-3 lg:grid-cols-6">
+          {rows.map(([set, v]) => (
+            <div key={set} title={SET_LABEL[set]}>
+              <div className="flex justify-between text-xs text-mute">
+                <span>{set}</span>
+                <span className="tabular-nums">
+                  {v.owned}/{v.total}
+                </span>
+              </div>
+              <div className="mt-1 h-1 overflow-hidden rounded-full bg-raised">
+                <div
+                  className={`h-full rounded-full transition-[width] duration-500 ${v.owned === v.total ? 'bg-pink' : 'bg-gradient-to-r from-accent to-accent2'}`}
+                  style={{ width: `${v.total ? (v.owned / v.total) * 100 : 0}%` }}
+                />
+              </div>
+            </div>
+          ))}
         </div>
-      </div>
-      {rows.map(([set, v]) => (
-        <div key={set} title={SET_LABEL[set]}>
-          <div className="flex justify-between text-xs text-mute">
-            <span>{set}</span>
-            <span>
-              {v.owned}/{v.total}
-            </span>
-          </div>
-          <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-raised">
-            <div
-              className={`h-full ${v.owned === v.total ? 'bg-pink' : 'bg-gradient-to-r from-accent to-accent2'}`}
-              style={{ width: `${v.total ? (v.owned / v.total) * 100 : 0}%` }}
-            />
-          </div>
-        </div>
-      ))}
-    </div>
+      )}
+    </section>
   );
 }
 
@@ -180,7 +199,7 @@ function MyCollection({ cards }: { cards: Card[] }) {
       () => {},
     );
   }, [load]);
-  if (!loaded) return <p className="p-8 text-center text-mute">Loading your collection…</p>;
+  if (!loaded) return <GridSkeleton />;
 
   const toggle = async () => {
     const next = visibility === 'private' ? 'public' : 'private';
@@ -210,7 +229,10 @@ function MyCollection({ cards }: { cards: Card[] }) {
                 onClick={() => void toggle()}
                 title="Private collections can only be seen by you"
               >
-                {visibility === 'public' ? '👁 Visible to other players' : '🔒 Private'}
+                <span className="flex items-center gap-1.5">
+                  {visibility === 'public' ? Icon.eye : Icon.lock}
+                  {visibility === 'public' ? 'Visible to other players' : 'Private'}
+                </span>
               </button>
             )}
             <Link className={btn} to={`/collection/${encodeURIComponent(user.username)}`}>
@@ -267,7 +289,7 @@ export function CollectionPage() {
   if (!user) return <Navigate to="/login" state={{ from: loc.pathname }} replace />;
   if (error)
     return <p className="p-8 text-center text-mute">Could not load the cards. Is the server running?</p>;
-  if (!cards) return <p className="p-8 text-center text-mute">Loading cards…</p>;
+  if (!cards) return <GridSkeleton />;
   if (!username || username.toLowerCase() === user.username.toLowerCase())
     return <MyCollection cards={cards} />;
   return <TheirCollection cards={cards} username={username} />;

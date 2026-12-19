@@ -3,6 +3,7 @@ import { CardArt } from '../components/CardArt';
 import { CardDetail } from '../components/CardDetail';
 import { HoloCard } from '../components/HoloCard';
 import { OwnedControl } from '../components/OwnedControl';
+import { GridSkeleton, Icon } from '../components/ui';
 import { ownedCount, type Owned, type OwnedMap } from '../lib/collection';
 import {
   SET_LABEL,
@@ -68,7 +69,7 @@ export function CardsPage() {
   }, []);
   if (error)
     return <p className="p-8 text-center text-mute">Could not load the cards. Is the server running?</p>;
-  if (!cards) return <p className="p-8 text-center text-mute">Loading cards…</p>;
+  if (!cards) return <GridSkeleton />;
   return <CardBrowser cards={cards} />;
 }
 
@@ -93,6 +94,8 @@ export function CardBrowser({
   );
   const [open, setOpen] = useState<number | null>(null);
   const [shown, setShown] = useState(PAGE);
+  const [panel, setPanel] = useState(() => localStorage.getItem('contact.filterpanel') === '1');
+  useEffect(() => localStorage.setItem('contact.filterpanel', panel ? '1' : '0'), [panel]);
   const sentinel = useRef<HTMLDivElement>(null);
 
   useEffect(() => localStorage.setItem('contact.cardview', view), [view]);
@@ -129,6 +132,14 @@ export function CardBrowser({
     f.unreleased ||
     f.variants ||
     f.owned !== 'all';
+  const activeCount =
+    (f.types.length ? 1 : 0) +
+    (f.sets.length ? 1 : 0) +
+    (f.rarities.length ? 1 : 0) +
+    (f.minCost !== null || f.maxCost !== null ? 1 : 0) +
+    (f.variants ? 1 : 0) +
+    (f.unreleased ? 1 : 0) +
+    (f.owned !== 'all' ? 1 : 0);
 
   if (cards.length === 0)
     return (
@@ -142,20 +153,33 @@ export function CardBrowser({
   return (
     <div className="mx-auto max-w-[1500px] px-4 pb-16 pt-4">
       {extra}
-      <div className="sticky top-14 z-20 -mx-4 space-y-3 border-b border-line bg-bg/85 px-4 py-3 backdrop-blur">
+      <div className="sticky top-14 z-20 -mx-4 border-b border-line bg-bg/85 px-4 py-3 backdrop-blur">
         <div className="flex flex-wrap items-center gap-2">
           <input
             value={f.q}
             onChange={(e) => set({ q: e.target.value })}
             placeholder="Search name, text, keyword or number…"
             aria-label="Search cards"
-            className="min-w-[14rem] flex-1 rounded-lg border border-line bg-surface px-3 py-2 outline-none placeholder:text-mute focus:border-accent"
+            type="search"
+            className="min-w-[12rem] flex-[3_1_16rem] rounded-lg border border-line bg-surface px-3 py-2 outline-none placeholder:text-mute focus:border-accent"
           />
+          {owned && (
+            <select
+              value={f.owned}
+              onChange={(e) => set({ owned: e.target.value as Filters['owned'] })}
+              aria-label="Ownership"
+              className="rounded-lg border border-line bg-surface px-3 py-2"
+            >
+              <option value="all">All cards</option>
+              <option value="owned">Owned</option>
+              <option value="missing">Missing</option>
+            </select>
+          )}
           <select
             value={f.sort}
             onChange={(e) => set({ sort: e.target.value as SortKey })}
             aria-label="Sort by"
-            className="rounded-lg border border-line bg-surface px-2 py-2"
+            className="rounded-lg border border-line bg-surface px-3 py-2"
           >
             {SORTS.map(([k, t]) => (
               <option key={k} value={k}>
@@ -182,72 +206,19 @@ export function CardBrowser({
               </button>
             ))}
           </div>
-        </div>
-        <Toggle
-          label="Type"
-          items={TYPE_ORDER.filter((t) => cards.some((c) => c.type === t)).map((t) => [t, TYPE_LABEL[t]])}
-          value={f.types}
-          onChange={(types) => set({ types })}
-        />
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-          <Toggle
-            label="Set"
-            items={fx.sets.map((s) => [s, s])}
-            value={f.sets}
-            onChange={(sets) => set({ sets })}
-          />
-          <Toggle
-            label="Rarity"
-            items={fx.rarities.map((r) => [r, r])}
-            value={f.rarities}
-            onChange={(rarities) => set({ rarities })}
-          />
-          <label className="flex items-center gap-2 text-sm text-mute">
-            Cost
-            {(['minCost', 'maxCost'] as const).map((k, i) => (
-              <span key={k} className="flex items-center gap-2">
-                {i === 1 && '–'}
-                <input
-                  type="number"
-                  min={0}
-                  max={fx.maxCost}
-                  value={f[k] ?? ''}
-                  placeholder={i ? 'max' : 'min'}
-                  aria-label={k === 'minCost' ? 'Minimum cost' : 'Maximum cost'}
-                  onChange={(e) => set({ [k]: e.target.value === '' ? null : Number(e.target.value) })}
-                  className="w-16 rounded-md border border-line bg-surface px-2 py-1 text-ink outline-none focus:border-accent"
-                />
+          <button
+            onClick={() => setPanel((o) => !o)}
+            aria-expanded={panel}
+            className={`flex items-center gap-1.5 rounded-lg border px-3 py-2 text-sm ${panel || activeCount ? 'border-accent text-ink' : 'border-line text-mute hover:text-ink'}`}
+          >
+            {Icon.filter}
+            Filters
+            {activeCount > 0 && (
+              <span className="grid h-5 min-w-5 place-items-center rounded-full bg-accent px-1 text-xs font-bold text-white">
+                {activeCount}
               </span>
-            ))}
-          </label>
-          {owned && (
-            <select
-              value={f.owned}
-              onChange={(e) => set({ owned: e.target.value as Filters['owned'] })}
-              aria-label="Ownership"
-              className="rounded-md border border-line bg-surface px-2 py-1 text-sm"
-            >
-              <option value="all">All cards</option>
-              <option value="owned">Owned</option>
-              <option value="missing">Missing</option>
-            </select>
-          )}
-          <label className="flex items-center gap-2 text-sm text-mute">
-            <input
-              type="checkbox"
-              checked={f.variants}
-              onChange={(e) => set({ variants: e.target.checked })}
-            />{' '}
-            Show variants
-          </label>
-          <label className="flex items-center gap-2 text-sm text-mute">
-            <input
-              type="checkbox"
-              checked={f.unreleased}
-              onChange={(e) => set({ unreleased: e.target.checked })}
-            />{' '}
-            Show unreleased
-          </label>
+            )}
+          </button>
           {active && (
             <button
               className="text-sm text-accent2 hover:underline"
@@ -260,6 +231,66 @@ export function CardBrowser({
             {list.length.toLocaleString()} card{list.length === 1 ? '' : 's'}
           </span>
         </div>
+        {panel && (
+          <div className="mt-3 max-h-[50vh] space-y-3 overflow-y-auto pb-1 pr-1">
+            <Toggle
+              label="Type"
+              items={TYPE_ORDER.filter((t) => cards.some((c) => c.type === t)).map((t) => [t, TYPE_LABEL[t]])}
+              value={f.types}
+              onChange={(types) => set({ types })}
+            />
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+              <Toggle
+                label="Set"
+                items={fx.sets.map((s) => [s, s])}
+                value={f.sets}
+                onChange={(sets) => set({ sets })}
+              />
+              <Toggle
+                label="Rarity"
+                items={fx.rarities.map((r) => [r, r])}
+                value={f.rarities}
+                onChange={(rarities) => set({ rarities })}
+              />
+            </div>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+              <label className="flex items-center gap-2 text-sm text-mute">
+                Cost
+                {(['minCost', 'maxCost'] as const).map((k, i) => (
+                  <span key={k} className="flex items-center gap-2">
+                    {i === 1 && '–'}
+                    <input
+                      type="number"
+                      min={0}
+                      max={fx.maxCost}
+                      value={f[k] ?? ''}
+                      placeholder={i ? 'max' : 'min'}
+                      aria-label={k === 'minCost' ? 'Minimum cost' : 'Maximum cost'}
+                      onChange={(e) => set({ [k]: e.target.value === '' ? null : Number(e.target.value) })}
+                      className="w-16 rounded-md border border-line bg-surface px-2 py-1 text-ink outline-none focus:border-accent"
+                    />
+                  </span>
+                ))}
+              </label>
+              <label className="flex cursor-pointer items-center gap-2 text-sm text-mute">
+                <input
+                  type="checkbox"
+                  checked={f.variants}
+                  onChange={(e) => set({ variants: e.target.checked })}
+                />{' '}
+                Show variants
+              </label>
+              <label className="flex cursor-pointer items-center gap-2 text-sm text-mute">
+                <input
+                  type="checkbox"
+                  checked={f.unreleased}
+                  onChange={(e) => set({ unreleased: e.target.checked })}
+                />{' '}
+                Show unreleased
+              </label>
+            </div>
+          </div>
+        )}
       </div>
 
       {list.length === 0 ? (
@@ -267,7 +298,7 @@ export function CardBrowser({
       ) : view === 'grid' ? (
         <div
           className="grid gap-4 pt-5"
-          style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))' }}
+          style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))' }}
         >
           {visible.map((c, i) => (
             <div key={c.number} className="group relative">
@@ -287,18 +318,20 @@ export function CardBrowser({
                     <CardArt card={c} />
                   </HoloCard>
                 </div>
-                {owned && ownedCount(owned.get(c.number)) > 0 && (
-                  <span className="absolute right-1.5 top-1.5 rounded-full bg-bg/85 px-2 py-0.5 text-xs font-bold text-accent2 shadow">
-                    ×{ownedCount(owned.get(c.number))}
-                  </span>
-                )}
                 <div className="mt-1.5 truncate px-0.5 text-sm font-medium group-focus-visible:text-accent2">
                   {c.name}
                 </div>
-                <div className="truncate px-0.5 text-xs text-mute">
-                  {c.number}
-                  {c.cost !== undefined && ` · ${c.cost}`}
-                  {c.inspiration !== undefined && ` / ${c.inspiration}`}
+                <div className="flex items-center justify-between gap-2 px-0.5 text-xs text-mute">
+                  <span className="truncate">
+                    {c.number}
+                    {c.cost !== undefined && ` · ${c.cost}`}
+                    {c.inspiration !== undefined && ` / ${c.inspiration}`}
+                  </span>
+                  {owned && ownedCount(owned.get(c.number)) > 0 && (
+                    <span className="shrink-0 rounded-full bg-accent2/15 px-2 py-0.5 font-bold text-accent2">
+                      ×{ownedCount(owned.get(c.number))}
+                    </span>
+                  )}
                 </div>
               </button>
               {onSet && (

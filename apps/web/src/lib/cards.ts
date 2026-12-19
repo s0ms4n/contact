@@ -80,6 +80,11 @@ export function foilTier(c: Pick<Card, 'number' | 'rarity' | 'type'>): FoilTier 
   return Math.min(5, t) as FoilTier;
 }
 
+/** The API sends missing values as null; the rest of the app treats "missing" as undefined. Do this once, at the edge. */
+export function normalizeCard(raw: Record<string, unknown>): Card {
+  return Object.fromEntries(Object.entries(raw).filter(([, v]) => v !== null)) as unknown as Card;
+}
+
 let all: Promise<Card[]> | null = null;
 /** Every card, loaded once (about 1,400 small records) so filtering and sorting are instant and local. */
 export function loadCards(): Promise<Card[]> {
@@ -89,7 +94,7 @@ export function loadCards(): Promise<Card[]> {
       const r = await api<{ total: number; cards: Card[] }>(
         `/api/cards?limit=500&offset=${offset}&sort=number`,
       );
-      out.push(...r.cards);
+      out.push(...(r.cards as unknown as Record<string, unknown>[]).map(normalizeCard));
       if (out.length >= r.total || r.cards.length === 0) break;
     }
     return out;

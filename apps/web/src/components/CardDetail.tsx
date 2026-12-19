@@ -73,6 +73,7 @@ export function CardDetail({
             {card.cost !== undefined && <Stat label="Harmony" value={card.cost} />}
             {card.inspiration !== undefined && <Stat label="Inspiration" value={card.inspiration} />}
             {card.rarity && <Stat label="Rarity" value={card.rarity} />}
+            {foilTier(card) > 0 && <Stat label="Foil" value={FOIL_NAME[foilTier(card)]} />}
             {card.stage && <Stat label="Stage" value={['', 'I', 'II', 'III', 'IV'][card.stage]!} />}
           </div>
           {onSet && (

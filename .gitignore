@@ -7,3 +7,5 @@ dist/
 /apps/server/data/
 /data/pglite/
 .cache/
+test-results/
+playwright-report/

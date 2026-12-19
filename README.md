@@ -38,3 +38,10 @@ per-set progress, owned/missing filters, CSV or pasted-list import (add to, or r
 Other players can view it at `/collection/<username>` unless the owner sets it to private (it then looks like a missing user).
 API: `GET /api/collection`, `PUT /api/collection/:number`, `POST /api/collection/import`,
 `GET /api/users/:username/collection`, `GET`/`PUT /api/me/settings`.
+
+## Testing
+
+- `npm test` runs the engine, shared, server and web unit tests.
+- `npm run e2e -w @contact/web` runs the browser tests (Playwright, headless Chromium). It starts its own API with an
+  in-memory database and no art downloads, plus the web dev server, on ports 3410 and 5410, so it never touches a running
+  instance. First time: `npx playwright install chromium-headless-shell` (and the browser's system libraries, if the machine lacks them).

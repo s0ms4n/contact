@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { defaultFilters, filterCards, foilTier, sortCards, type Card } from './cards';
+import { defaultFilters, filterCards, foilTier, normalizeCard, sortCards, type Card } from './cards';
 
 const c = (number: string, x: Partial<Card> = {}): Card => ({
   number,
@@ -105,5 +105,30 @@ describe('foilTier', () => {
     expect(t('※X-1', 'character', '※CR')).toBeGreaterThan(t('X-1', 'character', 'CR'));
     expect(t('※E-1', 'event', '※SPR')).toBe(1); // a Shining spell shimmers a little: it is the foil printing
     expect(t('※S-1', 'scene', '※ER')).toBe(2);
+  });
+});
+
+describe('normalizeCard', () => {
+  it('turns the API\'s nulls into missing values so cost-less cards sort last and print no "null"', () => {
+    const raw = (n: string, cost: number | null) => ({
+      number: n,
+      copyKey: n,
+      name: n,
+      type: 'story',
+      set: 'S',
+      keywords: [],
+      text: '',
+      status: 'released',
+      cost,
+      inspiration: null,
+      rarity: null,
+    });
+    const story = normalizeCard(raw('S-1', null));
+    expect(story).not.toHaveProperty('cost');
+    expect(story.cost).toBeUndefined();
+    const list = [story, normalizeCard(raw('S-2', 3)), normalizeCard(raw('S-3', 1))];
+    for (const dir of ['asc', 'desc'] as const)
+      expect(sortCards(list, 'cost', dir).at(-1)!.number).toBe('S-1');
+    expect(sortCards(list, 'cost', 'desc').map((c) => c.number)).toEqual(['S-2', 'S-3', 'S-1']);
   });
 });

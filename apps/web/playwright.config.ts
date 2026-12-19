@@ -12,7 +12,11 @@ export default defineConfig({
   fullyParallel: false,
   workers: 1,
   reporter: [['list']],
-  use: { baseURL: `http://127.0.0.1:${WEB}`, viewport: { width: 1360, height: 900 }, trace: 'retain-on-failure' },
+  use: {
+    baseURL: `http://127.0.0.1:${WEB}`,
+    viewport: { width: 1360, height: 900 },
+    trace: 'retain-on-failure',
+  },
   projects: [{ name: 'chromium', use: { browserName: 'chromium' } }],
   webServer: [
     {
@@ -20,7 +24,14 @@ export default defineConfig({
       cwd: '../server',
       port: API,
       reuseExistingServer: false,
-      env: { PORT: String(API), HOST: '127.0.0.1', DATABASE_URL: 'memory://', CARD_DATA_DIR: '../../data/cards', ART_SYNC: 'off', ART_DIR: './data/e2e-art' },
+      env: {
+        PORT: String(API),
+        HOST: '127.0.0.1',
+        DATABASE_URL: 'memory://',
+        CARD_DATA_DIR: '../../data/cards',
+        ART_SYNC: 'off',
+        ART_DIR: './data/e2e-art',
+      },
     },
     {
       command: `npx vite --port ${WEB} --strictPort --bypass-lock`,

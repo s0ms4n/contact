@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { BrowserRouter, Link, NavLink, Navigate, Route, Routes } from 'react-router';
 import { FlowField } from './components/FlowField';
+import { Icon, Popover, Switch } from './components/ui';
 import { api } from './lib/api';
 import { useAuth, useSettings } from './lib/store';
 import { CardsPage } from './pages/Cards';
@@ -48,7 +49,7 @@ function Nav() {
   const { user, logout } = useAuth();
   const { holo, background, set } = useSettings();
   const link = ({ isActive }: { isActive: boolean }) =>
-    `rounded-md px-3 py-1.5 text-sm ${isActive ? 'bg-raised text-ink' : 'text-mute hover:text-ink'}`;
+    `whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm sm:px-3 ${isActive ? 'bg-raised text-ink' : 'text-mute hover:text-ink'}`;
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-bg/80 backdrop-blur">
       <div className="mx-auto flex h-14 max-w-[1500px] items-center gap-4 px-4">
@@ -68,31 +69,38 @@ function Nav() {
             </NavLink>
           )}
         </nav>
-        <div className="ml-auto flex items-center gap-3">
+        <div className="ml-auto flex items-center gap-2 sm:gap-3">
           <ArtProgress />
-          <label
-            className="hidden cursor-pointer items-center gap-1.5 text-xs text-mute md:flex"
-            title="Tilt and shine on cards"
+          <Popover
+            label={
+              <span className="flex items-center gap-1.5">
+                {Icon.sparkle}
+                <span className="hidden sm:inline">Effects</span>
+              </span>
+            }
+            className="rounded-md border border-line px-2.5 py-1.5 text-sm text-mute hover:text-ink"
           >
-            <input type="checkbox" checked={holo} onChange={(e) => set({ holo: e.target.checked })} /> Holo
-          </label>
-          <label
-            className="hidden cursor-pointer items-center gap-1.5 text-xs text-mute md:flex"
-            title="Animated background"
-          >
-            <input
-              type="checkbox"
+            <Switch
+              label="Holo cards"
+              hint="Tilt and foil shine"
+              checked={holo}
+              onChange={(v) => set({ holo: v })}
+            />
+            <Switch
+              label="Motion background"
+              hint="Animated flow field"
               checked={background}
-              onChange={(e) => set({ background: e.target.checked })}
-            />{' '}
-            Motion
-          </label>
+              onChange={(v) => set({ background: v })}
+            />
+          </Popover>
           {user ? (
             <>
-              <span className="text-sm text-mute">{user.username}</span>
+              <span className="hidden max-w-32 truncate text-sm text-mute sm:inline" title={user.username}>
+                {user.username}
+              </span>
               <button
                 onClick={() => void logout()}
-                className="rounded-md border border-line px-3 py-1.5 text-sm text-mute hover:text-ink"
+                className="whitespace-nowrap rounded-md border border-line px-2.5 py-1.5 text-sm text-mute hover:text-ink sm:px-3"
               >
                 Sign out
               </button>

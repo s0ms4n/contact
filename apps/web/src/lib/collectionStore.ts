@@ -16,6 +16,28 @@ interface CollectionState {
 }
 
 const timers = new Map<string, ReturnType<typeof setTimeout>>();
+/** Edits that are waiting out the debounce. They are written immediately if the page is hidden or closed. */
+const pending = new Map<string, Owned>();
+
+const write = (number: string, v: Owned, keepalive = false) =>
+  fetch(`/api/collection/${encodeURIComponent(number)}`, {
+    method: 'PUT',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(v),
+    credentials: 'same-origin',
+    keepalive, // lets the request finish even while the page is going away
+  });
+
+if (typeof document !== 'undefined') {
+  const flush = () => {
+    for (const [n, v] of pending) void write(n, v, true).catch(() => {});
+    for (const t of timers.values()) clearTimeout(t);
+    pending.clear();
+    timers.clear();
+  };
+  document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' && flush());
+  window.addEventListener('pagehide', flush);
+}
 const clamp = (n: number) => Math.max(0, Math.min(MAX_COPIES, Math.trunc(n) || 0));
 const toMap = (entries: { number: string; qty: number; foilQty: number }[]) =>
   new Map<string, Owned>(entries.map((e) => [e.number, { qty: e.qty, foilQty: e.foilQty }]));
@@ -34,11 +56,14 @@ export const useCollection = create<CollectionState>((set, get) => ({
     else m.set(number, v);
     set({ mine: m });
     clearTimeout(timers.get(number));
+    pending.set(number, v);
     timers.set(
       number,
       setTimeout(() => {
         timers.delete(number);
-        api(`/api/collection/${encodeURIComponent(number)}`, { method: 'PUT', body: v }).catch(
+        pending.delete(number);
+        write(number, v).then(
+          (r) => !r.ok && void get().load(),
           () => void get().load(),
         );
       }, 350),
