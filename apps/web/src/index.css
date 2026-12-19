@@ -34,28 +34,36 @@ body {
   scrollbar-color: var(--color-line) transparent;
 }
 
-/* ---- holo card: pointer-tracked tilt, glare and foil. Vars are set from JS without re-rendering. ---- */
+/*
+ * ---- holo card ----
+ * Pointer-tracked tilt plus a foil whose richness depends on data-tier (0 none .. 5 prismatic):
+ *   1 soft sheen band + glare          2 brushed rainbow foil (fine etched lines)
+ *   3 + glitter that sparkles          4 + cosmic swirl and a second rainbow at another angle
+ *   5 + bolder colour, a prismatic rim and a slow idle shimmer
+ * The vars (--mx --my --rx --ry --hover) are written from JS without re-rendering.
+ */
 .holo {
   --mx: 50%;
   --my: 50%;
   --rx: 0deg;
   --ry: 0deg;
   --hover: 0;
-  --foil: 0.5;
+  --glitter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 11 -6.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --glitter2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='110'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='1' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 12 -7.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   position: relative;
   border-radius: 5% / 3.6%;
-  transform: perspective(800px) rotateX(var(--rx)) rotateY(var(--ry)) scale(calc(1 + var(--hover) * 0.04));
+  transform: perspective(800px) rotateX(var(--rx)) rotateY(var(--ry)) scale(calc(1 + var(--hover) * 0.035));
   transition:
-    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
-    box-shadow 0.35s;
-  box-shadow: 0 6px 18px -8px rgb(0 0 0 / 0.7);
-  will-change: transform;
+    transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.4s;
+  box-shadow: 0 6px 16px -8px rgb(0 0 0 / 0.7);
 }
 .holo[data-active='true'] {
   transition:
-    transform 0.06s linear,
-    box-shadow 0.35s;
-  box-shadow: 0 18px 40px -12px color-mix(in srgb, var(--color-accent) 45%, black);
+    transform 0.07s linear,
+    box-shadow 0.4s;
+  will-change: transform;
+  box-shadow: 0 18px 38px -12px color-mix(in srgb, var(--accent, var(--color-accent)) 50%, black);
 }
 .holo > .holo-fx {
   position: absolute;
@@ -63,34 +71,168 @@ body {
   border-radius: inherit;
   pointer-events: none;
   overflow: hidden;
+  isolation: isolate;
 }
-.holo > .holo-fx::before {
-  /* soft glare following the pointer */
-  content: '';
+.holo-fx > * {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at var(--mx) var(--my), rgb(255 255 255 / 0.55), transparent 48%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.holo[data-active='true'] .holo-fx > * {
+  opacity: 1;
+}
+
+/* glare that follows the pointer (all foil tiers) */
+.holo-glare {
+  background: radial-gradient(circle at var(--mx) var(--my), rgb(255 255 255 / 0.6), transparent 46%);
   mix-blend-mode: soft-light;
-  opacity: calc(var(--hover) * 0.95);
 }
-.holo > .holo-fx::after {
-  /* rainbow foil that slides with the pointer; strength depends on rarity */
-  content: '';
-  position: absolute;
-  inset: 0;
+/* sheen: a soft diagonal light band that slides across */
+.holo-sheen {
+  background: linear-gradient(
+    105deg,
+    transparent calc(var(--mx) - 30%),
+    rgb(170 190 255 / 0.16) calc(var(--mx) - 14%),
+    rgb(255 255 255 / 0.4) var(--mx),
+    rgb(255 190 225 / 0.16) calc(var(--mx) + 14%),
+    transparent calc(var(--mx) + 30%)
+  );
+}
+/* rainbow foil, etched with fine lines like real foil stock */
+.holo-rainbow {
   background: linear-gradient(
     115deg,
-    transparent 18%,
-    rgb(255 60 170 / 0.5) 32%,
-    rgb(40 255 210 / 0.5) 44%,
-    rgb(255 230 60 / 0.5) 56%,
-    rgb(120 90 255 / 0.5) 68%,
-    transparent 82%
+    transparent 14%,
+    rgb(255 60 170 / 0.4) 28%,
+    rgb(40 255 210 / 0.4) 42%,
+    rgb(255 230 60 / 0.4) 56%,
+    rgb(120 90 255 / 0.4) 70%,
+    transparent 86%
   );
-  background-size: 260% 260%;
+  background-size: 280% 280%;
   background-position: var(--mx) var(--my);
   mix-blend-mode: color-dodge;
-  opacity: calc(var(--hover) * var(--foil));
+  -webkit-mask-image: repeating-linear-gradient(118deg, #000 0 2px, rgb(0 0 0 / 0.5) 2px 4px);
+  mask-image: repeating-linear-gradient(118deg, #000 0 2px, rgb(0 0 0 / 0.5) 2px 4px);
+}
+/* glitter: sparse bright specks that shift at a different rate than the card (parallax), strongest near the pointer */
+.holo-glitter {
+  background-image: var(--glitter), var(--glitter2);
+  background-size:
+    170px 170px,
+    110px 110px;
+  background-position:
+    calc(var(--mx) * 0.9) calc(var(--my) * 0.9),
+    calc(var(--mx) * -0.6) calc(var(--my) * -0.6);
+  mix-blend-mode: color-dodge;
+  -webkit-mask-image: radial-gradient(
+    circle at var(--mx) var(--my),
+    #000,
+    rgb(0 0 0 / 0.25) 60%,
+    rgb(0 0 0 / 0.1)
+  );
+  mask-image: radial-gradient(circle at var(--mx) var(--my), #000, rgb(0 0 0 / 0.25) 60%, rgb(0 0 0 / 0.1));
+  filter: saturate(0) brightness(1.4);
+}
+/* cosmic: a swirling galaxy of colour with its own glitter, shifting against the pointer */
+.holo-cosmic {
+  background:
+    radial-gradient(
+      ellipse at calc(100% - var(--mx)) calc(100% - var(--my)),
+      rgb(255 80 200 / 0.4),
+      transparent 45%
+    ),
+    radial-gradient(ellipse at var(--mx) calc(100% - var(--my)), rgb(60 220 255 / 0.35), transparent 50%),
+    radial-gradient(ellipse at calc(100% - var(--mx)) var(--my), rgb(140 90 255 / 0.4), transparent 55%),
+    conic-gradient(
+      from calc(var(--mx) * 3.6deg) at var(--mx) var(--my),
+      #ff4fa8,
+      #ffe14f,
+      #4fffb0,
+      #4fb4ff,
+      #b04fff,
+      #ff4fa8
+    );
+  background-blend-mode: screen, screen, screen, normal;
+  mix-blend-mode: color-dodge;
+  opacity: 0;
+  -webkit-mask-image:
+    var(--glitter2), radial-gradient(circle at var(--mx) var(--my), #000 10%, rgb(0 0 0 / 0.55));
+  mask-image: radial-gradient(circle at var(--mx) var(--my), #000 10%, rgb(0 0 0 / 0.55));
+  filter: saturate(1.3);
+}
+.holo[data-active='true'] .holo-fx > .holo-cosmic {
+  opacity: 0.5;
+}
+.holo[data-tier='5'][data-active='true'] .holo-fx > .holo-cosmic {
+  opacity: 0.75;
+}
+.holo-rainbow-2 {
+  background: linear-gradient(
+    62deg,
+    transparent 20%,
+    rgb(80 160 255 / 0.32) 36%,
+    rgb(255 120 220 / 0.32) 50%,
+    rgb(255 240 120 / 0.32) 64%,
+    transparent 80%
+  );
+  background-size: 300% 300%;
+  background-position: calc(100% - var(--mx)) var(--my);
+  mix-blend-mode: color-dodge;
+  -webkit-mask-image: repeating-linear-gradient(28deg, #000 0 1px, rgb(0 0 0 / 0.3) 1px 3px);
+  mask-image: repeating-linear-gradient(28deg, #000 0 1px, rgb(0 0 0 / 0.3) 1px 3px);
+}
+/* prismatic rim for the rarest cards: always on, so they stand out in a grid before you touch them */
+.holo[data-tier='5']::after,
+.holo[data-tier='4']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.18),
+    inset 0 0 14px -2px rgb(150 120 255 / 0.55);
+}
+.holo[data-tier='5']::after {
+  animation: holo-rim 5s linear infinite;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.3),
+    inset 0 0 16px -1px rgb(255 120 220 / 0.7);
+}
+@keyframes holo-rim {
+  0% {
+    filter: hue-rotate(0deg);
+  }
+  100% {
+    filter: hue-rotate(360deg);
+  }
+}
+/* the layers each tier uses */
+.holo[data-tier='1'] .holo-rainbow,
+.holo[data-tier='1'] .holo-glitter,
+.holo[data-tier='1'] .holo-cosmic,
+.holo[data-tier='1'] .holo-rainbow-2,
+.holo[data-tier='2'] .holo-glitter,
+.holo[data-tier='2'] .holo-cosmic,
+.holo[data-tier='2'] .holo-rainbow-2,
+.holo[data-tier='3'] .holo-cosmic,
+.holo[data-tier='3'] .holo-rainbow-2 {
+  display: none;
+}
+.holo[data-tier='2'] .holo-rainbow {
+  opacity: 0.7;
+}
+.holo[data-tier='2'][data-active='true'] .holo-fx > .holo-rainbow {
+  opacity: 0.75;
+}
+.holo[data-tier='1'] .holo-glare {
+  opacity: 0.7;
+}
+.holo[data-tier='5'] .holo-rainbow,
+.holo[data-tier='5'] .holo-rainbow-2 {
+  filter: saturate(1.4);
 }
 
 /* ---- placeholder shown until a card's art has been cached ---- */
@@ -104,4 +246,26 @@ body {
     transform: none;
     transition: none;
   }
+  .holo[data-tier='5']::after {
+    animation: none;
+  }
+}
+
+/* Tier 5 sits on light Shining art, where colour-dodge bleaches everything: keep contrast with overlay/soft light instead. */
+.holo[data-tier='5'] .holo-rainbow {
+  opacity: 0.55;
+}
+.holo[data-tier='5'][data-active='true'] .holo-fx > .holo-rainbow {
+  opacity: 0.6;
+}
+.holo[data-tier='5'] .holo-cosmic,
+.holo[data-tier='5'] .holo-rainbow-2 {
+  mix-blend-mode: overlay;
+}
+.holo[data-tier='5'][data-active='true'] .holo-fx > .holo-cosmic {
+  opacity: 1;
+}
+.holo[data-tier='5'] .holo-glitter {
+  mix-blend-mode: overlay;
+  filter: saturate(0) brightness(1.8);
 }

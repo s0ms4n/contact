@@ -12,7 +12,7 @@ import {
   defaultFilters,
   facets,
   filterCards,
-  foilLevel,
+  foilTier,
   loadCards,
   type Card,
   type Filters,
@@ -283,7 +283,7 @@ export function CardBrowser({
                       : ''
                   }
                 >
-                  <HoloCard foil={foilLevel(c)} tilt={14}>
+                  <HoloCard tier={foilTier(c)} tilt={14}>
                     <CardArt card={c} />
                   </HoloCard>
                 </div>

@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { SET_LABEL, TYPE_LABEL, foilLevel, isShining, type Card } from '../lib/cards';
+import { SET_LABEL, TYPE_LABEL, FOIL_NAME, foilTier, isShining, type Card } from '../lib/cards';
 import type { Owned } from '../lib/collection';
 import { CardArt } from './CardArt';
 import { OwnedControl } from './OwnedControl';
@@ -49,7 +49,7 @@ export function CardDetail({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mx-auto w-64 shrink-0 md:w-80">
-          <HoloCard foil={foilLevel(card)} tilt={16}>
+          <HoloCard tier={foilTier(card)} tilt={16}>
             <CardArt card={card} size="full" />
           </HoloCard>
         </div>

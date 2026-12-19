@@ -39,11 +39,45 @@ export const baseRarity = (r?: string) => (r ?? '').replace(/^※/, '');
 export const isShining = (c: Pick<Card, 'number' | 'rarity'>) =>
   c.number.startsWith('※') || (c.rarity ?? '').startsWith('※');
 
-/** How strong the foil effect should be: Shining and top rarities shimmer most, commons barely. */
-export function foilLevel(c: Pick<Card, 'number' | 'rarity'>): number {
-  if (isShining(c)) return 0.9;
-  const i = RARITY_ORDER.indexOf(baseRarity(c.rarity));
-  return i < 0 ? 0.35 : Math.min(0.85, 0.15 + i * 0.1);
+export type FoilTier = 0 | 1 | 2 | 3 | 4 | 5;
+export const FOIL_NAME: Record<FoilTier, string> = {
+  0: 'No foil',
+  1: 'Sheen',
+  2: 'Rainbow foil',
+  3: 'Glitter foil',
+  4: 'Cosmic foil',
+  5: 'Prismatic foil',
+};
+
+/**
+ * How dramatic a card's foil is. Plain spells, items and stories have none; every character has at least a soft
+ * sheen; rarer cards add a brushed rainbow, then glitter, then a cosmic texture. Shining (※) printings step up one
+ * tier, and the rarest Shining cards get the most dramatic effect of all.
+ */
+export function foilTier(c: Pick<Card, 'number' | 'rarity' | 'type'>): FoilTier {
+  const shining = isShining(c);
+  const r = baseRarity(c.rarity);
+  let t: number;
+  switch (c.type) {
+    case 'event':
+    case 'item':
+    case 'story':
+    case 'token':
+      return shining && c.type !== 'token' ? 1 : 0;
+    case 'scene':
+      t = 1;
+      break;
+    case 'main_character':
+      t = 2;
+      break;
+    default:
+      t =
+        ({ C: 1, U: 1, R: 2, RR: 2, SR: 2, PR: 2, GR: 3, CR: 4, SPR: 2, UR: 5 } as Record<string, number>)[
+          r
+        ] ?? 1;
+  }
+  if (shining) t += 1;
+  return Math.min(5, t) as FoilTier;
 }
 
 let all: Promise<Card[]> | null = null;

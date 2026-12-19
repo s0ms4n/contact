@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { defaultFilters, filterCards, foilLevel, sortCards, type Card } from './cards';
+import { defaultFilters, filterCards, foilTier, sortCards, type Card } from './cards';
 
 const c = (number: string, x: Partial<Card> = {}): Card => ({
   number,
@@ -85,11 +85,25 @@ describe('sortCards', () => {
   });
 });
 
-describe('foilLevel', () => {
-  it('makes Shining and rare cards shimmer more than commons', () => {
-    expect(foilLevel({ number: 'X', rarity: 'C' })).toBeLessThan(foilLevel({ number: 'X', rarity: 'SR' }));
-    expect(foilLevel({ number: '※X', rarity: '※C' })).toBeGreaterThan(
-      foilLevel({ number: 'X', rarity: 'SR' }),
-    );
+describe('foilTier', () => {
+  const t = (number: string, type: Card['type'], rarity?: string) => foilTier({ number, type, rarity });
+  it('gives plain spells, items and stories no foil, and every character at least some', () => {
+    expect(t('E-1', 'event', 'SPR')).toBe(0);
+    expect(t('I-1', 'item', 'SPR')).toBe(0);
+    expect(t('S-1', 'story', 'C')).toBe(0);
+    expect(t('T-1', 'token', 'TK')).toBe(0);
+    for (const r of ['C', 'U', 'SR', 'GR', 'CR', 'PR'])
+      expect(t('X-1', 'character', r)).toBeGreaterThanOrEqual(1);
+  });
+  it('grows with rarity for characters', () => {
+    const tiers = ['C', 'U', 'SR', 'GR', 'CR'].map((r) => t('X-1', 'character', r));
+    expect(tiers).toEqual([...tiers].sort((a, b) => a - b));
+    expect(t('X-1', 'character', 'CR')).toBeGreaterThan(t('X-1', 'character', 'C'));
+  });
+  it('steps Shining printings up, with the rarest the most dramatic', () => {
+    expect(t('※X-1', 'character', '※CR')).toBe(5);
+    expect(t('※X-1', 'character', '※CR')).toBeGreaterThan(t('X-1', 'character', 'CR'));
+    expect(t('※E-1', 'event', '※SPR')).toBe(1); // a Shining spell shimmers a little: it is the foil printing
+    expect(t('※S-1', 'scene', '※ER')).toBe(2);
   });
 });
