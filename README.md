@@ -8,7 +8,9 @@ Status: planning and scaffolding (M0). See [docs/PLAN.md](docs/PLAN.md) for the 
 ## Layout
 
 - `packages/engine`: pure TypeScript rules engine (deck validation done, game state next)
-- `apps/server`, `apps/web`: not created yet (M1)
+- `packages/shared`: zod schemas for cards and the API
+- `apps/server`: Fastify API (accounts, cards, admin import); `apps/web` comes next
+- `data/cards`: card data, loaded on server start
 
 ## Build and test
 
@@ -17,7 +19,11 @@ npm install
 npm test          # all workspaces
 npm run typecheck
 npm run format
+npm run dev -w @contact/server   # http://david-dev:3000, embedded DB in apps/server/data
 ```
+
+Config (env): `PORT`, `HOST`, `DATABASE_URL` (`postgres://...` or `file:path`), `SIGNUP` (`open`|`closed`),
+`SECURE_COOKIES`, `CARD_DATA_DIR`. The first account registered becomes the admin.
 
 ## License
 

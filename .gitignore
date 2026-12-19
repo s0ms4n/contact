@@ -4,4 +4,5 @@ dist/
 .env.*
 !.env.example
 *.log
-data/
+/apps/server/data/
+/data/pglite/

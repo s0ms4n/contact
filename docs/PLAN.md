@@ -29,7 +29,8 @@ packages/shared Card schema, API types, validation (zod).
 docker/         Dockerfile (multi-stage), compose.yml, .env.example.
 ```
 
-- **DB**: Postgres via Drizzle, migrations on container start.
+- **DB**: Postgres (postgres.js) via Drizzle, migrations on start. Tests and quick local dev use PGlite (embedded Postgres,
+  same SQL), so no database server is needed to develop. `DATABASE_URL=postgres://...` selects Postgres.
 - **Auth**: username + password (argon2), httpOnly session cookies. First registered user becomes admin. Open signup or
   invite-only is a config flag. No external services.
 - **Lobbies**: create a lobby, share a link or code, friend joins, pick decks, ready up. Spectators later.
@@ -41,11 +42,10 @@ docker/         Dockerfile (multi-stage), compose.yml, .env.example.
 Two separate problems: **data** (names, numbers, costs, text) and **art**. Neither goes in the Docker image or the repo,
 so `docker pull` stays small (target under 200 MB) and we don't redistribute Hasbro/Kayou artwork.
 
-1. **Card data pack, versioned apart from the app.** A separate repo, `contact-cards`, holds `cards.json` (schema in
-   `packages/shared`) plus effect implementations, and publishes small releases. The server checks for a new pack on
-   boot and via an admin "Update cards" button. New sets then don't need an app release. The data is hand-entered
-   and community-maintained: the public sources I found (fan wiki, retailer lists) have names and numbers but no card text.
-   Until the pack exists, the admin can import their own JSON/CSV.
+1. **Card data lives in this repo** (`data/cards/*.json`, decided). The server upserts every file on start, so a new
+   set is a data PR plus a normal release. The schema is in `packages/shared`. The data is hand-entered and
+   community-maintained: the public sources I found (fan wiki, retailer lists) have names and numbers but no card text.
+   Admins can also import a file of the same shape through the API.
 2. **Art is fetched at runtime and cached on the volume, never baked in.**
    - Source adapters are configurable. The default is the community wiki's public MediaWiki API (it lists every image
      file and URL), the others are "local folder / zip" and a custom base URL.
