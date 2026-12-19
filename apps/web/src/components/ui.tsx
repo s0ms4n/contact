@@ -121,3 +121,44 @@ export function GridSkeleton({ n = 24 }: { n?: number }) {
     </div>
   );
 }
+
+/** A centred dialog. Escape or a click on the backdrop closes it. */
+export function Modal({
+  title,
+  onClose,
+  children,
+  wide = false,
+}: {
+  title: string;
+  onClose(): void;
+  children: ReactNode;
+  wide?: boolean;
+}) {
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', k);
+    return () => window.removeEventListener('keydown', k);
+  }, [onClose]);
+  return (
+    <div
+      className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-4 backdrop-blur-sm"
+      onClick={onClose}
+      role="dialog"
+      aria-modal
+      aria-label={title}
+    >
+      <div
+        className={`w-full ${wide ? 'max-w-2xl' : 'max-w-md'} space-y-3 rounded-2xl border border-line bg-surface p-5 shadow-2xl`}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <h2 className="text-lg font-bold">{title}</h2>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+export const btnGhost =
+  'rounded-md border border-line px-3 py-1.5 text-sm text-mute hover:text-ink disabled:opacity-40';
+export const btnPrimary =
+  'rounded-md bg-gradient-to-r from-accent to-accent2 px-4 py-2 text-sm font-semibold text-bg disabled:opacity-40';

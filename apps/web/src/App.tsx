@@ -6,6 +6,8 @@ import { api } from './lib/api';
 import { useAuth, useSettings } from './lib/store';
 import { CardsPage } from './pages/Cards';
 import { CollectionPage } from './pages/Collection';
+import { DeckEditorPage } from './pages/DeckEditor';
+import { DecksPage } from './pages/Decks';
 import { LoginPage } from './pages/Login';
 
 /** "Fetching card art: 312 / 1355" while the server is filling its art cache for the first time. */
@@ -49,23 +51,28 @@ function Nav() {
   const { user, logout } = useAuth();
   const { holo, background, set } = useSettings();
   const link = ({ isActive }: { isActive: boolean }) =>
-    `whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm sm:px-3 ${isActive ? 'bg-raised text-ink' : 'text-mute hover:text-ink'}`;
+    `whitespace-nowrap rounded-md px-2 py-1.5 text-[13px] sm:px-3 sm:text-sm ${isActive ? 'bg-raised text-ink' : 'text-mute hover:text-ink'}`;
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-bg/80 backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-[1500px] items-center gap-4 px-4">
+      <div className="mx-auto flex h-14 max-w-[1500px] items-center gap-2 px-3 sm:gap-4 sm:px-4">
         <Link
           to="/"
-          className="bg-gradient-to-r from-accent to-accent2 bg-clip-text text-xl font-extrabold text-transparent"
+          className="bg-gradient-to-r from-accent to-accent2 bg-clip-text text-lg font-extrabold text-transparent sm:text-xl"
         >
           Contact
         </Link>
-        <nav className="flex gap-1">
+        <nav className="flex gap-0.5 sm:gap-1">
           <NavLink to="/cards" className={link}>
             Cards
           </NavLink>
           {user && (
             <NavLink to="/collection" className={link}>
               Collection
+            </NavLink>
+          )}
+          {user && (
+            <NavLink to="/decks" className={link}>
+              Decks
             </NavLink>
           )}
         </nav>
@@ -94,17 +101,31 @@ function Nav() {
             />
           </Popover>
           {user ? (
-            <>
-              <span className="hidden max-w-32 truncate text-sm text-mute sm:inline" title={user.username}>
-                {user.username}
-              </span>
+            <Popover
+              label={
+                <span className="flex items-center gap-2">
+                  <span
+                    className="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-accent to-accent2 text-sm font-bold uppercase text-bg"
+                    aria-hidden
+                  >
+                    {user.username[0]}
+                  </span>
+                  <span className="hidden max-w-32 truncate text-sm text-ink sm:inline">{user.username}</span>
+                </span>
+              }
+              className="rounded-full border border-line py-1 pl-1 pr-1 hover:border-mute sm:pr-3"
+            >
+              <div className="mb-2 border-b border-line pb-2 text-sm">
+                <div className="font-medium">{user.username}</div>
+                {user.isAdmin && <div className="text-xs text-mute">Administrator</div>}
+              </div>
               <button
                 onClick={() => void logout()}
-                className="whitespace-nowrap rounded-md border border-line px-2.5 py-1.5 text-sm text-mute hover:text-ink sm:px-3"
+                className="w-full rounded-md px-2 py-1.5 text-left text-sm text-mute hover:bg-raised hover:text-ink"
               >
                 Sign out
               </button>
-            </>
+            </Popover>
           ) : (
             <Link
               to="/login"
@@ -132,6 +153,8 @@ export default function App() {
           <Route path="/cards" element={<CardsPage />} />
           <Route path="/collection" element={<CollectionPage />} />
           <Route path="/collection/:username" element={<CollectionPage />} />
+          <Route path="/decks" element={<DecksPage />} />
+          <Route path="/decks/:id" element={<DeckEditorPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="*" element={<p className="p-10 text-center text-mute">Nothing here.</p>} />
         </Routes>

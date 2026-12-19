@@ -4,6 +4,7 @@ import { CardDetail } from '../components/CardDetail';
 import { HoloCard } from '../components/HoloCard';
 import { OwnedControl } from '../components/OwnedControl';
 import { GridSkeleton, Icon } from '../components/ui';
+import type { CardType } from '@contact/engine';
 import { ownedCount, type Owned, type OwnedMap } from '../lib/collection';
 import {
   SET_LABEL,
@@ -82,11 +83,20 @@ export function CardBrowser({
   owned,
   onSet,
   extra,
+  tileAction,
+  zones,
+  detailExtra,
 }: {
   cards: Card[];
   owned?: OwnedMap;
   onSet?: (number: string, next: Owned) => void;
   extra?: ReactNode;
+  /** Replaces the owned stepper under each tile (and adds a column in the table): e.g. "add to deck". */
+  tileAction?: (card: Card) => ReactNode;
+  /** Quick type presets shown under the toolbar, e.g. the deck zones. */
+  zones?: { label: string; types: CardType[] }[];
+  /** Extra content in the card detail view. */
+  detailExtra?: (card: Card) => ReactNode;
 }) {
   const [f, setF] = useState<Filters>(defaultFilters);
   const [view, setView] = useState<'grid' | 'table'>(
@@ -231,6 +241,23 @@ export function CardBrowser({
             {list.length.toLocaleString()} card{list.length === 1 ? '' : 's'}
           </span>
         </div>
+        {zones && (
+          <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label="Card zone">
+            {[{ label: 'All', types: [] as CardType[] }, ...zones].map((z) => {
+              const on = z.types.length === f.types.length && z.types.every((t) => f.types.includes(t));
+              return (
+                <button
+                  key={z.label}
+                  className={chip(on)}
+                  aria-pressed={on}
+                  onClick={() => set({ types: z.types })}
+                >
+                  {z.label}
+                </button>
+              );
+            })}
+          </div>
+        )}
         {panel && (
           <div className="mt-3 max-h-[50vh] space-y-3 overflow-y-auto pb-1 pr-1">
             <Toggle
@@ -334,10 +361,14 @@ export function CardBrowser({
                   )}
                 </div>
               </button>
-              {onSet && (
-                <div className="mt-1.5">
-                  <OwnedControl compact owned={owned?.get(c.number)} onChange={(o) => onSet(c.number, o)} />
-                </div>
+              {tileAction ? (
+                <div className="mt-1.5">{tileAction(c)}</div>
+              ) : (
+                onSet && (
+                  <div className="mt-1.5">
+                    <OwnedControl compact owned={owned?.get(c.number)} onChange={(o) => onSet(c.number, o)} />
+                  </div>
+                )
               )}
             </div>
           ))}
@@ -370,6 +401,7 @@ export function CardBrowser({
                   </th>
                 ))}
                 {owned && <th className="p-2">Owned</th>}
+                {tileAction && <th className="p-2">Deck</th>}
                 <th className="p-2">Text</th>
               </tr>
             </thead>
@@ -404,6 +436,11 @@ export function CardBrowser({
                       )}
                     </td>
                   )}
+                  {tileAction && (
+                    <td className="p-2" onClick={(e) => e.stopPropagation()}>
+                      {tileAction(c)}
+                    </td>
+                  )}
                   <td className="max-w-md truncate p-2 text-mute" title={c.text}>
                     {c.text}
                   </td>
@@ -421,6 +458,7 @@ export function CardBrowser({
           onStep={step}
           owned={owned?.get(list[open].number)}
           onSet={onSet && ((o) => onSet(list[open]!.number, o))}
+          extra={detailExtra?.(list[open])}
         />
       )}
     </div>

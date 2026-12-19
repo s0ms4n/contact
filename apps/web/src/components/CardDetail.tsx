@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { SET_LABEL, TYPE_LABEL, FOIL_NAME, foilTier, isShining, type Card } from '../lib/cards';
 import type { Owned } from '../lib/collection';
 import { CardArt } from './CardArt';
@@ -19,12 +19,14 @@ export function CardDetail({
   onStep,
   owned,
   onSet,
+  extra,
 }: {
   card: Card;
   onClose(): void;
   onStep(delta: number): void;
   owned?: Owned;
   onSet?: (next: Owned) => void;
+  extra?: ReactNode;
 }) {
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
@@ -82,6 +84,7 @@ export function CardDetail({
               <OwnedControl owned={owned} onChange={onSet} />
             </div>
           )}
+          {extra}
           {card.keywords.length > 0 && (
             <div className="flex flex-wrap gap-1.5">
               {card.keywords.map((k) => (

@@ -56,3 +56,13 @@ export async function freshUser(page: Page, prefix: string) {
   await register(page, name);
   return name;
 }
+
+export async function signOut(page: Page) {
+  await page
+    .locator('header')
+    .getByRole('button')
+    .filter({ hasText: /^[A-Za-z0-9_-]/ })
+    .last()
+    .click();
+  await page.getByRole('button', { name: 'Sign out' }).click();
+}

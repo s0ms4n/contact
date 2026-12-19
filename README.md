@@ -39,6 +39,14 @@ Other players can view it at `/collection/<username>` unless the owner sets it t
 API: `GET /api/collection`, `PUT /api/collection/:number`, `POST /api/collection/import`,
 `GET /api/users/:username/collection`, `GET`/`PUT /api/me/settings`.
 
+## Decks
+
+`/decks` lists your decks; `/decks/<id>` is the builder. A legal deck is 1 Main Character, 50 Main Deck cards (Characters,
+Events, Items), 15 Scenes and 4 Story cards (one title, stages I to IV), with at most 4 copies of a card (all printings of a
+card share the limit; Everyday Scenes are unlimited). The builder checks these live with the same `validateDeck` the server and
+game use, refuses a fifth copy, saves automatically, and reminds you of cards you don't own without blocking you. Decks can be
+copied out and pasted in as plain text (`4 BP01-C01 Twilight Sparkle`, with optional zone headings).
+
 ## Testing
 
 - `npm test` runs the engine, shared, server and web unit tests.

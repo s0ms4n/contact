@@ -1,12 +1,12 @@
 import { expect, test } from '@playwright/test';
-import { PASSWORD, register, watchErrors } from './helpers';
+import { PASSWORD, register, signOut, watchErrors } from './helpers';
 
 test.describe('accounts', () => {
   test('the first account is the admin; sign out, wrong password, sign in', async ({ page }) => {
     const errors = watchErrors(page);
     await register(page, 'first-admin');
     await expect(page.getByText('first-admin')).toBeVisible();
-    await page.getByRole('button', { name: 'Sign out' }).click();
+    await signOut(page);
     await expect(page.getByRole('link', { name: 'Sign in' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Collection' })).toHaveCount(0); // hidden when signed out
 
