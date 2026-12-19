@@ -33,6 +33,7 @@ Then open `http://localhost:3000` and register: the first account is the adminis
 - The simulator does not run card effects for you; you play them by hand, as at a real table. It checks the mechanical
   steps and warns about out-of-turn or unaffordable plays, with a manual override.
 - Rules come from the English Comprehensive Regulation; a few card interactions are left to the players by design.
+- The game table is laid out for tablets and desktops (about 1000 px wide or more). The rest of the app works on phones.
 - Card data is a community compilation under CC BY-SA 4.0 and may contain mistakes. Please report them.
 
 ## Tested with

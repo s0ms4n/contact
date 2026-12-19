@@ -63,11 +63,11 @@ function Nav() {
       <div className="mx-auto flex h-14 max-w-[1500px] items-center gap-2 px-3 sm:gap-4 sm:px-4">
         <Link
           to="/"
-          className="bg-gradient-to-r from-accent to-accent2 bg-clip-text text-lg font-extrabold text-transparent sm:text-xl"
+          className="shrink-0 bg-gradient-to-r from-accent to-accent2 bg-clip-text text-lg font-extrabold text-transparent sm:text-xl"
         >
           Contact
         </Link>
-        <nav className="flex gap-0.5 sm:gap-1">
+        <nav className="flex min-w-0 gap-0.5 overflow-x-auto [scrollbar-width:none] sm:gap-1">
           <NavLink to="/cards" className={link}>
             Cards
           </NavLink>
@@ -93,7 +93,7 @@ function Nav() {
             </NavLink>
           )}
         </nav>
-        <div className="ml-auto flex items-center gap-2 sm:gap-3">
+        <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
           <ArtProgress />
           <Popover
             label={

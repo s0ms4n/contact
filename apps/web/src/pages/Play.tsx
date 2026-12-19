@@ -66,7 +66,7 @@ function NoTable() {
   const [code, setCode] = useState('');
   const clean = code.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
   return (
-    <div className="grid gap-4 md:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2">
       <section className="flex flex-col rounded-2xl border border-line bg-surface/85 p-6 backdrop-blur">
         <h2 className="text-lg font-bold">Host a game</h2>
         <p className="mt-1 flex-1 text-sm text-mute">
