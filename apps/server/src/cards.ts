@@ -11,6 +11,7 @@ export async function upsertCards(db: Db, list: ParsedCard[]): Promise<number> {
   for (let i = 0; i < list.length; i += 200) {
     const rows = list.slice(i, i + 200).map((c) => ({
       number: c.number,
+      copyKey: c.copyKey ?? c.number,
       name: c.name,
       type: c.type,
       set: c.set,
@@ -23,6 +24,10 @@ export async function upsertCards(db: Db, list: ParsedCard[]): Promise<number> {
       stage: c.stage ?? null,
       storyTitle: c.storyTitle ?? null,
       artPath: c.artPath ?? null,
+      artSource: c.artSource ?? null,
+      status: c.status ?? null,
+      variant: c.variant ?? null,
+      errata: c.errata ?? null,
       effects: c.effects ?? null,
     }));
     await db
@@ -31,6 +36,7 @@ export async function upsertCards(db: Db, list: ParsedCard[]): Promise<number> {
       .onConflictDoUpdate({
         target: cards.number,
         set: {
+          copyKey: sql`excluded.copy_key`,
           name: sql`excluded.name`,
           type: sql`excluded.type`,
           set: sql`excluded.set`,
@@ -43,6 +49,10 @@ export async function upsertCards(db: Db, list: ParsedCard[]): Promise<number> {
           stage: sql`excluded.stage`,
           storyTitle: sql`excluded.story_title`,
           artPath: sql`coalesce(excluded.art_path, ${cards.artPath})`,
+          artSource: sql`excluded.art_source`,
+          status: sql`excluded.status`,
+          variant: sql`excluded.variant`,
+          errata: sql`excluded.errata`,
           effects: sql`excluded.effects`,
         },
       });

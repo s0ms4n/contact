@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import type { CardDef } from '@contact/engine';
 
-export const cardTypes = ['character', 'event', 'item', 'scene', 'main_character', 'story'] as const;
+export const cardTypes = ['character', 'event', 'item', 'scene', 'main_character', 'story', 'token'] as const;
 
 const effectSchema = z.object({
   trigger: z.enum(['appear', 'farewell', 'preplan', 'passive', 'activated', 'static', 'inspire', 'story']),
@@ -12,6 +12,7 @@ const effectSchema = z.object({
 /** One card in a data file (data/cards/*.json) or an admin import. */
 export const cardSchema = z.object({
   number: z.string().min(1).max(40),
+  copyKey: z.string().max(40).optional(),
   name: z.string().min(1).max(200),
   type: z.enum(cardTypes),
   set: z.string().min(1).max(40),
@@ -24,6 +25,10 @@ export const cardSchema = z.object({
   stage: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]).optional(),
   storyTitle: z.string().max(200).optional(),
   artPath: z.string().max(300).optional(),
+  artSource: z.string().url().max(500).optional(),
+  status: z.enum(['released', 'upcoming', 'chinese-exclusive']).optional(),
+  variant: z.string().max(40).optional(),
+  errata: z.string().max(1000).optional(),
   effects: z.array(effectSchema).optional(),
 });
 

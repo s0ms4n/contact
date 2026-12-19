@@ -37,14 +37,19 @@ export function validateDeck(deck: DeckList, cards: ReadonlyMap<string, CardDef>
   typeCheck(deck.story, ['story'], 'story deck');
   if (deck.mainCharacter) typeCheck([deck.mainCharacter], ['main_character'], 'main character slot');
 
-  // 102.1.0 / 102.1.1: max 4 per card number; 102.1.2: Everyday scenes are unlimited.
+  // 102.1.0 / 102.1.1: max 4 per card (variants share a copyKey); 102.1.2: Everyday scenes are unlimited.
   for (const list of [deck.main, deck.scene, deck.story]) {
-    const counts = new Map<string, number>();
-    for (const n of list) counts.set(n, (counts.get(n) ?? 0) + 1);
-    for (const [n, k] of counts) {
+    const counts = new Map<string, { k: number; c?: CardDef }>();
+    for (const n of list) {
       const c = cards.get(n);
+      const key = c?.copyKey ?? n;
+      const e = counts.get(key) ?? { k: 0, c };
+      e.k++;
+      counts.set(key, e);
+    }
+    for (const [key, { k, c }] of counts) {
       if (c?.everyday) continue;
-      if (k > MAX_COPIES) bad('too-many-copies', `${c?.name ?? n}: ${k} copies (max ${MAX_COPIES}).`);
+      if (k > MAX_COPIES) bad('too-many-copies', `${c?.name ?? key}: ${k} copies (max ${MAX_COPIES}).`);
     }
   }
 

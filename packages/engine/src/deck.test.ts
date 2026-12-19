@@ -78,3 +78,25 @@ describe('validateDeck (rule 102)', () => {
     expect(codes(deck, cards)).toContain('story-stages');
   });
 });
+
+describe('variants (102.1.1)', () => {
+  it('counts art/Shining variants together toward the 4-copy limit', () => {
+    const { cards, deck } = fixture();
+    cards.set(
+      'C0-ART',
+      card('C0-ART', 'character', { copyKey: 'C0', variant: 'art', cost: 1, inspiration: 2 }),
+    );
+    cards.set('C0', card('C0', 'character', { copyKey: 'C0', cost: 1, inspiration: 2 }));
+    // 2 plain + 3 variants of the same card = 5 copies
+    const main = [
+      ...deck.main.filter((n) => n !== 'C0').slice(0, 45),
+      'C0',
+      'C0',
+      'C0-ART',
+      'C0-ART',
+      'C0-ART',
+    ];
+    expect(main).toHaveLength(50);
+    expect(codes({ ...deck, main }, cards)).toContain('too-many-copies');
+  });
+});

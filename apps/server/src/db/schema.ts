@@ -37,6 +37,7 @@ export const cards = pgTable(
   'cards',
   {
     number: text('number').primaryKey(),
+    copyKey: text('copy_key').notNull(),
     name: text('name').notNull(),
     type: text('type').notNull(),
     set: text('set').notNull(),
@@ -49,6 +50,10 @@ export const cards = pgTable(
     stage: integer('stage'),
     storyTitle: text('story_title'),
     artPath: text('art_path'),
+    artSource: text('art_source'),
+    status: text('status'),
+    variant: text('variant'),
+    errata: text('errata'),
     effects: jsonb('effects').$type<unknown[]>(),
   },
   (t) => [index('cards_set_idx').on(t.set), index('cards_type_idx').on(t.type)],

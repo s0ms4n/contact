@@ -1,15 +1,17 @@
 // Core data types for the MLP TCG rules engine. Pure data, no I/O.
 // Rule numbers in comments refer to docs/RULES-DIGEST.md (and the official PDF).
 
-export type CardType = 'character' | 'event' | 'item' | 'scene' | 'main_character' | 'story';
+export type CardType = 'character' | 'event' | 'item' | 'scene' | 'main_character' | 'story' | 'token';
 
 export type Trigger =
   'appear' | 'farewell' | 'preplan' | 'passive' | 'activated' | 'static' | 'inspire' | 'story';
 
 /** Static card definition, as imported by the admin importer. */
 export interface CardDef {
-  /** Unique card number; the identity used for the 4-copy limit (102.1.1). */
+  /** Unique printing number, e.g. BP01-CR01. Art/Shining variants have their own number. */
   number: string;
+  /** Identity for the 4-copy limit: all variants of a card share it (102.1.1). Defaults to `number`. */
+  copyKey?: string;
   name: string;
   type: CardType;
   set: string;
@@ -26,6 +28,12 @@ export interface CardDef {
   stage?: 1 | 2 | 3 | 4;
   storyTitle?: string;
   artPath?: string;
+  /** Where the image can be fetched from (cached by the server at runtime, never bundled). */
+  artSource?: string;
+  status?: 'released' | 'upcoming' | 'chinese-exclusive';
+  /** Set when this printing is a variant, e.g. 'art'. */
+  variant?: string;
+  errata?: string;
   /** Effects the engine can execute; missing means "manual" resolution. */
   effects?: EffectDef[];
 }

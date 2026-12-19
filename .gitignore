@@ -6,3 +6,4 @@ dist/
 *.log
 /apps/server/data/
 /data/pglite/
+.cache/
