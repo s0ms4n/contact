@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- A **Rules** link in the top bar and the table help opens PonyRec's ruleset (https://ponyrec.net/rules) in a new tab.
+
 ## 1.0.2
 
 - Card tiles show each card's rarity. Choosing the Rarity sort starts with the rarest first, and tokens and promos sort below Common.

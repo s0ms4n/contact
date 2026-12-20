@@ -79,3 +79,11 @@ test.describe('card size setting', () => {
     await signOut(page);
   });
 });
+
+test('the nav links to the PonyRec rules in a new tab', async ({ page }) => {
+  await page.goto('/cards');
+  const rules = page.getByRole('link', { name: /^Rules/ });
+  await expect(rules).toHaveAttribute('href', 'https://ponyrec.net/rules');
+  await expect(rules).toHaveAttribute('target', '_blank');
+  await expect(rules).toHaveAttribute('rel', /noopener/);
+});

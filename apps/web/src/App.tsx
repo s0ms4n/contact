@@ -53,6 +53,9 @@ function ArtProgress() {
   );
 }
 
+/** PonyRec's written rules of the game. */
+const RULES_URL = 'https://ponyrec.net/rules';
+
 function Nav() {
   const { user, logout } = useAuth();
   const { holo, background, set } = useSettings();
@@ -98,6 +101,15 @@ function Nav() {
               )}
             </NavLink>
           )}
+          <a
+            href={RULES_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={link({ isActive: false })}
+            title="The rules of the game, on PonyRec (opens in a new tab)"
+          >
+            Rules ↗
+          </a>
         </nav>
         <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
           <ArtProgress />
