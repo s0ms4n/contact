@@ -256,7 +256,11 @@ function TableSounds({ view }: { view: GameView }) {
         else if (e.t === 'window' && e.text === 'open' && e.p === view.viewer) sound.yourTurn();
         else if (e.t === 'promote' && (e.n ?? 0) < 4) sound.promote(e.n ?? 1);
         else if (e.t === 'over')
-          (e.data?.winner === view.viewer ? sound.win : e.data?.winner === 'draw' ? sound.tick : sound.lose)();
+          (e.data?.winner === view.viewer
+            ? sound.win
+            : e.data?.winner === 'draw'
+              ? sound.tick
+              : sound.lose)();
         else if (e.t === 'roll' && !(e.data as { coin?: boolean } | undefined)?.coin) sound.roll();
         else if (e.t === 'move' && e.from === 'deck' && e.to === 'hand' && e.p === view.viewer) sound.tick();
       }
@@ -556,7 +560,12 @@ export function TablePage() {
     };
     // holding C turns hovering a card into adding and removing counters
     const count = (on: boolean) => (e: KeyboardEvent) => {
-      if ((e.key === 'c' || e.key === 'C') && !e.ctrlKey && !e.metaKey && !(e.target as HTMLElement).closest('input, textarea, select'))
+      if (
+        (e.key === 'c' || e.key === 'C') &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        !(e.target as HTMLElement).closest('input, textarea, select')
+      )
         useTableUi.getState().setCounting(on);
     };
     const down = count(true);

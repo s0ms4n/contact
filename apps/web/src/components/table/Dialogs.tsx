@@ -264,8 +264,8 @@ function DiscardDialog({
   return (
     <Modal title="Discard down to your hand limit" onClose={onClose} wide>
       <p className="mb-3 text-sm text-mute" data-testid="discard-text">
-        You have {hand.length} cards and the limit is {defaultRulings.handLimit}. Choose {excess} to discard to
-        Retirement ({chosen.length} of {excess} chosen).
+        You have {hand.length} cards and the limit is {defaultRulings.handLimit}. Choose {excess} to discard
+        to Retirement ({chosen.length} of {excess} chosen).
       </p>
       <ul className="flex flex-wrap justify-center gap-3">
         {hand.map((id) => {

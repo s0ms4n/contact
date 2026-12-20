@@ -278,11 +278,7 @@ function Support({ view, defs, p, seat }: P & { p: PlayerView; seat: Seat }) {
   return (
     <div className={`flex items-end justify-center gap-4 ${mine ? '' : 'flex-row-reverse'}`}>
       <StoryTrack view={view} defs={defs} p={p} seat={seat} />
-      <Area
-        label="Scenes"
-        className="min-w-0 flex-1"
-        testid={mine ? 'my-scenes-area' : 'opp-scenes-area'}
-      >
+      <Area label="Scenes" className="min-w-0 flex-1" testid={mine ? 'my-scenes-area' : 'opp-scenes-area'}>
         <div
           className="flex items-end"
           style={{ minHeight: cw(0.72 * 1.4) }}
@@ -295,9 +291,7 @@ function Support({ view, defs, p, seat }: P & { p: PlayerView; seat: Seat }) {
               className="shrink-0"
               style={{
                 // overlap just as much as the room needs: each Scene is fully visible when there is space
-                marginLeft: i
-                  ? `min(${cw(0.08)}, calc((100% - ${cw(0.72 * n)}) / ${n - 1}))`
-                  : 0,
+                marginLeft: i ? `min(${cw(0.08)}, calc((100% - ${cw(0.72 * n)}) / ${n - 1}))` : 0,
               }}
             >
               <GameCard view={view} defs={defs} id={id} scale={0.72} />
@@ -498,17 +492,22 @@ function ContactWindow({ view }: { view: GameView }) {
         <>
           <div className="font-semibold text-accent2">Contact has begun</div>
           <p className="mt-1 text-sm text-mute">
-            Your opponent is choosing whether to flip Scenes to add Inspiration. You can settle the lanes once they
-            are ready.
+            Your opponent is choosing whether to flip Scenes to add Inspiration. You can settle the lanes once
+            they are ready.
           </p>
         </>
       ) : (
         <>
           <div className="font-semibold text-accent2">Your opponent has started Contact</div>
           <p className="mt-1 text-sm text-mute">
-            Flip your Scenes (click a Scene, then Boost) to add Inspiration. When you are done, tell them to go ahead.
+            Flip your Scenes (click a Scene, then Boost) to add Inspiration. When you are done, tell them to
+            go ahead.
           </p>
-          <button className={`${btnPrimary} mt-3 !px-5 !py-2 text-sm`} data-testid="contact-ready" onClick={() => void act({ type: 'ready_contact' })}>
+          <button
+            className={`${btnPrimary} mt-3 !px-5 !py-2 text-sm`}
+            data-testid="contact-ready"
+            onClick={() => void act({ type: 'ready_contact' })}
+          >
             Ready: settle Contact
           </button>
         </>

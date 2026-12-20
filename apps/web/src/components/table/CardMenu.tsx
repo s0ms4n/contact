@@ -66,7 +66,11 @@ export function CardMenu({ view, defs }: { view: GameView; defs: Defs }) {
           out.push({
             label: shown ? 'Stop showing to your opponent' : 'Show to your opponent',
             run: () =>
-              void act(shown ? { type: 'reveal_hand', cards: [id], hide: true } : { type: 'reveal_hand', cards: [id] }),
+              void act(
+                shown
+                  ? { type: 'reveal_hand', cards: [id], hide: true }
+                  : { type: 'reveal_hand', cards: [id] },
+              ),
           });
         }
         out.push({ heading: true, label: 'Move' });
