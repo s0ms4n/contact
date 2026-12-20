@@ -52,6 +52,7 @@ and is re-sent on every change, including connection changes.
   `ready_contact` to close it (`not-opponent`, `no-window` otherwise). Events `window` (`text` open/closed).
 - Showing cards: `reveal_hand {cards?, hide?}` adds hand cards to `view.shown` (all of the hand when no `cards`); shown
   cards appear by id in the opponent's `hand`. A card leaves `shown` when it leaves the hand.
+- Markers: `marker {card, key, delta}`; the `inspiration` marker adds to the card's Inspiration (it may be negative, -99 to 99), other keys are plain counters (0 to 99).
 - Undo: a request that would only undo the requester's own last action is applied at once (`undo.done` and a snapshot);
   otherwise `undo.pending` goes to the opponent as before.
 - Phases of the engine: `setup` (everyone must `choose_first`, then `keep` or `mulligan`), `playing`, `over` (`winner`, `reason`).

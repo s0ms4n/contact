@@ -55,7 +55,7 @@ function Badges({ view, id, defs }: { view: GameView; id: string; defs: Defs }) 
   const modded = insp !== undefined && insp !== d.inspiration;
   const costNow = costOf(d, c);
   const costMod = costNow !== undefined && costNow !== d.cost;
-  const markers = Object.entries(c.markers).filter(([, n]) => n);
+  const markers = Object.entries(c.markers).filter(([k, n]) => n && k !== 'inspiration'); // Inspiration shows in its own badge
   if (!modded && !costMod && !markers.length) return null;
   return (
     <div className="pointer-events-none absolute inset-x-0 bottom-[3%] z-10 flex flex-wrap justify-center gap-[3%] px-[3%]">
@@ -131,8 +131,8 @@ export const GameCard = memo(function GameCard({
   useTurnOver(face, !!faceDown);
   // holding C while the pointer is over a card turns clicks into counters
   const counting = useTableUi((s) => s.counting && s.hovered === id) && mine && !hidden;
-  const counters = c?.markers.counter ?? 0;
-  const bump = (delta: number) => void act({ type: 'marker', card: id, key: 'counter', delta });
+  const counters = c?.markers.inspiration ?? 0;
+  const bump = (delta: number) => void act({ type: 'marker', card: id, key: 'inspiration', delta });
 
   const onClick = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -227,7 +227,7 @@ export const GameCard = memo(function GameCard({
             data-testid="counter-controls"
           >
             <button
-              aria-label="Remove a counter"
+              aria-label="Remove 1 Inspiration"
               className="grid aspect-square w-[26%] place-items-center rounded-full bg-pink font-bold text-bg shadow-lg"
               style={{ fontSize: 'calc(var(--cw) * 0.2)' }}
               onClick={(e) => (e.stopPropagation(), bump(-1))}
@@ -238,10 +238,11 @@ export const GameCard = memo(function GameCard({
               className="grid min-w-[22%] place-items-center rounded-full bg-bg/90 px-2 py-0.5 font-bold ring-1 ring-line"
               style={{ fontSize: 'calc(var(--cw) * 0.18)' }}
             >
-              ● {counters}
+              {counters > 0 ? '+' : ''}
+              {counters} Insp
             </span>
             <button
-              aria-label="Add a counter"
+              aria-label="Add 1 Inspiration"
               className="grid aspect-square w-[26%] place-items-center rounded-full bg-accent2 font-bold text-bg shadow-lg"
               style={{ fontSize: 'calc(var(--cw) * 0.2)' }}
               onClick={(e) => (e.stopPropagation(), bump(1))}

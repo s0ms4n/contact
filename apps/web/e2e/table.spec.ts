@@ -217,6 +217,9 @@ test.describe('game table', () => {
     const g = await startAndKeep(browser);
     await g.first.page.getByRole('button', { name: 'Concede' }).click();
     await g.first.page.getByRole('button', { name: 'Yes' }).click();
+    // the conceding player stays at the table and sees the result
+    await expect(g.first.page.getByTestId('over')).toContainText('wins');
+    await expect(g.first.page).toHaveURL(/\/table/);
     await expect(g.second.page.getByTestId('over')).toContainText('You win!');
     await g.second.page.getByRole('button', { name: 'Rematch' }).click();
     for (const p of [g.host.page, g.guest.page]) await expect(p).toHaveURL(/\/play$/);

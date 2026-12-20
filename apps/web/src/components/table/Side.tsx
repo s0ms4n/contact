@@ -106,25 +106,42 @@ function TargetThumb({ view, defs, id }: { view: GameView; defs: Defs; id: strin
 /** A large view of whichever visible card the pointer is over, so the text can always be read. */
 export function Preview({ view, defs }: { view: GameView; defs: Defs }) {
   const id = useTableUi((s) => s.hovered);
+  // a window over the table (browsing Retirement, say): the preview goes above it, out at the edge of the screen
+  const dialog = useTableUi((s) => !!s.dialog);
   const [left, setLeft] = useState(false);
   useEffect(() => {
     if (!id) return;
     const el = document.querySelector(`[data-cid="${CSS.escape(id)}"]`)?.getBoundingClientRect();
-    if (el) setLeft(el.left + el.width / 2 > (innerWidth - 300) / 2);
-  }, [id]);
+    if (el) setLeft(el.left + el.width / 2 > (dialog ? innerWidth : innerWidth - 300) / 2);
+  }, [id, dialog]);
   const d = defOf(defs, view, id);
   if (!id || !d) return null;
   // A Story card lies on its side, so it is drawn as wide as the others are tall: the same size on screen.
   const wide = isLandscape(d);
   return (
     <div
-      className={`pointer-events-none fixed top-[7.5rem] z-30 ${left ? 'left-4' : 'right-[300px] mr-4'}`}
+      className={`pointer-events-none fixed top-[5.5rem] ${dialog ? 'z-[70]' : 'z-30'} ${left ? 'left-4' : dialog ? 'right-4' : 'right-[300px] mr-4'}`}
       style={{ width: wide ? 'min(420px, 38vw)' : 300 }}
       data-testid="preview"
       aria-hidden
     >
       <div className="pop-in rounded-2xl p-1.5 shadow-2xl ring-1 ring-white/10">
         <CardArt card={d} size="full" />
+      </div>
+      {/* the card's text, big enough to read without squinting at the art */}
+      <div
+        className="mt-2 rounded-xl border border-line bg-surface/95 px-3.5 py-2.5 shadow-2xl backdrop-blur"
+        data-testid="preview-text"
+      >
+        <div className="flex items-baseline justify-between gap-2">
+          <span className="font-semibold">{d.name}</span>
+          <span className="shrink-0 text-xs capitalize text-mute">{d.type.replace('_', ' ')}</span>
+        </div>
+        {d.text ? (
+          <p className="mt-1 whitespace-pre-line text-[15px] leading-snug text-ink/90">{d.text}</p>
+        ) : (
+          <p className="mt-1 text-sm text-mute">No card text.</p>
+        )}
       </div>
     </div>
   );

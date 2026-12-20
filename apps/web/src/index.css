@@ -325,9 +325,8 @@ body {
     linear-gradient(160deg, #2a1a63, #121a38);
 }
 .table-felt {
-  background:
-    radial-gradient(ellipse at 50% 0%, rgb(139 92 246 / 0.1), transparent 60%),
-    radial-gradient(ellipse at 50% 100%, rgb(94 234 212 / 0.07), transparent 60%);
+  /* a solid dark purple with a slight gradation, in keeping with the rest of the site */
+  background: linear-gradient(180deg, #17112c 0%, #110d22 55%, #0d0a1b 100%);
 }
 @keyframes fx-ping {
   0% {

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useLocation } from 'react-router';
 import { useSettings } from '../lib/store';
 
 /** Cheap smooth "noise": layered sines. Good enough for a drifting flow field and has no dependencies. */
@@ -7,7 +8,8 @@ const field = (x: number, y: number, t: number) =>
 
 /** Animated flow-field background. Pauses when the tab is hidden; off with the setting or reduced motion. */
 export function FlowField() {
-  const on = useSettings((s) => s.background);
+  // the table has its own plain background; the moving one would only distract there
+  const on = useSettings((s) => s.background) && useLocation().pathname !== '/table';
   const canvas = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {

@@ -474,10 +474,15 @@ function TopBar({ view, names }: { view: GameView; names: [string, string] }) {
         </button>
         {leaving ? (
           <>
-            <span className="text-sm text-mute">{playing ? 'Concede and leave?' : 'Leave?'}</span>
+            <span className="text-sm text-mute">{playing ? 'Concede the game?' : 'Leave?'}</span>
             <button
               className="rounded-lg bg-pink px-3 py-1.5 text-sm font-semibold text-bg"
-              onClick={() => send({ t: 'table.leave' })}
+              onClick={() => {
+                // conceding forfeits the game and stays at the table, where the result and Rematch are shown
+                setLeaving(false);
+                if (playing) void act({ type: 'concede' });
+                else send({ t: 'table.leave' });
+              }}
             >
               Yes
             </button>

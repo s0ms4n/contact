@@ -484,7 +484,7 @@ function ContactWindow({ view }: { view: GameView }) {
   const active = view.turn.active === view.viewer;
   return (
     <div
-      className="pop-in absolute left-1/2 top-[38%] z-40 w-[min(30rem,90%)] -translate-x-1/2 rounded-2xl border border-accent/50 bg-surface/95 p-4 text-center shadow-2xl backdrop-blur"
+      className="pop-in absolute right-3 top-1/2 z-40 w-[min(17rem,28%)] -translate-y-1/2 rounded-2xl border border-accent/50 bg-surface/95 p-4 text-center shadow-2xl backdrop-blur"
       role="status"
       data-testid="contact-window"
     >

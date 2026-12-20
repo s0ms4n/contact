@@ -185,9 +185,13 @@ function leaveAdventure(w: W, id: CardId) {
 
 // ---------------------------------------------------------------- turn flow
 
+/** The marker whose count is added to a card's Inspiration. */
+export const INSPIRATION_MARKER = 'inspiration';
 const baseInspiration = (w: W, id: CardId) => def(w, id).inspiration ?? 0;
 const totalInspiration = (w: W, id: CardId) =>
-  baseInspiration(w, id) + card(w, id).mods.reduce((n, m) => n + (m.inspiration ?? 0), 0);
+  baseInspiration(w, id) +
+  card(w, id).mods.reduce((n, m) => n + (m.inspiration ?? 0), 0) +
+  (card(w, id).markers[INSPIRATION_MARKER] ?? 0);
 const costOf = (w: W, id: CardId) =>
   (def(w, id).cost ?? 0) + card(w, id).mods.reduce((n, m) => n + (m.cost ?? 0), 0);
 
@@ -593,10 +597,13 @@ function run(w: W, actor: PlayerId, a: Action) {
     }
     case 'marker': {
       const c = card(w, a.card);
-      const v = Math.max(0, (c.markers[a.key] ?? 0) + a.delta);
-      if (v === 0) delete c.markers[a.key];
-      else c.markers[a.key] = v;
-      emit(w, { t: 'marker', p: actor, card: a.card, text: a.key, n: v });
+      // Inspiration counters (the C key at the table) can go below zero; plain counters stop at none
+      const v = (c.markers[a.key] ?? 0) + a.delta;
+      const low = a.key === INSPIRATION_MARKER ? -99 : 0;
+      const kept = Math.min(99, Math.max(low, v));
+      if (kept === 0) delete c.markers[a.key];
+      else c.markers[a.key] = kept;
+      emit(w, { t: 'marker', p: actor, card: a.card, text: a.key, n: kept });
       return;
     }
 

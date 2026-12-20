@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { advanceTo, cardEl, doAction, menuItem, startAndKeep } from './helpers';
+import { advanceTo, cardEl, doAction, ensureInHand, menuItem, startAndKeep } from './helpers';
 
 /** What the table's own copy of the game says about the viewer (and the opponent). */
 const mine = (p: Page) =>
@@ -92,24 +92,69 @@ test.describe('simulator: the v1.1 table', () => {
     await g.close();
   });
 
-  test('holding C while hovering a card adds and removes counters', async ({ browser }) => {
+  test('holding C while hovering a character adds and removes Inspiration', async ({ browser }) => {
     const g = await startAndKeep(browser);
     const a = g.first.page;
-    const mc = (await mine(a)).mc;
-    await cardEl(a, mc).hover();
+    const ch = await ensureInHand(a, 'character');
+    expect(await doAction(a, { type: 'play', card: ch, slot: 0, force: true })).toBe('ok');
+    await a.waitForTimeout(700); // let the card finish gliding into its slot before pointing at it
+    const lane = a.getByTestId('lane-0');
+    const printed = Number((await lane.innerText()).split('vs')[0]!.trim().replace('–', '0'));
+    await cardEl(a, ch).hover();
     await a.keyboard.down('c');
     const controls = a.getByTestId('counter-controls');
     await expect(controls).toBeVisible();
-    await controls.getByRole('button', { name: 'Add a counter' }).click();
-    await controls.getByRole('button', { name: 'Add a counter' }).click();
-    await expect(controls).toContainText('● 2');
-    await controls.getByRole('button', { name: 'Remove a counter' }).click();
-    await expect(controls).toContainText('● 1');
+    await controls.getByRole('button', { name: 'Add 1 Inspiration' }).click();
+    await controls.getByRole('button', { name: 'Add 1 Inspiration' }).click();
+    await expect(controls).toContainText('+2 Insp');
+    await controls.getByRole('button', { name: 'Remove 1 Inspiration' }).click();
+    await expect(controls).toContainText('+1 Insp');
     await a.keyboard.up('c');
     await expect(controls).toHaveCount(0);
-    await expect(cardEl(a, mc)).toContainText('● 1');
-    // the opponent sees it on the card
-    await expect(g.second.page.locator(`[data-cid="${mc}"]`).first()).toContainText('● 1');
+    // it counts: the lane shows the new total, to both players
+    await expect(lane).toContainText(`${printed + 1} vs`);
+    await expect(g.second.page.getByTestId('lane-0')).toContainText(`vs ${printed + 1}`);
+    await g.close();
+  });
+
+  test('hovering shows the card text in a bubble, above windows such as Retirement', async ({ browser }) => {
+    const g = await startAndKeep(browser);
+    const a = g.first.page;
+    const { hand } = await mine(a);
+    await cardEl(a, hand[0]!).hover();
+    await expect(a.getByTestId('preview-text')).not.toBeEmpty();
+    await a.mouse.move(5, 400);
+    // retire two cards, browse Retirement, and hover one: the preview is above the window, not hidden by it
+    await doAction(a, { type: 'move', card: hand[0]!, to: { zone: 'retirement' } });
+    await a
+      .getByRole('button', { name: /^Retired: / })
+      .last()
+      .click();
+    await a.getByRole('menuitem', { name: 'Browse Retirement' }).click();
+    const dialog = a.getByRole('dialog');
+    await dialog.locator(`[data-cid="${hand[0]}"]`).first().hover();
+    const preview = a.getByTestId('preview');
+    await expect(preview).toBeVisible();
+    // above the window's layer (z 50), so the card can be read in full
+    expect(await preview.evaluate((el) => parseInt(getComputedStyle(el).zIndex))).toBeGreaterThan(50);
+    await g.close();
+  });
+
+  test('the table has no moving background, and the Contact prompt stays clear of the lanes', async ({
+    browser,
+  }) => {
+    const g = await startAndKeep(browser);
+    const a = g.first.page;
+    const b = g.second.page;
+    await expect(a.locator('canvas')).toHaveCount(0);
+    await advanceTo(g, 'first', 3);
+    await a.getByRole('button', { name: /Go to Contact/ }).click();
+    const prompt = (await b.getByTestId('contact-window').boundingBox())!;
+    for (const lane of [0, 1, 2]) {
+      const l = (await b.getByTestId(`lane-${lane}`).boundingBox())!;
+      const overlaps = prompt.x < l.x + l.width && prompt.x + prompt.width > l.x;
+      expect(overlaps, `the prompt must not cover lane ${lane + 1}`).toBe(false);
+    }
     await g.close();
   });
 
@@ -160,9 +205,9 @@ test.describe('simulator: the v1.1 table', () => {
     const a = g.first.page;
     const { stories, hand } = await mine(a);
     await cardEl(a, hand[0]!).hover();
-    const portrait = (await a.getByTestId('preview').boundingBox())!;
+    const portrait = (await a.getByTestId('preview').locator('> div').first().boundingBox())!;
     await cardEl(a, stories[1]!).hover();
-    const story = (await a.getByTestId('preview').boundingBox())!;
+    const story = (await a.getByTestId('preview').locator('> div').first().boundingBox())!;
     expect(story.width).toBeGreaterThan(portrait.height * 0.85);
     await a.mouse.move(5, 400);
     await cardEl(a, stories[1]!).click();

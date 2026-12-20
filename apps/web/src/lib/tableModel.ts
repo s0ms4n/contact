@@ -28,7 +28,11 @@ export const defOf = (defs: Defs, view: GameView, id: string | null | undefined)
 /** Printed Inspiration plus every modifier the players have added (what the table should show). */
 export function inspirationOf(def: Card | undefined, c: CardState | undefined): number | undefined {
   if (def?.inspiration === undefined) return undefined;
-  return def.inspiration + (c?.mods.reduce((n, m) => n + (m.inspiration ?? 0), 0) ?? 0);
+  return (
+    def.inspiration +
+    (c?.mods.reduce((n, m) => n + (m.inspiration ?? 0), 0) ?? 0) +
+    (c?.markers.inspiration ?? 0)
+  );
 }
 export function costOf(def: Card | undefined, c: CardState | undefined): number | undefined {
   if (def?.cost === undefined) return undefined;
@@ -160,7 +164,9 @@ export function describeEvent(e: GameEvent, c: LogCtx): string | null {
       return `${who} gave ${nm(e.card)} ${parts.join(', ') || 'a note'}${d.label ? ` (${d.label})` : ''}`;
     }
     case 'marker':
-      return `${who} set ${e.text} to ${e.n} on ${nm(e.card)}`;
+      return e.text === 'inspiration'
+        ? `${who} set the Inspiration counters on ${nm(e.card)} to ${(e.n ?? 0) > 0 ? '+' : ''}${e.n ?? 0}`
+        : `${who} set ${e.text} to ${e.n} on ${nm(e.card)}`;
     case 'attach':
       return d.token
         ? `${who} added a token to ${nm(d.to as string)}`

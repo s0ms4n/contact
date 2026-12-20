@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.1
+
+- The table has a plain dark purple background with a slight gradient; the moving background is not drawn there.
+- The Contact prompt (the opponent's chance to flip Scenes) sits at the side of the table, so it no longer covers the
+  Inspiration of the characters in the lanes.
+- Hovering a card while browsing Retirement shows the full preview above the window.
+- Hover previews have a text bubble under the card with its name, type and text, in a larger type size.
+- Holding **C** over a character adds or removes **Inspiration** (shown in the lane totals and on the card, and it can go
+  below zero) instead of a plain counter. The card menu's plain counters are unchanged.
+- **Concede** forfeits the game and keeps you at the table, with the result and Rematch, instead of leaving at once.
+
 ## 1.1.0: simulator update
 
 - **Opening roll.** The first thing at the table is a D20 for each player; the higher roller chooses who goes first.

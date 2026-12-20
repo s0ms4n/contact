@@ -351,6 +351,25 @@ describe('showing cards from your hand', () => {
   });
 });
 
+describe('Inspiration counters', () => {
+  it('add to (or take from) a card Inspiration in Contact, can go negative, and go when the card leaves', () => {
+    const { ctx, state, go } = contactReady([{ mine: [0, 'C0'], theirs: [0, 'C0'] }]);
+    const [m, t] = [inLane(state, 0, 0), inLane(state, 1, 0)];
+    let s = go(state, 0, { type: 'marker', card: m, key: 'inspiration', delta: 2 });
+    s = go(s, 1, { type: 'marker', card: t, key: 'inspiration', delta: -1 });
+    expect(s.cards[m]!.markers.inspiration).toBe(2);
+    const r = apply(ctx, s, 0, { type: 'resolve_lane', lane: 0 });
+    expect(r.events.find((e) => e.t === 'contact')?.data).toMatchObject({ totals: [4, 1], loser: 'theirs' });
+    const back = go(s, 0, { type: 'marker', card: m, key: 'inspiration', delta: -2 });
+    expect(back.cards[m]!.markers.inspiration).toBeUndefined();
+    // plain counters still stop at nothing
+    const plain = go(state, 0, { type: 'marker', card: m, key: 'counter', delta: -3 });
+    expect(plain.cards[m]!.markers.counter).toBeUndefined();
+    const gone = go(s, 0, { type: 'move', card: m, to: { zone: 'hand' } });
+    expect(gone.cards[m]!.markers.inspiration).toBeUndefined();
+  });
+});
+
 describe('Contact', () => {
   it('higher Inspiration wins and the loser retires', () => {
     const { ctx, state, go } = contactReady([{ mine: [0, 'BIG'], theirs: [0, 'C0'] }]);
