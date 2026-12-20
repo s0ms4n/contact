@@ -5,7 +5,7 @@ import { CardArt } from '../components/CardArt';
 import { CardDetail } from '../components/CardDetail';
 import { StorySection } from '../components/Story';
 import { Icon, Modal, btnGhost, btnPrimary, GridSkeleton } from '../components/ui';
-import { loadCards, type Card } from '../lib/cards';
+import { isLandscape, loadCards, type Card } from '../lib/cards';
 import { useCollection } from '../lib/collectionStore';
 import {
   ZONES,
@@ -87,7 +87,7 @@ function ZoneSection({
             <li key={n} className="group flex items-center gap-2 rounded-lg px-1 py-0.5 hover:bg-raised/60">
               {card ? (
                 <button
-                  className="w-8 shrink-0"
+                  className={`${isLandscape(card) ? 'w-11' : 'w-8'} shrink-0`}
                   onClick={() => onOpen(card)}
                   aria-label={`View ${card.name}`}
                 >

@@ -1,5 +1,5 @@
 import { useEffect, type ReactNode } from 'react';
-import { SET_LABEL, TYPE_LABEL, FOIL_NAME, foilTier, isShining, type Card } from '../lib/cards';
+import { SET_LABEL, TYPE_LABEL, FOIL_NAME, foilTier, isLandscape, isShining, type Card } from '../lib/cards';
 import type { Owned } from '../lib/collection';
 import { CardArt } from './CardArt';
 import { OwnedControl } from './OwnedControl';
@@ -50,8 +50,8 @@ export function CardDetail({
         className="relative flex max-h-full w-full max-w-4xl flex-col gap-6 overflow-auto rounded-2xl border border-line bg-surface/95 p-6 shadow-2xl md:flex-row"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="mx-auto w-64 shrink-0 md:w-80">
-          <HoloCard tier={foilTier(card)} tilt={16}>
+        <div className={`mx-auto shrink-0 ${isLandscape(card) ? 'w-80 md:w-[28rem]' : 'w-64 md:w-80'}`}>
+          <HoloCard tier={foilTier(card)} tilt={16} landscape={isLandscape(card)}>
             <CardArt card={card} size="full" />
           </HoloCard>
         </div>

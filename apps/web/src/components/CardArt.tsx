@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { TYPE_LABEL, type Card } from '../lib/cards';
+import { TYPE_LABEL, isLandscape, type Card } from '../lib/cards';
 
 const TYPE_HUE: Record<string, [string, string]> = {
   character: ['#5b3fd0', '#2a1a63'],
@@ -74,7 +74,7 @@ export function CardArt({
 
   return (
     <div
-      className={`relative aspect-[63/88] w-full overflow-hidden rounded-[5%/3.6%] bg-raised ${className}`}
+      className={`relative w-full overflow-hidden bg-raised ${isLandscape(card) ? 'aspect-[88/63] rounded-[3.6%/5%]' : 'aspect-[63/88] rounded-[5%/3.6%]'} ${className}`}
       style={{ fontSize: 'clamp(9px, 1.1vw, 14px)' }}
     >
       {state !== 'ok' && <Placeholder card={card} />}

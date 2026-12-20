@@ -87,6 +87,9 @@ body {
     box-shadow 0.4s;
   box-shadow: 0 6px 16px -8px rgb(0 0 0 / 0.7);
 }
+.holo[data-landscape] {
+  border-radius: 3.6% / 5%;
+}
 .holo[data-active='true'] {
   transition:
     transform 0.07s linear,
@@ -100,15 +103,15 @@ body {
     to bottom,
     #000 0%,
     #000 54%,
-    rgb(0 0 0 / var(--holo-text, 0.25)) 66%,
-    rgb(0 0 0 / var(--holo-text, 0.25)) 100%
+    rgb(0 0 0 / var(--holo-text, 0.2)) 66%,
+    rgb(0 0 0 / var(--holo-text, 0.2)) 100%
   );
   mask-image: linear-gradient(
     to bottom,
     #000 0%,
     #000 54%,
-    rgb(0 0 0 / var(--holo-text, 0.25)) 66%,
-    rgb(0 0 0 / var(--holo-text, 0.25)) 100%
+    rgb(0 0 0 / var(--holo-text, 0.2)) 66%,
+    rgb(0 0 0 / var(--holo-text, 0.2)) 100%
   );
   position: absolute;
   inset: 0;

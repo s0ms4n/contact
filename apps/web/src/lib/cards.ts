@@ -3,6 +3,11 @@ import { api } from './api';
 
 export type Card = CardDef & { copyKey: string };
 
+/** Story cards are printed landscape (about 1.4 : 1); every other card is portrait (63 : 88). */
+export const isLandscape = (c: { type: string }) => c.type === 'story';
+/** How much wider than a portrait card a Story card is drawn so it stands about as tall. */
+export const STORY_WIDTH = 1.25;
+
 export const TYPE_ORDER: CardType[] = [
   'character',
   'event',

@@ -62,7 +62,7 @@ export function StorySection({
                 </button>
               </>
             ) : (
-              <div className="grid aspect-[63/88] place-items-center rounded-[5%/3.6%] border border-dashed border-line text-xs text-mute">
+              <div className="grid aspect-[88/63] place-items-center rounded-[3.6%/5%] border border-dashed border-line text-xs text-mute">
                 {ROMAN[i + 1]}
               </div>
             )}
@@ -125,7 +125,7 @@ function StoryPicker({
           >
             <div className="flex shrink-0 gap-1.5">
               {l.stages.map((c) => (
-                <div key={c.number} className="w-11" title={`Stage ${ROMAN[c.stage ?? 0]}: ${c.name}`}>
+                <div key={c.number} className="w-14" title={`Stage ${ROMAN[c.stage ?? 0]}: ${c.name}`}>
                   <CardArt card={c} />
                 </div>
               ))}

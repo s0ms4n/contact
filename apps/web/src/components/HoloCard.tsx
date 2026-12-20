@@ -11,11 +11,14 @@ export function HoloCard({
   children,
   tier = 0,
   tilt = 12,
+  landscape = false,
   className = '',
 }: {
   children: ReactNode;
   tier?: FoilTier;
   tilt?: number;
+  /** Story cards are landscape: the rounded corners and the foil mask turn with them. */
+  landscape?: boolean;
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -57,6 +60,7 @@ export function HoloCard({
       ref={ref}
       className={`holo ${className}`}
       data-tier={tier}
+      data-landscape={landscape || undefined}
       onPointerMove={move}
       onPointerLeave={leave}
     >

@@ -1,6 +1,6 @@
 import { memo, type DragEvent, type ReactNode } from 'react';
 import type { GameView } from '@contact/engine';
-import { foilTier } from '../../lib/cards';
+import { STORY_WIDTH, foilTier, isLandscape } from '../../lib/cards';
 import { act, useTableUi } from '../../lib/tableUi';
 import { attachmentsOf, costOf, defOf, inspirationOf, isHidden, type Defs } from '../../lib/tableModel';
 import { CardArt } from '../CardArt';
@@ -149,7 +149,7 @@ export const GameCard = memo(function GameCard({
       onMouseEnter={() => !hidden && !faceDown && useTableUi.getState().hover(id)}
       onMouseLeave={() => useTableUi.getState().hover(null)}
       className={`game-card relative shrink-0 ${modeKind !== 'none' && !hidden ? 'cursor-crosshair' : 'cursor-pointer'} ${selected ? 'z-20' : ''} ${className}`}
-      style={{ width: `calc(var(--cw) * ${scale})` }}
+      style={{ width: `calc(var(--cw) * ${def && isLandscape(def) ? scale * STORY_WIDTH : scale})` }}
       role={hidden ? undefined : 'button'}
       aria-label={
         hidden
@@ -170,7 +170,7 @@ export const GameCard = memo(function GameCard({
         className={`origin-center transition-transform duration-200 ease-out ${c?.tapped && !noTap ? 'rotate-[88deg]' : ''} ${selected ? '-translate-y-1 scale-[1.04]' : ''}`}
       >
         <div
-          className={`rounded-[5%/3.6%] transition-shadow ${selected ? 'ring-2 ring-accent2 shadow-[0_0_18px_rgba(94,234,212,0.55)]' : ''}`}
+          className={`${def && isLandscape(def) ? 'rounded-[3.6%/5%]' : 'rounded-[5%/3.6%]'} transition-shadow ${selected ? 'ring-2 ring-accent2 shadow-[0_0_18px_rgba(94,234,212,0.55)]' : ''}`}
         >
           {faceDown || !def ? (
             mine && def && c?.faceDown ? (
@@ -186,7 +186,7 @@ export const GameCard = memo(function GameCard({
               <CardBack seat={c?.owner} scene={def?.type === 'scene'} />
             )
           ) : (
-            <HoloCard tier={foilTier(def)} tilt={7}>
+            <HoloCard tier={foilTier(def)} tilt={7} landscape={def ? isLandscape(def) : false}>
               <CardArt card={def} />
             </HoloCard>
           )}
@@ -217,6 +217,9 @@ export function pick(id: string, anchor?: DOMRect) {
   } else if (m.kind === 'attach') {
     ui.setMode({ kind: 'none' });
     void act({ type: 'attach', card: m.card, to: id });
+  } else if (m.kind === 'token') {
+    ui.setMode({ kind: 'none' });
+    void act({ type: 'create_token', number: m.number, to: id });
   } else {
     ui.select(ui.selected === id ? null : id, anchor);
   }
