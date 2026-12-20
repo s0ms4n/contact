@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router';
+import { Avatar } from '../components/Avatar';
 import { btnGhost, btnPrimary } from '../components/ui';
 import { listDecks, type DeckSummary } from '../lib/decks';
 import { useSocket } from '../lib/socket';
@@ -8,15 +9,8 @@ import type { SeatInfo } from '@contact/shared';
 
 const LAST_DECK = 'contact.lastDeck';
 
-function Avatar({ name, dim }: { name: string; dim?: boolean }) {
-  return (
-    <span
-      className={`grid h-12 w-12 place-items-center rounded-full text-lg font-bold uppercase ${dim ? 'bg-raised text-mute' : 'bg-gradient-to-br from-accent to-accent2 text-bg'}`}
-      aria-hidden
-    >
-      {name[0] ?? '?'}
-    </span>
-  );
+function SeatAvatar({ name, dim }: { name: string; dim?: boolean }) {
+  return <Avatar name={name} dim={dim} size={48} />;
 }
 
 function Seat({ seat, you, label }: { seat: SeatInfo | null; you: boolean; label: string }) {
@@ -26,7 +20,7 @@ function Seat({ seat, you, label }: { seat: SeatInfo | null; you: boolean; label
         className="flex flex-1 items-center gap-3 rounded-2xl border border-dashed border-line p-4"
         aria-label={`${label}: empty`}
       >
-        <Avatar name="?" dim />
+        <SeatAvatar name="?" dim />
         <div>
           <div className="font-medium text-mute">Waiting for a player…</div>
           <div className="text-xs text-mute">Share the code or link above.</div>
@@ -39,7 +33,7 @@ function Seat({ seat, you, label }: { seat: SeatInfo | null; you: boolean; label
       className="flex flex-1 items-center gap-3 rounded-2xl border border-line bg-surface/85 p-4 backdrop-blur"
       aria-label={`${label}: ${seat.username}`}
     >
-      <Avatar name={seat.username} />
+      <SeatAvatar name={seat.username} />
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
           <span className="truncate font-semibold">{seat.username}</span>

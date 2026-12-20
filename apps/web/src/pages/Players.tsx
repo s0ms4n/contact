@@ -1,3 +1,4 @@
+import { Avatar } from '../components/Avatar';
 import { useEffect, useState } from 'react';
 import { Link, Navigate } from 'react-router';
 import { api } from '../lib/api';
@@ -76,9 +77,7 @@ export function PlayersPage() {
               to={`/collection/${encodeURIComponent(p.username)}`}
               className="flex items-center gap-3 rounded-2xl border border-line bg-surface/85 p-3 backdrop-blur transition-colors hover:border-accent/60"
             >
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-accent to-accent2 text-lg font-bold text-bg">
-                {p.username[0]!.toUpperCase()}
-              </span>
+              <Avatar name={p.username} size={40} />
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-semibold">{p.username}</span>
                 <span className="block text-sm text-mute">

@@ -96,6 +96,7 @@ describe('appearance', () => {
       mat: null,
       sleeve: null,
       scene: null,
+      avatar: null,
     });
     const put = await upload('sleeve', png(), 'image/png', alice);
     expect(put.statusCode).toBe(200);
@@ -105,6 +106,7 @@ describe('appearance', () => {
       mat: null,
       sleeve: 2,
       scene: null,
+      avatar: null,
     });
 
     const img = await json('GET', '/api/users/alice/appearance/sleeve?v=2', bob);
@@ -142,11 +144,34 @@ describe('appearance', () => {
     expect([413, 400]).toContain((await upload('mat', huge, 'image/png', alice)).statusCode);
   });
 
+  it('keeps a profile picture as one more piece, small, and visible to other players', async () => {
+    expect((await upload('avatar', png(), 'image/png', alice)).json()).toEqual({
+      kind: 'avatar',
+      version: 1,
+    });
+    expect((await json('GET', '/api/users/alice/appearance', bob)).json().avatar).toBe(1);
+    const img = await json('GET', '/api/users/alice/appearance/avatar?v=1', bob);
+    expect(img.statusCode).toBe(200);
+    expect(img.headers['content-type']).toBe('image/png');
+    const big = Buffer.concat([png(), Buffer.alloc(MAX_BYTES.avatar)]);
+    expect((await upload('avatar', big, 'image/png', alice)).statusCode).toBe(413);
+    expect((await json('DELETE', '/api/me/appearance/avatar', alice)).statusCode).toBe(200);
+    expect((await json('GET', '/api/users/alice/appearance', bob)).json().avatar).toBeNull();
+  });
+
+  it('tells signed-in people which version the server is', async () => {
+    expect((await json('GET', '/api/version')).statusCode).toBe(401);
+    const r = await json('GET', '/api/version', alice);
+    expect(r.statusCode).toBe(200);
+    expect(r.json().version).toMatch(/^\d+\.\d+\.\d+/);
+  });
+
   it('treats an unknown user like one with nothing set', async () => {
     expect((await json('GET', '/api/users/nobody/appearance', alice)).json()).toEqual({
       mat: null,
       sleeve: null,
       scene: null,
+      avatar: null,
     });
     expect((await json('GET', '/api/users/nobody/appearance/mat', alice)).statusCode).toBe(404);
   });

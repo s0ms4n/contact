@@ -87,9 +87,10 @@ appear as `'?'`.
 
 ## Appearance (REST, session cookie)
 
-`PUT /api/me/appearance/{mat|sleeve|scene}` (raw PNG, JPEG or WebP body), `DELETE` the same path, and
-`GET /api/users/:username/appearance` for `{mat, sleeve, scene}` version numbers (or null).
-`GET /api/users/:username/appearance/:kind?v=<version>` returns the image.
+`PUT /api/me/appearance/{mat|sleeve|scene|avatar}` (raw PNG, JPEG or WebP body), `DELETE` the same path, and
+`GET /api/users/:username/appearance` for `{mat, sleeve, scene, avatar}` version numbers (or null).
+`GET /api/users/:username/appearance/:kind?v=<version>` returns the image. The `avatar` is a 256 x 256 profile picture
+(at most 200 KB), framed in the browser. `GET /api/version` (signed in) returns `{version}` of the server.
 
 ## Persistence
 

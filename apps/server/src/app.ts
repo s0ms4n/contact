@@ -2,7 +2,7 @@ import cookie from '@fastify/cookie';
 import Fastify from 'fastify';
 import { cardFileSchema, cardQuerySchema } from '@contact/shared';
 import { ArtSync, readArt } from './art.js';
-import { registerAuth, requireAdmin } from './auth.js';
+import { registerAuth, requireAdmin, requireUser } from './auth.js';
 import { searchCards, upsertCards } from './cards.js';
 import { loadDefs } from './defs.js';
 import { registerAppearance } from './appearance.js';
@@ -12,6 +12,19 @@ import { TableManager } from './tables.js';
 import { registerWeb } from './web.js';
 import { registerWs } from './ws.js';
 import type { Config } from './config.js';
+import { readFileSync } from 'node:fs';
+
+/** The release number, from this package's own package.json (it sits next to src/ in the image too). */
+export const SERVER_VERSION: string = (() => {
+  try {
+    const p = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as {
+      version?: string;
+    };
+    return p.version ?? 'unknown';
+  } catch {
+    return 'unknown';
+  }
+})();
 import { schema, type Db } from './db/index.js';
 import { eq } from 'drizzle-orm';
 
@@ -31,6 +44,11 @@ export async function buildApp(db: Db, cfg: Config, art = new ArtSync(db, cfg)) 
   await registerWs(app, tables);
 
   app.get('/api/health', async () => ({ ok: true }));
+  // which release this server is (shown in Settings); signed-in people only
+  app.get('/api/version', async (req, reply) => {
+    if (!requireUser(req, reply)) return;
+    return { version: SERVER_VERSION };
+  });
   registerWeb(app, cfg.webDir);
 
   app.get('/api/art/status', async () => art.status());

@@ -1,18 +1,26 @@
 import { create } from 'zustand';
 import { api } from './api';
 
-export type Kind = 'mat' | 'sleeve' | 'scene';
-export const KINDS: Kind[] = ['mat', 'sleeve', 'scene'];
+export type Kind = 'mat' | 'sleeve' | 'scene' | 'avatar';
+/** The table look: what opponents see on the table. The profile picture is separate. */
+export type LookKind = Exclude<Kind, 'avatar'>;
+export const KINDS: LookKind[] = ['mat', 'sleeve', 'scene'];
 export type Look = Record<Kind, number | null>;
-export const NO_LOOK: Look = { mat: null, sleeve: null, scene: null };
+export const NO_LOOK: Look = { mat: null, sleeve: null, scene: null, avatar: null };
 
 /** Largest file the server accepts for each piece (bytes). Kept in step with apps/server/src/appearance.ts. */
-export const MAX_BYTES: Record<Kind, number> = { mat: 1_500_000, sleeve: 500_000, scene: 500_000 };
+export const MAX_BYTES: Record<Kind, number> = {
+  mat: 1_500_000,
+  sleeve: 500_000,
+  scene: 500_000,
+  avatar: 200_000,
+};
 /** The size each piece is shrunk to before upload. Cards are 63 x 88; a mat is a 16:9 table. */
 export const TARGET: Record<Kind, { w: number; h: number; crop: boolean }> = {
   mat: { w: 1600, h: 900, crop: false },
   sleeve: { w: 252, h: 352, crop: true },
   scene: { w: 252, h: 352, crop: true },
+  avatar: { w: 256, h: 256, crop: true },
 };
 
 /** Scales (w, h) down to fit inside (maxW, maxH), never up, keeping the shape. */

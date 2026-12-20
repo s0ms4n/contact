@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { BrowserRouter, Link, NavLink, Navigate, Route, Routes } from 'react-router';
+import { Avatar } from './components/Avatar';
 import { FlowField } from './components/FlowField';
 import { Icon, Popover, Switch } from './components/ui';
 import { api } from './lib/api';
@@ -146,12 +147,7 @@ function Nav() {
             <Popover
               label={
                 <span className="flex items-center gap-2">
-                  <span
-                    className="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-accent to-accent2 text-sm font-bold uppercase text-bg"
-                    aria-hidden
-                  >
-                    {user.username[0]}
-                  </span>
+                  <Avatar name={user.username} size={28} />
                   <span className="hidden max-w-32 truncate text-sm text-ink sm:inline">{user.username}</span>
                 </span>
               }

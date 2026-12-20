@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **Profile picture** in Settings: choose any card from the art library (your own cards first), drag and zoom to frame a
+  character's face, and save; or upload a picture of your own and frame it the same way. It is shown in the top bar,
+  the Players list and the lobby seats, and can be removed.
+- **Server version** is shown in Settings (under About).
+
 ## 1.1.1
 
 - The table has a plain dark purple background with a slight gradient; the moving background is not drawn there.

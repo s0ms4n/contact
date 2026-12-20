@@ -5,10 +5,15 @@ import { schema, type Db } from './db/index.js';
 
 const { userAssets, users } = schema;
 
-export const KINDS = ['mat', 'sleeve', 'scene'] as const;
+export const KINDS = ['mat', 'sleeve', 'scene', 'avatar'] as const;
 export type Kind = (typeof KINDS)[number];
 /** Largest upload per kind, in bytes. The web app resizes before sending, so real files are far smaller. */
-export const MAX_BYTES: Record<Kind, number> = { mat: 1_500_000, sleeve: 500_000, scene: 500_000 };
+export const MAX_BYTES: Record<Kind, number> = {
+  mat: 1_500_000,
+  sleeve: 500_000,
+  scene: 500_000,
+  avatar: 200_000,
+};
 
 const isKind = (k: string): k is Kind => (KINDS as readonly string[]).includes(k);
 
@@ -79,7 +84,7 @@ export function registerAppearance(app: FastifyInstance, db: Db) {
       .select({ id: users.id })
       .from(users)
       .where(eq(users.username, req.params.username));
-    const out: Record<Kind, number | null> = { mat: null, sleeve: null, scene: null };
+    const out: Record<Kind, number | null> = { mat: null, sleeve: null, scene: null, avatar: null };
     if (user) {
       const rows = await db
         .select({ kind: userAssets.kind, version: userAssets.version })
