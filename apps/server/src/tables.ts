@@ -215,7 +215,7 @@ export class Table {
       }
     if (i < 0) throw new UserError('nothing-to-undo', 'You have not done anything yet');
     const t = this.log[i]!.a.type;
-    if (t === 'mulligan' || t === 'keep')
+    if (t === 'mulligan' || t === 'keep' || t === 'choose_first')
       throw new UserError('not-undoable', 'Setup choices cannot be undone');
     if (i < this.historyBase) throw new UserError('too-old', 'That action is too far back to undo');
     const info = { by: seat, steps: this.log.length - i };

@@ -51,9 +51,9 @@ function fixture() {
 function started(seed = 1) {
   const { ctx, deck } = fixture();
   let { state } = createGame(ctx, [deck, deck], seed);
-  if (state.first !== 0) ({ state } = createGame(ctx, [deck, deck], seed + 1));
-  for (let s = seed + 2; state.first !== 0; s++) ({ state } = createGame(ctx, [deck, deck], s));
   const go = (st: GameState, p: 0 | 1, a: Action) => apply(ctx, st, p, a).state;
+  // whoever wins the opening roll picks player 0 to go first, so tests are readable
+  state = go(state, state.opening!.chooser, { type: 'choose_first', first: 0 });
   state = go(state, 0, { type: 'keep' });
   state = go(state, 1, { type: 'keep' });
   return { ctx, state, go };
@@ -87,13 +87,37 @@ describe('setup', () => {
     expect(state.status).toBe('setup');
     expect(state.players[0].hand).toHaveLength(5);
     expect(err(() => apply(ctx, state, 0, { type: 'draw' }))).toBe('not-started');
-    const a = apply(ctx, state, 0, { type: 'keep' }).state;
+    const o = state.opening!;
+    expect(o.rolls[0]).not.toBe(o.rolls[1]); // a tie is rolled again
+    expect(o.chooser).toBe(o.rolls[0] > o.rolls[1] ? 0 : 1);
+    expect(err(() => apply(ctx, state, o.chooser === 0 ? 1 : 0, { type: 'choose_first', first: 0 }))).toBe(
+      'not-chooser',
+    );
+    const decided = apply(ctx, state, o.chooser, { type: 'choose_first', first: 1 }).state;
+    expect(decided.first).toBe(1);
+    expect(err(() => apply(ctx, decided, o.chooser, { type: 'choose_first', first: 0 }))).toBe(
+      'already-chosen',
+    );
+    const a = apply(ctx, decided, 0, { type: 'keep' }).state;
     expect(a.status).toBe('setup');
     const g = apply(ctx, a, 1, { type: 'keep' }).state;
     expect(g.status).toBe('playing');
+    expect(g.turn.active).toBe(1); // the chosen first player
+    // choosing before or after the keeps both work: the game starts once both are decided
+    const late = apply(
+      ctx,
+      apply(ctx, apply(ctx, state, 0, { type: 'keep' }).state, 1, { type: 'keep' }).state,
+      o.chooser,
+      {
+        type: 'choose_first',
+        first: 0,
+      },
+    ).state;
+    expect(late.status).toBe('playing');
     for (const p of [0, 1] as const) {
       expect(g.players[p].plans.every(Boolean)).toBe(true);
-      expect(g.players[p].scenes).toHaveLength(1);
+      // the starting Scene, plus the one added at the start of the first player's first turn (a player has two)
+      expect(g.players[p].scenes).toHaveLength(p === g.first ? 2 : 1);
     }
     const first = g.first;
     expect(g.cards[g.players[first].scenes[0]!]!.faceDown).toBe(true); // first player's Scene is face-down
@@ -134,12 +158,12 @@ describe('turn flow', () => {
     state = go(state, 0, { type: 'next_phase' }); // -> player 1, turn 2
     expect(state.turn).toMatchObject({ n: 2, active: 1, phase: 'main' });
     expect(state.players[1].hand).toHaveLength(6); // second player draws
-    expect(state.players[1].scenes).toHaveLength(1); // first turn adds no Scene (R8)
+    expect(state.players[1].scenes).toHaveLength(2); // the first turn adds a Scene too (R8): setup + start of turn
     state = go(state, 1, { type: 'next_phase' });
     state = go(state, 1, { type: 'next_phase' });
     expect(state.turn).toMatchObject({ n: 3, active: 0 });
     expect(state.players[0].hand).toHaveLength(6);
-    expect(state.players[0].scenes).toHaveLength(2);
+    expect(state.players[0].scenes).toHaveLength(3); // setup, turn 1, turn 3
     expect(
       state.players[0].scenes.every((id) => !state.cards[id]!.faceDown || id === state.players[0].scenes[0]),
     ).toBe(true);
@@ -186,8 +210,9 @@ describe('playing cards', () => {
   });
 
   it('refuses to play without enough untapped Scenes unless forced', () => {
-    let { ctx, state } = started();
-    const { st, id } = give(ctx, state, 0, 'BIG'); // costs 2, only 1 Scene
+    let { ctx, state, go } = started();
+    state = go(state, 0, { type: 'tap', card: state.players[0].scenes[0]! }); // two Scenes, one of them tapped
+    const { st, id } = give(ctx, state, 0, 'BIG'); // costs 2, only 1 untapped Scene
     expect(err(() => apply(ctx, st, 0, { type: 'play', card: id }))).toBe('insufficient-harmony');
     expect(apply(ctx, st, 0, { type: 'play', card: id, force: true }).state.players[0].adventure[0]).toBe(id);
     expect(apply(ctx, st, 0, { type: 'play', card: id, costOverride: 1 }).state.players[0].adventure[0]).toBe(
@@ -563,5 +588,66 @@ describe('resolution zone', () => {
 
     state = go(state, 0, { type: 'promote', lane: 1 });
     expect(state.resolving).toMatchObject([{ card: state.players[0].stories[0], by: 0, label: 'Story' }]);
+  });
+});
+
+describe('scenes and promotion by hand', () => {
+  it('draw_scene puts the top Scene face up in your Scene Area, and runs dry cleanly', () => {
+    const { ctx, state, go } = started();
+    const P = () => state.players[0];
+    const top = P().sceneDeck[0]!;
+    const before = P().scenes.length;
+    const g = go(state, 0, { type: 'draw_scene' });
+    expect(g.players[0].scenes).toHaveLength(before + 1);
+    expect(g.players[0].scenes.at(-1)).toBe(top);
+    expect(g.cards[top]!.faceDown).toBe(false);
+    const empty = structuredClone(g);
+    empty.players[0].sceneDeck = [];
+    expect(err(() => apply(ctx, empty, 0, { type: 'draw_scene' }))).toBe('no-scenes');
+    expect(err(() => apply(ctx, g, 1, { type: 'draw_scene' }))).toBeNull(); // each player draws from their own deck
+  });
+
+  it('Scenes only ever sit in the Scene Deck or the Scene Area', () => {
+    const { ctx, state } = started();
+    const scene = state.players[0].scenes[0]!;
+    for (const to of [
+      { zone: 'hand' },
+      { zone: 'retirement' },
+      { zone: 'removed' },
+      { zone: 'adventure', slot: 0 },
+      { zone: 'plan', stage: 1 },
+    ] as const)
+      expect(err(() => apply(ctx, state, 0, { type: 'move', card: scene, to }))).toBe('scene-stays');
+    const g = apply(ctx, state, 0, {
+      type: 'move',
+      card: scene,
+      to: { zone: 'sceneDeck', pos: 'bottom' },
+    }).state;
+    expect(g.players[0].sceneDeck.at(-1)).toBe(scene);
+    // looking at the top of the Scene Deck is allowed, and they can go back
+    const r = apply(ctx, g, 0, { type: 'reveal_top', n: 1, zone: 'sceneDeck' }).state;
+    expect(r.players[0].revealed).toHaveLength(1);
+  });
+
+  it('a plain promote steps the Main Character up one Story at a time, outside Contact too', () => {
+    const { ctx, state: begun, go } = started();
+    const state = structuredClone(begun);
+    const foePlan = state.players[1].plans[3]!;
+    state.players[1].plans = [null, null, null, null]; // Plans block a promotion, so clear the way first
+    expect(state.players[0].stage).toBe(0);
+    let g = go(state, 0, { type: 'promote' });
+    expect(g.players[0].stage).toBe(1);
+    expect(g.turn.phase).toBe('main'); // no Contact needed, and no lane was used up
+    expect(g.lanesDone).toEqual([false, false, false]);
+    expect(err(() => apply(ctx, g, 1, { type: 'promote' }))).toBe('not-your-turn');
+    g = go(g, 0, { type: 'promote' });
+    g = go(g, 0, { type: 'promote' });
+    expect(g.players[0].stage).toBe(3);
+    // the opponent's Plan on the next stage blocks it unless forced
+    g.players[1].plans[3] = foePlan;
+    expect(err(() => apply(ctx, g, 0, { type: 'promote' }))).toBe('promote-blocked');
+    g = go(g, 0, { type: 'promote', force: true });
+    expect(g.status).toBe('over');
+    expect(g.winner).toBe(0);
   });
 });

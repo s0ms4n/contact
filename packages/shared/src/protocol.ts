@@ -13,10 +13,12 @@ const zoneRef = z.union([
 const until = z.enum(['turn', 'contact', 'permanent']);
 
 export const actionSchema = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('choose_first'), first: z.union([z.literal(0), z.literal(1)]) }),
   z.object({ type: z.literal('mulligan') }),
   z.object({ type: z.literal('keep') }),
   z.object({ type: z.literal('move'), card: id, to: zoneRef, faceDown: z.boolean().optional() }),
   z.object({ type: z.literal('draw'), n: z.number().int().min(1).max(20).optional() }),
+  z.object({ type: z.literal('draw_scene') }),
   z.object({
     type: z.literal('reveal_top'),
     n: z.number().int().min(1).max(20),
@@ -68,7 +70,7 @@ export const actionSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('resolve_lane'), lane: z.number().int().min(0).max(2) }),
   z.object({
     type: z.literal('promote'),
-    lane: z.number().int().min(0).max(2),
+    lane: z.number().int().min(0).max(2).optional(),
     force: z.boolean().optional(),
   }),
   z.object({ type: z.literal('intervene'), lane: z.number().int().min(0).max(2) }),

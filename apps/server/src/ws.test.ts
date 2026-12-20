@@ -150,6 +150,9 @@ async function startedGame(a: string, b: string) {
   }
   const sa = await A.c.next('game.snapshot');
   const sb = await B.c.next('game.snapshot');
+  // the winner of the opening roll chooses to go first themselves, then both keep their hands
+  const chooser = sa.view.opening!.chooser;
+  [A, B][chooser]!.c.send({ t: 'game.action', action: { type: 'choose_first', first: chooser } });
   for (const P of [A, B]) P.c.send({ t: 'game.action', action: { type: 'keep' } });
   const pa = await A.c.next('game.update', (m) => m.view.status === 'playing');
   const pb = await B.c.next('game.update', (m) => m.view.status === 'playing');

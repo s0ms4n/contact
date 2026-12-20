@@ -79,7 +79,7 @@ function randomAction(r: ReturnType<typeof rng>, s: GameState): Action {
   const card = () => (r.chance(0.03) ? 'no-such-card' : r.pick(ids));
   const nums = [...new Set(Object.values(s.cards).map((c) => c.number))];
   const entry = () => (s.resolving.length && r.chance(0.8) ? r.pick(s.resolving).id : 'bogus');
-  switch (r.int(31)) {
+  switch (r.int(34)) {
     case 0:
       return { type: 'mulligan' };
     case 1:
@@ -147,6 +147,12 @@ function randomAction(r: ReturnType<typeof rng>, s: GameState): Action {
         { type: 'resolve_target', entry: entry(), target: card(), on: r.chance(0.7) },
         { type: 'resolve_end', entry: entry() },
       ] as Action[]);
+    case 31:
+      return { type: 'draw_scene' };
+    case 32:
+      return { type: 'promote', force: r.chance(0.5) };
+    case 33:
+      return { type: 'choose_first', first: r.pick([0, 1] as const) };
     default:
       return r.chance(0.04) ? { type: 'concede' } : { type: 'next_phase' };
   }
@@ -255,6 +261,13 @@ function checkViews(s: GameState, ctxText: string) {
   }
 }
 
+/** Gets setup moving: the roll-off winner chooses who goes first, then anyone keeps. */
+function setupMove(r: ReturnType<typeof rng>, state: GameState): { actor: 0 | 1; action: Action } {
+  if (state.opening && !state.opening.chosen)
+    return { actor: state.opening.chooser, action: { type: 'choose_first', first: r.pick([0, 1] as const) } };
+  return { actor: r.pick([0, 1] as const), action: { type: 'keep' } };
+}
+
 function play(seed: number, steps: number) {
   const { ctx, deck } = fixture();
   const r = rng(seed);
@@ -263,9 +276,9 @@ function play(seed: number, steps: number) {
   checkInvariants(state, `seed ${seed} start`);
   for (let i = 0; i < steps && state.status !== 'over'; i++) {
     // bias toward getting through setup so the interesting phases are exercised
-    const action =
-      state.status === 'setup' && r.chance(0.6) ? ({ type: 'keep' } as Action) : randomAction(r, state);
-    const actor = r.pick([0, 1] as const);
+    const setup = state.status === 'setup' && r.chance(0.6) ? setupMove(r, state) : null;
+    const action = setup ? setup.action : randomAction(r, state);
+    const actor = setup ? setup.actor : r.pick([0, 1] as const);
     const where = `seed ${seed} step ${i} (${actor}: ${JSON.stringify(action)})`;
     try {
       state = apply(ctx, state, actor, action).state;
@@ -315,10 +328,11 @@ describe('engine fuzz', () => {
     const r = rng(5);
     let state = createGame(ctx, [deck, deck], 5).state;
     for (let i = 0; i < 200 && state.status !== 'over'; i++) {
-      const action = state.status === 'setup' ? ({ type: 'keep' } as Action) : randomAction(r, state);
+      const setup = state.status === 'setup' ? setupMove(r, state) : null;
+      const action = setup ? setup.action : randomAction(r, state);
       const before = JSON.stringify(state);
       try {
-        state = apply(ctx, state, r.pick([0, 1] as const), action).state;
+        state = apply(ctx, state, setup ? setup.actor : r.pick([0, 1] as const), action).state;
       } catch {
         /* refused */
       }

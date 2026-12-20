@@ -82,6 +82,11 @@ export interface GameState {
   players: [PlayerState, PlayerState];
   cards: Record<CardId, CardState>;
   first: PlayerId;
+  /**
+   * The opening D20 roll-off. Each player rolls; the higher roll chooses who goes first (`choose_first`). A tie is
+   * rolled again, so `rolls` always differ. Absent in games saved before this existed (they were already decided).
+   */
+  opening?: { rolls: [number, number]; chooser: PlayerId; chosen: boolean; rerolls: number };
   turn: { n: number; active: PlayerId; phase: TurnPhase };
   /** Which lanes have been dealt with this Contact phase. */
   lanesDone: [boolean, boolean, boolean];
@@ -117,6 +122,7 @@ export type EventType =
   | 'resolve'
   | 'presents'
   | 'mulligan'
+  | 'opening'
   | 'over';
 
 export interface GameEvent {

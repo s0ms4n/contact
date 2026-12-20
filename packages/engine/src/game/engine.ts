@@ -107,6 +107,12 @@ function moveCard(w: W, id: CardId, to: ZoneRef, opts: { faceDown?: boolean; qui
   if (loc.zone === 'story') throw new EngineError('immovable', 'Story cards and the Main Character stay put');
   const P = s.players[c.owner];
   let dest: ZoneRef = to;
+  // Scenes live in the Scene Deck and the Scene Area, nowhere else (the staging areas only for a look at the top).
+  if (
+    w.ctx.defs.get(c.number)?.type === 'scene' &&
+    !['sceneDeck', 'scenes', 'revealed', 'looking'].includes(to.zone)
+  )
+    throw new EngineError('scene-stays', 'Scenes only go in the Scene Deck or the Scene Area');
   // Tokens (Presents, Treats) only exist attached to a character; anywhere else they vanish.
   if (w.ctx.defs.get(c.number)?.type === 'token' && to.zone !== 'removed') dest = { zone: 'removed' };
 
@@ -297,8 +303,15 @@ export function createGame(ctx: Ctx, decks: [GameDeck, GameDeck], seed: number):
     P.mainCharacter = make(p, d.mainCharacter);
     draw(w, p, STARTING_HAND);
   }
-  s.first = nextRandom(s) < 0.5 ? 0 : 1;
-  emit(w, { t: 'setup', p: s.first, text: 'Coin flip decides who goes first', data: { first: s.first } });
+  // Opening roll-off: a D20 each, higher roll chooses who goes first (a tie is rolled again).
+  const d20 = () => Math.floor(nextRandom(s) * 20) + 1;
+  let rolls: [number, number] = [d20(), d20()];
+  let rerolls = 0;
+  while (rolls[0] === rolls[1] && rerolls < 50) ((rolls = [d20(), d20()]), rerolls++);
+  const chooser: PlayerId = rolls[0] > rolls[1] ? 0 : 1;
+  s.opening = { rolls, chooser, chosen: false, rerolls };
+  s.first = chooser; // until they choose otherwise
+  emit(w, { t: 'opening', p: chooser, data: { rolls, rerolls, chooser } });
   return { state: s, events: w.ev, warnings: w.warn };
 }
 
@@ -339,7 +352,10 @@ export function apply(ctx: Ctx, prev: GameState, actor: PlayerId, action: Action
   const s = structuredClone(prev);
   const w: W = { s, ctx, R: { ...defaultRulings, ...ctx.rulings }, ev: [], warn: [] };
   if (s.status === 'over') throw new EngineError('game-over', 'The game is over');
-  if (s.status === 'setup' && !['mulligan', 'keep', 'concede', 'ping'].includes(action.type)) {
+  if (
+    s.status === 'setup' &&
+    !['choose_first', 'mulligan', 'keep', 'concede', 'ping'].includes(action.type)
+  ) {
     throw new EngineError('not-started', 'Both players must keep or mulligan first');
   }
   run(w, actor, action);
@@ -386,6 +402,20 @@ function run(w: W, actor: PlayerId, a: Action) {
   if ('card' in a && a.card && !OPPONENT_OK.includes(a.type)) mustOwn(w, actor, a.card);
 
   switch (a.type) {
+    case 'choose_first': {
+      const o = s.opening;
+      if (s.status !== 'setup') throw new EngineError('already-started');
+      if (!o) throw new EngineError('no-roll-off', 'There is no opening roll to act on');
+      if (o.chosen) throw new EngineError('already-chosen', 'Who goes first has been decided');
+      if (actor !== o.chooser)
+        throw new EngineError('not-chooser', 'The player with the higher roll chooses');
+      s.first = a.first;
+      o.chosen = true;
+      emit(w, { t: 'setup', p: actor, text: 'First player chosen', data: { first: s.first } });
+      if (s.players[0].ready && s.players[1].ready) startGame(w);
+      return;
+    }
+
     case 'mulligan':
     case 'keep': {
       if (s.status !== 'setup') throw new EngineError('already-started');
@@ -399,7 +429,7 @@ function run(w: W, actor: PlayerId, a: Action) {
         emit(w, { t: 'mulligan', p: actor });
       }
       P.ready = true;
-      if (s.players[0].ready && s.players[1].ready) startGame(w);
+      if (s.players[0].ready && s.players[1].ready && (!s.opening || s.opening.chosen)) startGame(w);
       return;
     }
 
@@ -414,6 +444,14 @@ function run(w: W, actor: PlayerId, a: Action) {
     case 'draw':
       draw(w, actor, a.n ?? 1);
       return;
+
+    case 'draw_scene': {
+      const top = P.sceneDeck[0];
+      if (!top) throw new EngineError('no-scenes', 'Your Scene Deck is empty');
+      moveCard(w, top, { zone: 'scenes' }, { quiet: true });
+      emit(w, { t: 'move', p: actor, card: top, from: 'sceneDeck', to: 'scenes' });
+      return;
+    }
 
     case 'reveal_top':
     case 'look_top': {
@@ -646,17 +684,21 @@ function run(w: W, actor: PlayerId, a: Action) {
 
     case 'promote': {
       mustBeActive(w, actor);
-      if (s.turn.phase !== 'contact')
-        throw new EngineError('not-contact', 'Promote during the Contact Phase');
-      const lane = checkLane(a.lane);
-      earlierLanesWarn(w, lane);
-      openLaneCheck(w, actor, lane);
+      // With a lane, this settles an open Contact lane. Without one it is a plain promotion (a card effect, or a
+      // correction): the Main Character just steps up one Story.
+      const lane = a.lane === undefined ? null : checkLane(a.lane);
+      if (lane !== null) {
+        if (s.turn.phase !== 'contact')
+          throw new EngineError('not-contact', 'Promote during the Contact Phase');
+        earlierLanesWarn(w, lane);
+        openLaneCheck(w, actor, lane);
+      }
       if (P.stage >= 4) throw new EngineError('at-max-stage');
       const foe = s.players[other(actor)];
       if (foe.plans[P.stage] && !a.force)
         throw new EngineError('promote-blocked', 'Your opponent has a Plan on that stage; Intervene first');
       P.stage = (P.stage + 1) as PlayerState['stage'];
-      s.lanesDone[lane] = true;
+      if (lane !== null) s.lanesDone[lane] = true;
       emit(w, { t: 'promote', p: actor, card: P.stories[P.stage - 1], n: P.stage });
       if (P.stage < 4) startResolve(w, actor, P.stories[P.stage - 1]!, 'Story', []);
       if (P.stage === 4) gameOver(w, actor, 'story-complete', actor);

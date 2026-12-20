@@ -9,11 +9,13 @@ export type ZoneRef =
 
 export type Action =
   // setup
+  | { type: 'choose_first'; first: 0 | 1 } // the winner of the opening roll decides who goes first
   | { type: 'mulligan' }
   | { type: 'keep' }
   // moving things around
   | { type: 'move'; card: CardId; to: ZoneRef; faceDown?: boolean }
   | { type: 'draw'; n?: number }
+  | { type: 'draw_scene' } // the top Scene, face up, into your Scene Area
   | { type: 'reveal_top'; n: number; zone?: 'deck' | 'sceneDeck' }
   | { type: 'look_top'; n: number }
   | { type: 'shuffle'; zone: 'deck' | 'sceneDeck' }
@@ -51,7 +53,8 @@ export type Action =
   | { type: 'next_phase' }
   | { type: 'boost'; scene: CardId; target: CardId; amount: number; label?: string }
   | { type: 'resolve_lane'; lane: number }
-  | { type: 'promote'; lane: number; force?: boolean }
+  // `lane` is the Contact lane being settled; without one it is a plain promotion (the Main Character steps up)
+  | { type: 'promote'; lane?: number; force?: boolean }
   | { type: 'intervene'; lane: number }
   // the resolution zone: show what is going off and what it targets, without moving anything
   | { type: 'resolve_start'; card: CardId; label?: string; targets?: CardId[] }
