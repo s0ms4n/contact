@@ -31,7 +31,7 @@ but your own server.
 docker compose up -d      # with docker-compose.yml from this repository; it pulls the published image
 ```
 
-Open <http://localhost:3000>. **The first account you register is the administrator**, so create yours before you share the
+Open <http://localhost:8420>. **The first account you register is the administrator**, so create yours before you share the
 address. Details, settings, HTTPS, backups and updating are in [docs/DEPLOY.md](docs/DEPLOY.md).
 
 Card art is not in the image. By default the server downloads it once, slowly (about 70 minutes, 175 MB), into a volume and

@@ -1,6 +1,6 @@
 # Contact: the app plus a Postgres database.
 #
-#   docker compose up -d          pull the published image and start on http://localhost:3000
+#   docker compose up -d          pull the published image and start on http://localhost:8420
 #   docker compose up -d --build  build the image from this folder instead (needs the whole repository)
 #
 # This one file is enough to run Contact: copy it to a server and start it. Pin a version with
@@ -15,7 +15,7 @@ services:
       db:
         condition: service_healthy
     ports:
-      - '${CONTACT_PORT:-3000}:3000'
+      - '${CONTACT_PORT:-8420}:3000'
     environment:
       DATABASE_URL: postgres://contact:${POSTGRES_PASSWORD:-contact}@db:5432/contact
       # open: anyone can register. closed: only the first account (the admin) can; others are refused.

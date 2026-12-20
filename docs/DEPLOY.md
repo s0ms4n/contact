@@ -10,8 +10,8 @@ Contact is one container (the app) plus Postgres. `docker-compose.yml` starts bo
 docker compose up -d                # pulls ghcr.io/s0ms4n/contact and postgres, then starts both
 ```
 
-Open `http://<your-server>:3000`. Check it is healthy with `docker compose ps` (the app shows `healthy` after a few
-seconds) or `curl http://localhost:3000/api/health`.
+Open `http://<your-server>:8420`. Check it is healthy with `docker compose ps` (the app shows `healthy` after a few
+seconds) or `curl http://localhost:8420/api/health`.
 
 **Create your account first.** The first account to register becomes the administrator. If the server is reachable by
 other people (a public address), register before you share it. To stop anyone else registering afterwards, set
@@ -37,7 +37,7 @@ Put these in a `.env` file beside `docker-compose.yml` (every one is optional):
 
 | Variable            | Default                         | Meaning                                                                        |
 | ------------------- | ------------------------------- | ------------------------------------------------------------------------------ |
-| `CONTACT_PORT`      | `3000`                          | Port on the host                                                               |
+| `CONTACT_PORT`      | `8420`                          | Port on the host (the container itself listens on 3000)                        |
 | `POSTGRES_PASSWORD` | `contact`                       | Database password. Change it if the database port could ever be reached        |
 | `SIGNUP`            | `open`                          | `closed` stops new registrations (the admin keeps working)                     |
 | `SECURE_COOKIES`    | `false`                         | `true` once the site is served over HTTPS                                      |
@@ -65,7 +65,7 @@ WebSocket upgrades. With Caddy that is automatic:
 
 ```
 contact.example.com {
-    reverse_proxy localhost:3000
+    reverse_proxy localhost:8420
 }
 ```
 
@@ -73,7 +73,7 @@ With nginx:
 
 ```nginx
 location / {
-    proxy_pass http://127.0.0.1:3000;
+    proxy_pass http://127.0.0.1:8420;
     proxy_http_version 1.1;
     proxy_set_header Upgrade $http_upgrade;
     proxy_set_header Connection "upgrade";
@@ -106,7 +106,7 @@ are rebuilt on start, so a restart in the middle of a game costs nothing (player
 The image also works on its own with an embedded database, which is fine for a small group:
 
 ```sh
-docker build -t contact . && docker run -d -p 3000:3000 -v contact-data:/data contact
+docker build -t contact . && docker run -d -p 8420:3000 -v contact-data:/data contact
 ```
 
 This keeps the database and the art in the `contact-data` volume (`DATABASE_URL` defaults to `file:/data/pglite`).
