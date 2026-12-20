@@ -10,6 +10,7 @@ import { CardsPage } from './pages/Cards';
 import { CollectionPage } from './pages/Collection';
 import { DeckEditorPage } from './pages/DeckEditor';
 import { DecksPage } from './pages/Decks';
+import { PlayersPage } from './pages/Players';
 import { JoinPage, PlayPage } from './pages/Play';
 import { SettingsPage } from './pages/Settings';
 import { TablePage } from './pages/Table';
@@ -74,6 +75,11 @@ function Nav() {
           {user && (
             <NavLink to="/collection" className={link}>
               Collection
+            </NavLink>
+          )}
+          {user && (
+            <NavLink to="/players" className={link}>
+              Players
             </NavLink>
           )}
           {user && (
@@ -246,6 +252,7 @@ export default function App() {
           <Route path="/cards" element={<CardsPage />} />
           <Route path="/collection" element={<CollectionPage />} />
           <Route path="/collection/:username" element={<CollectionPage />} />
+          <Route path="/players" element={<PlayersPage />} />
           <Route path="/decks" element={<DecksPage />} />
           <Route path="/decks/:id" element={<DeckEditorPage />} />
           <Route path="/play" element={<PlayPage />} />

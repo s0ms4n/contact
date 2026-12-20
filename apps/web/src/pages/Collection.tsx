@@ -238,6 +238,9 @@ function MyCollection({ cards }: { cards: Card[] }) {
             <Link className={btn} to={`/collection/${encodeURIComponent(user.username)}`}>
               View as others see it
             </Link>
+            <Link className={btn} to="/players">
+              Browse other players
+            </Link>
           </Bar>
           <Progress cards={cards} owned={mine} />
           {importing && <ImportDialog onClose={() => setImporting(false)} />}
@@ -266,7 +269,10 @@ function TheirCollection({ cards, username }: { cards: Card[]; username: string 
       extra={
         <>
           <Bar>
-            <h1 className="text-2xl font-bold">{data.username}’s collection</h1>
+            <h1 className="mr-auto text-2xl font-bold">{data.username}’s collection</h1>
+            <Link className={btn} to="/players">
+              ◂ All players
+            </Link>
           </Bar>
           <Progress cards={cards} owned={data.owned} />
         </>

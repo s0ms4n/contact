@@ -1,4 +1,4 @@
-import { and, eq, inArray, sql } from 'drizzle-orm';
+import { and, asc, eq, ilike, inArray, ne, sql } from 'drizzle-orm';
 import type { FastifyInstance } from 'fastify';
 import type { CardDef } from '@contact/engine';
 import {
@@ -102,6 +102,35 @@ export function registerCollection(app: FastifyInstance, db: Db, defs: () => Rea
       return reply.code(404).send({ error: 'no-such-user' });
     }
     return { username: owner.username, visibility: owner.visibility, entries: await list(db, owner.id) };
+  });
+
+  /** The other players whose collections can be viewed (public profiles only), so people can find each other. */
+  app.get<{ Querystring: { q?: string } }>('/api/players', async (req, reply) => {
+    const viewer = requireUser(req, reply);
+    if (!viewer) return;
+    const q = String(req.query.q ?? '')
+      .trim()
+      .slice(0, 40);
+    const like = `%${q.replace(/[%_\\]/g, '\\$&')}%`;
+    const rows = await db
+      .select({
+        username: users.username,
+        distinct: sql<number>`count(${ce.cardNumber}) filter (where ${ce.qty} + ${ce.foilQty} > 0)::int`,
+        copies: sql<number>`coalesce(sum(${ce.qty} + ${ce.foilQty}), 0)::int`,
+      })
+      .from(users)
+      .leftJoin(ce, eq(ce.userId, users.id))
+      .where(
+        and(
+          eq(users.visibility, 'public'),
+          ne(users.id, viewer.id),
+          q ? ilike(users.username, like) : undefined,
+        ),
+      )
+      .groupBy(users.id, users.username)
+      .orderBy(asc(users.username))
+      .limit(100);
+    return { players: rows };
   });
 
   app.get('/api/me/settings', async (req, reply) => {

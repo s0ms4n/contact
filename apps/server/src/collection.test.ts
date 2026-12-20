@@ -128,3 +128,33 @@ describe('collection', () => {
     expect((await call('PUT', '/api/me/settings', alice, { visibility: 'secret' })).statusCode).toBe(400);
   });
 });
+
+describe('player directory', () => {
+  it('requires a session', async () => {
+    expect((await call('GET', '/api/players')).statusCode).toBe(401);
+  });
+
+  it('lists other players with public collections, never yourself or private ones, and searches by name', async () => {
+    const carol = cookieOf(
+      await call('POST', '/api/auth/register', undefined, { username: 'carol', password: 'password123' }),
+    );
+    await call('PUT', '/api/me/settings', alice, { visibility: 'private' });
+    const names = async (cookie: string, q = '') =>
+      (
+        (await call('GET', `/api/players?q=${encodeURIComponent(q)}`, cookie)).json().players as {
+          username: string;
+        }[]
+      ).map((p) => p.username);
+    expect(await names(bob)).toEqual(['carol']); // alice is private, bob is himself
+    await call('PUT', '/api/me/settings', alice, { visibility: 'public' });
+    expect(await names(bob)).toEqual(['alice', 'carol']);
+    expect(await names(carol)).toEqual(['alice', 'bob']);
+    expect(await names(bob, 'ALI')).toEqual(['alice']); // case-insensitive
+    expect(await names(bob, 'zzz')).toEqual([]);
+    expect(await names(bob, '%')).toEqual([]); // wildcards are taken literally
+    const alicePlayer = (await call('GET', '/api/players?q=alice', bob)).json().players[0];
+    expect(alicePlayer.distinct).toBeGreaterThanOrEqual(1);
+    expect(alicePlayer.copies).toBeGreaterThanOrEqual(alicePlayer.distinct);
+    expect((await call('GET', '/api/players?q=' + 'x'.repeat(500), bob)).statusCode).toBe(200);
+  });
+});
