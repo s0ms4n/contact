@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased: simulator update
+
+- **Opening roll.** The first thing at the table is a D20 for each player; the higher roller chooses who goes first.
+- **Scenes** are only ever in the Scene Deck and the Scene Area. Click the Scene Deck to draw one. Every turn adds a
+  Scene automatically, a player's first turn included (so two on turn 1: the setup Scene and the turn's).
+- **Main Character** can be promoted from its menu, and it steps along the Story cards one at a time.
+- **New board layout**: dotted Story and Scene areas, Stories lying on their side with their Plan lying across the top,
+  slightly overlapping, until revealed. Cards are a little larger; hovering a Story shows it as large as other cards.
+- **Hand limit**: passing the turn with more than 10 cards asks which to discard.
+- **Counters**: hold **C** and hover one of your cards to add (click) or remove (Shift-click, right-click) counters.
+- Cards **glide** when drawn, played or promoted, and Scenes and Plans turn over when flipped.
+- **Sound** cues for turn changes, promotions (rising with each Stage), the win and the opening roll, all quiet.
+- **Table settings** (top right): card size, sound on/off, volume. Both are remembered.
+- The resolution zone shows each card's text. Items and tokens on a character are much easier to click.
+
 ## 1.0.4
 
 - **Shared collections need no account.** A public collection opens from its `/collection/<username>` link for people who

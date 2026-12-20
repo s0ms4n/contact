@@ -109,8 +109,16 @@ export function describeEvent(e: GameEvent, c: LogCtx): string | null {
       return `Turn ${e.n}: ${who}`;
     case 'phase':
       return `${who} moved to the ${e.text} phase`;
+    case 'opening': {
+      const r = d.rolls as [number, number] | undefined;
+      return r
+        ? `Opening roll: ${c.who(0)} ${r[0]}, ${c.who(1)} ${r[1]}. ${who} chooses who goes first`
+        : 'Opening roll';
+    }
     case 'setup':
-      return 'Plans and starting Scenes placed';
+      return e.text === 'First player chosen'
+        ? `${who} chose ${c.who(d.first as Seat)} to go first`
+        : 'Plans and starting Scenes placed';
     case 'mulligan':
       return `${who} took a mulligan`;
     case 'move': {

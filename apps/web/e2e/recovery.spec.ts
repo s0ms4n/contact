@@ -1,5 +1,13 @@
 import { expect, test } from '@playwright/test';
-import { controlSocket, newPlayer, sendMessage, socketState, startGame, makeLegalDeck } from './helpers';
+import {
+  chooseFirstViaSocket,
+  controlSocket,
+  newPlayer,
+  sendMessage,
+  socketState,
+  startGame,
+  makeLegalDeck,
+} from './helpers';
 
 const banner = (page: import('@playwright/test').Page) =>
   page.getByRole('status').filter({ hasText: 'Connection lost' });
@@ -84,6 +92,7 @@ test.describe('retry and recovery', () => {
     expect(after.gameStatus).toBe('setup');
 
     // and the game is still live for both: each keeps their opening hand, and play begins
+    await chooseFirstViaSocket(g);
     await sendMessage(g.host.page, { t: 'game.action', action: { type: 'keep' } });
     await sendMessage(g.guest.page, { t: 'game.action', action: { type: 'keep' } });
     for (const p of [g.host.page, g.guest.page])
@@ -97,6 +106,7 @@ test.describe('retry and recovery', () => {
     await g.host.page.reload();
     await expect.poll(() => socketState(g.host.page).then((s) => s.gameStatus)).toBe('setup');
 
+    await chooseFirstViaSocket(g);
     let swallowed = false;
     ctl.keep = (m) => !(m.t === 'game.update' && !swallowed && (swallowed = true)); // lose exactly one update
     await sendMessage(g.guest.page, { t: 'game.action', action: { type: 'keep' } });

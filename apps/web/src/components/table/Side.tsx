@@ -7,6 +7,7 @@ import { act, useTableUi } from '../../lib/tableUi';
 import { useSocket } from '../../lib/socket';
 import type { EventBatch } from '../../lib/game';
 import { defOf, describeEvent, type Defs, type Seat } from '../../lib/tableModel';
+import { isLandscape } from '../../lib/cards';
 
 /** The effects that are going off right now, and what they target. Cards stay where they are; this only shows them. */
 export function ResolutionZone({ view, defs }: { view: GameView; defs: Defs }) {
@@ -61,6 +62,14 @@ export function ResolutionZone({ view, defs }: { view: GameView; defs: Defs }) {
                 </div>
               </div>
             </div>
+            {d?.text && (
+              <p
+                className="mt-2 whitespace-pre-line rounded-lg bg-bg/50 px-2 py-1.5 text-xs leading-relaxed text-ink/85"
+                data-testid="resolution-text"
+              >
+                {d.text}
+              </p>
+            )}
             {mine && (
               <div className="mt-2 flex gap-2">
                 <button
@@ -100,9 +109,13 @@ export function Preview({ view, defs }: { view: GameView; defs: Defs }) {
   }, [id]);
   const d = defOf(defs, view, id);
   if (!id || !d) return null;
+  // A Story card lies on its side, so it is drawn as wide as the others are tall: the same size on screen.
+  const wide = isLandscape(d);
   return (
     <div
-      className={`pointer-events-none fixed top-[7.5rem] z-30 w-[300px] ${left ? 'left-4' : 'right-[300px] mr-4'}`}
+      className={`pointer-events-none fixed top-[7.5rem] z-30 ${left ? 'left-4' : 'right-[300px] mr-4'}`}
+      style={{ width: wide ? 'min(420px, 38vw)' : 300 }}
+      data-testid="preview"
       aria-hidden
     >
       <div className="pop-in rounded-2xl p-1.5 shadow-2xl ring-1 ring-white/10">

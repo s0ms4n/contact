@@ -1,0 +1,173 @@
+import { expect, test, type Page } from '@playwright/test';
+import { cardEl, doAction, menuItem, startAndKeep } from './helpers';
+
+/** What the table's own copy of the game says about the viewer (and the opponent). */
+const mine = (p: Page) =>
+  p.evaluate(() => {
+    const v = (window as any).__contact.socket.getState().game.view;
+    const me = v.players[v.viewer];
+    const opp = v.players[1 - v.viewer];
+    return {
+      viewer: v.viewer as number,
+      active: v.turn.active as number,
+      phase: v.turn.phase as string,
+      hand: me.hand as string[],
+      scenes: me.scenes as string[],
+      sceneDeck: me.sceneDeck.length as number,
+      mc: me.mainCharacter as string,
+      stage: me.stage as number,
+      stories: me.stories as string[],
+      oppScenes: opp.scenes.length as number,
+    };
+  });
+
+test.describe('simulator: the v1.1 table', () => {
+  test('every first turn adds a Scene on top of the setup Scene, and clicking the Scene Deck draws one', async ({
+    browser,
+  }) => {
+    const g = await startAndKeep(browser);
+    const a = g.first.page;
+    const b = g.second.page;
+    const first = await mine(a);
+    expect(first.scenes).toHaveLength(2); // the one set up, and the one the turn added
+    expect((await mine(b)).scenes).toHaveLength(1); // the other player has not had a turn yet
+    const before = first.sceneDeck;
+    await a
+      .getByRole('button', { name: /^Scene Deck: / })
+      .last()
+      .click();
+    await expect.poll(async () => (await mine(a)).scenes.length).toBe(3);
+    expect((await mine(a)).sceneDeck).toBe(before - 1);
+    await expect(a.getByTestId('my-scenes').locator('[data-cid]')).toHaveCount(3);
+    // the other player sees it too, in the same area
+    await expect(b.getByTestId('opp-scenes').locator('[data-cid]')).toHaveCount(3);
+    await g.close();
+  });
+
+  test('Scenes can not leave the Scene zones, and the menu does not offer to', async ({ browser }) => {
+    const g = await startAndKeep(browser);
+    const a = g.first.page;
+    const scene = (await mine(a)).scenes[0]!;
+    expect(await doAction(a, { type: 'move', card: scene, to: { zone: 'hand' } })).toContain('scene-stays');
+    expect(await doAction(a, { type: 'move', card: scene, to: { zone: 'retirement' } })).toContain(
+      'scene-stays',
+    );
+    await g.close();
+  });
+
+  test('the Main Character promotes from its menu and steps along the Story track', async ({ browser }) => {
+    const g = await startAndKeep(browser);
+    const a = g.first.page;
+    await expect(a.getByTestId('my-mc')).toHaveAttribute('data-stage', '0');
+    const mc = (await mine(a)).mc;
+    await cardEl(a, mc).click();
+    await expect(menuItem(a, /^Promote to Story I$/)).toBeVisible();
+    await menuItem(a, /Promote, even past a Plan/).click();
+    await expect(a.getByTestId('my-mc')).toHaveAttribute('data-stage', '1');
+    const x1 = (await a.getByTestId('my-mc').boundingBox())!.x;
+    await cardEl(a, mc).click();
+    await expect(menuItem(a, /^Promote to Story II$/)).toBeVisible();
+    await menuItem(a, /Promote, even past a Plan/).click();
+    await expect(a.getByTestId('my-mc')).toHaveAttribute('data-stage', '2');
+    await expect.poll(async () => (await a.getByTestId('my-mc').boundingBox())!.x).toBeGreaterThan(x1 + 40);
+    // the other player watches the same move
+    await expect(g.second.page.getByTestId('opp-mc')).toHaveAttribute('data-stage', '2');
+    await g.close();
+  });
+
+  test('Plans lie sideways over their Story and Story and Scene areas are marked out', async ({
+    browser,
+  }) => {
+    const g = await startAndKeep(browser);
+    const a = g.first.page;
+    await expect(a.getByTestId('my-story')).toBeVisible();
+    await expect(a.getByTestId('my-scenes-area')).toBeVisible();
+    const plan = a.getByTestId('my-plan-1');
+    const story = (await mine(a)).stories[0]!;
+    const p = (await plan.boundingBox())!;
+    const s = (await cardEl(a, story).boundingBox())!;
+    expect(p.width).toBeGreaterThan(p.height); // lying down
+    expect(p.y + p.height).toBeGreaterThan(s.y); // tucked over the top of the Story...
+    expect(p.y + p.height).toBeLessThan(s.y + s.height * 0.4); // ...only slightly
+    await g.close();
+  });
+
+  test('holding C while hovering a card adds and removes counters', async ({ browser }) => {
+    const g = await startAndKeep(browser);
+    const a = g.first.page;
+    const mc = (await mine(a)).mc;
+    await cardEl(a, mc).hover();
+    await a.keyboard.down('c');
+    const controls = a.getByTestId('counter-controls');
+    await expect(controls).toBeVisible();
+    await controls.getByRole('button', { name: 'Add a counter' }).click();
+    await controls.getByRole('button', { name: 'Add a counter' }).click();
+    await expect(controls).toContainText('● 2');
+    await controls.getByRole('button', { name: 'Remove a counter' }).click();
+    await expect(controls).toContainText('● 1');
+    await a.keyboard.up('c');
+    await expect(controls).toHaveCount(0);
+    await expect(cardEl(a, mc)).toContainText('● 1');
+    // the opponent sees it on the card
+    await expect(g.second.page.locator(`[data-cid="${mc}"]`).first()).toContainText('● 1');
+    await g.close();
+  });
+
+  test('passing the turn over the hand limit asks which cards to discard', async ({ browser }) => {
+    const g = await startAndKeep(browser);
+    const a = g.first.page;
+    const limit = 10;
+    for (let i = 0; i < 8; i++) await doAction(a, { type: 'draw' });
+    const hand = (await mine(a)).hand.length;
+    expect(hand).toBeGreaterThan(limit);
+    const excess = hand - limit;
+    // turns 1 and 2 have no Contact, so the Main Phase leads straight to the End Phase
+    await doAction(a, { type: 'next_phase' });
+    await expect.poll(async () => (await mine(a)).phase).toBe('end');
+    await a.getByRole('button', { name: 'Pass the turn' }).click();
+    const dialog = a.getByRole('dialog');
+    await expect(dialog.getByTestId('discard-text')).toContainText(`Choose ${excess}`);
+    const confirm = dialog.getByRole('button', { name: /^Discard \d+ and pass the turn$/ });
+    await expect(confirm).toBeDisabled();
+    const picks = dialog.getByRole('button', { name: /^Discard / }).filter({ hasNotText: 'pass the turn' });
+    for (let i = 0; i < excess; i++) await picks.nth(i).click();
+    await expect(confirm).toBeEnabled();
+    await confirm.click();
+    await expect.poll(async () => (await mine(a)).active).not.toBe((await mine(a)).viewer);
+    expect((await mine(a)).hand.length).toBe(limit);
+    await g.close();
+  });
+
+  test('the card size setting scales the cards, and survives a reload', async ({ browser }) => {
+    const g = await startAndKeep(browser);
+    const a = g.first.page;
+    const mc = (await mine(a)).mc;
+    const width = async () => (await cardEl(a, mc).boundingBox())!.width;
+    const base = await width();
+    await a.getByRole('button', { name: 'Table settings' }).click();
+    await a.getByLabel('Card size').fill('1.3');
+    await expect.poll(width).toBeGreaterThan(base * 1.2);
+    await a.reload();
+    await expect(a.getByTestId('board')).toBeVisible();
+    await expect.poll(width).toBeGreaterThan(base * 1.2);
+    await g.close();
+  });
+
+  test('a Story card shows as large as the other cards when hovered, and the resolution zone lists card text', async ({
+    browser,
+  }) => {
+    const g = await startAndKeep(browser);
+    const a = g.first.page;
+    const { stories, hand } = await mine(a);
+    await cardEl(a, hand[0]!).hover();
+    const portrait = (await a.getByTestId('preview').boundingBox())!;
+    await cardEl(a, stories[1]!).hover();
+    const story = (await a.getByTestId('preview').boundingBox())!;
+    expect(story.width).toBeGreaterThan(portrait.height * 0.85);
+    await a.mouse.move(5, 400);
+    await cardEl(a, stories[1]!).click();
+    await menuItem(a, 'Show in the resolution zone').click();
+    await expect(a.getByTestId('resolution-text').first()).not.toBeEmpty();
+    await g.close();
+  });
+});

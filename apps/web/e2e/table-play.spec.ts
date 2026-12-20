@@ -93,7 +93,7 @@ test.describe('table mechanics', () => {
     await expect.poll(async () => (await gameView(a))!.known.length).toBeGreaterThan(0);
     await cardEl(a, id).click();
     await menuItem(a, 'Add a counter').click();
-    await expect(cardEl(a, id)).toContainText('C1');
+    await expect(cardEl(a, id)).toContainText('● 1');
     await cardEl(a, id).click();
     await menuItem(a, 'Clear modifiers').click();
     await expect(cardEl(a, id)).not.toContainText(/\d+ Insp/);

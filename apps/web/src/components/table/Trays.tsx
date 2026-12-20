@@ -1,6 +1,6 @@
 import type { GameView } from '@contact/engine';
 import { act } from '../../lib/tableUi';
-import { sides, type Defs } from '../../lib/tableModel';
+import { defOf, sides, type Defs } from '../../lib/tableModel';
 import { GameCard } from './GameCard';
 
 /**
@@ -9,6 +9,12 @@ import { GameCard } from './GameCard';
  */
 export function Trays({ view, defs }: { view: GameView; defs: Defs }) {
   const { me, opp } = sides(view);
+  // Scenes can only go back to the Scene Deck or into the Scene Area, never to the hand or the main deck
+  const isScene = (id: string) => defOf(defs, view, id)?.type === 'scene';
+  const toHand = (id: string) =>
+    void act({ type: 'move', card: id, to: isScene(id) ? { zone: 'scenes' } : { zone: 'hand' } });
+  const toDeck = (id: string, pos: 'top' | 'bottom') =>
+    void act({ type: 'move', card: id, to: { zone: isScene(id) ? 'sceneDeck' : 'deck', pos } });
   const trays = [
     { key: 'looking', title: 'Your private look at the top of the deck', cards: me.looking, mine: true },
     { key: 'revealed-me', title: 'You revealed', cards: me.revealed, mine: true },
@@ -29,29 +35,19 @@ export function Trays({ view, defs }: { view: GameView; defs: Defs }) {
               <>
                 <button
                   className="rounded-md bg-raised px-2 py-0.5 hover:bg-line"
-                  onClick={() =>
-                    t.cards.forEach((id) => void act({ type: 'move', card: id, to: { zone: 'hand' } }))
-                  }
+                  onClick={() => t.cards.forEach(toHand)}
                 >
                   All to hand
                 </button>
                 <button
                   className="rounded-md bg-raised px-2 py-0.5 hover:bg-line"
-                  onClick={() =>
-                    t.cards.forEach(
-                      (id) => void act({ type: 'move', card: id, to: { zone: 'deck', pos: 'bottom' } }),
-                    )
-                  }
+                  onClick={() => t.cards.forEach((id) => toDeck(id, 'bottom'))}
                 >
                   All to the bottom
                 </button>
                 <button
                   className="rounded-md bg-raised px-2 py-0.5 hover:bg-line"
-                  onClick={() =>
-                    [...t.cards]
-                      .reverse()
-                      .forEach((id) => void act({ type: 'move', card: id, to: { zone: 'deck', pos: 'top' } }))
-                  }
+                  onClick={() => [...t.cards].reverse().forEach((id) => toDeck(id, 'top'))}
                 >
                   All back on top
                 </button>

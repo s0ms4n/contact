@@ -44,7 +44,10 @@ and is re-sent on every change, including connection changes.
   (`data.update` / `data.ended` tell the UI whether to animate in, update targets or fade out). A card shown from a hand is
   added to `view.cards` for the opponent while it is shown, and removed again when the entry ends.
 - `chat {text}` -> `chat {message}` to both; the last 100 messages arrive with each snapshot.
-- Phases of the engine: `setup` (everyone must `keep` or `mulligan`), `playing`, `over` (`winner`, `reason`).
+- Opening: `view.opening {rolls, chooser, chosen, rerolls}`. The `chooser` (higher D20) sends `choose_first {first}`;
+  only then can `keep`/`mulligan` start the game. Errors: `not-chooser`, `already-chosen`. Also new: `draw_scene {}`
+  and an optional `lane` on `promote`.
+- Phases of the engine: `setup` (everyone must `choose_first`, then `keep` or `mulligan`), `playing`, `over` (`winner`, `reason`).
 
 ## What a view contains
 

@@ -368,3 +368,30 @@ body {
     animation: none;
   }
 }
+
+/* the opening D20: tumbles while it rolls */
+@keyframes d20-tumble {
+  0% {
+    transform: rotate(0deg) scale(0.9);
+  }
+  25% {
+    transform: rotate(140deg) scale(1.08);
+  }
+  50% {
+    transform: rotate(290deg) scale(0.95);
+  }
+  75% {
+    transform: rotate(430deg) scale(1.06);
+  }
+  100% {
+    transform: rotate(720deg) scale(1);
+  }
+}
+.d20-tumble {
+  animation: d20-tumble 0.75s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .d20-tumble {
+    animation: none;
+  }
+}

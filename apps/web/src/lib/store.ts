@@ -61,14 +61,24 @@ export function errorText(e: unknown): string {
 
 // ---- display settings (local to this browser) ----
 export const CARD_SIZE = { min: 100, max: 260, step: 10, default: 140 };
+/** How big the cards are at the simulator table, as a multiple of the default size. */
+export const TABLE_SCALE = { min: 0.8, max: 1.5, step: 0.05, default: 1 };
 interface Settings {
   holo: boolean;
   background: boolean;
   /** Minimum width in pixels of a card in the browsing grids (collection, card list, deck builder). */
   cardSize: number;
-  set(p: Partial<Pick<Settings, 'holo' | 'background' | 'cardSize'>>): void;
+  /** Simulator: card size multiplier, sound effects on/off and their volume (0 to 1). */
+  tableScale: number;
+  sound: boolean;
+  volume: number;
+  set(
+    p: Partial<Pick<Settings, 'holo' | 'background' | 'cardSize' | 'tableScale' | 'sound' | 'volume'>>,
+  ): void;
 }
 const KEY = 'contact.settings';
+const clamp = (n: unknown, lo: number, hi: number, d: number) =>
+  Math.min(hi, Math.max(lo, typeof n === 'number' && Number.isFinite(n) ? n : d));
 function clampSize(n: unknown): number {
   const v = typeof n === 'number' && Number.isFinite(n) ? n : CARD_SIZE.default;
   return Math.min(CARD_SIZE.max, Math.max(CARD_SIZE.min, Math.round(v)));
@@ -84,9 +94,17 @@ export const useSettings = create<Settings>((set, get) => ({
   holo: saved.holo ?? true,
   background: saved.background ?? true,
   cardSize: clampSize(saved.cardSize),
+  tableScale: clamp(saved.tableScale, TABLE_SCALE.min, TABLE_SCALE.max, TABLE_SCALE.default),
+  sound: saved.sound ?? true,
+  volume: clamp(saved.volume, 0, 1, 0.6),
   set(p) {
-    set(p.cardSize === undefined ? p : { ...p, cardSize: clampSize(p.cardSize) });
-    const { holo, background, cardSize } = get();
-    localStorage.setItem(KEY, JSON.stringify({ holo, background, cardSize }));
+    const next = { ...p };
+    if (p.cardSize !== undefined) next.cardSize = clampSize(p.cardSize);
+    if (p.tableScale !== undefined)
+      next.tableScale = clamp(p.tableScale, TABLE_SCALE.min, TABLE_SCALE.max, TABLE_SCALE.default);
+    if (p.volume !== undefined) next.volume = clamp(p.volume, 0, 1, 0.6);
+    set(next);
+    const { holo, background, cardSize, tableScale, sound, volume } = get();
+    localStorage.setItem(KEY, JSON.stringify({ holo, background, cardSize, tableScale, sound, volume }));
   },
 }));

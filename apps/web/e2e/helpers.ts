@@ -279,9 +279,46 @@ export const gameView = (page: Page) =>
     };
   });
 
+/**
+ * The opening D20 roll: whoever rolled higher gets two buttons. This clicks "I'll go first" for them, so the game goes
+ * on to the mulligan step. (Which player that is depends on the dice, so it checks both pages.)
+ */
+export async function chooseFirst(g: { host: { page: Page }; guest: { page: Page } }) {
+  const pages = [g.host.page, g.guest.page];
+  const btn = (p: Page) => p.getByRole('button', { name: /^I.ll go first$/ });
+  await expect
+    .poll(async () => (await Promise.all(pages.map((p) => btn(p).count()))).some((n) => n > 0), {
+      timeout: 15_000,
+    })
+    .toBe(true);
+  for (const p of pages) if (await btn(p).count()) return void (await btn(p).click());
+}
+
+/** Same, straight over the socket, for tests that drive the game without the screen. */
+export async function chooseFirstViaSocket(g: { host: { page: Page }; guest: { page: Page } }) {
+  for (const page of [g.host.page, g.guest.page]) {
+    const mine = await page.evaluate(() => {
+      const v = (window as any).__contact.socket.getState().game?.view;
+      return v?.opening && !v.opening.chosen && v.opening.chooser === v.viewer ? (v.viewer as 0 | 1) : null;
+    });
+    if (mine !== null) {
+      await sendMessage(page, { t: 'game.action', action: { type: 'choose_first', first: mine } });
+      // wait until both screens have heard, so a test that then drops an update drops the one it means to
+      for (const p of [g.host.page, g.guest.page])
+        await expect
+          .poll(() =>
+            p.evaluate(() => (window as any).__contact.socket.getState().game?.view.opening?.chosen === true),
+          )
+          .toBe(true);
+      return;
+    }
+  }
+}
+
 /** Both players keep their opening hands. Returns who moves first and who does not. */
 export async function startAndKeep(browser: Browser) {
   const g = await startGame(browser);
+  await chooseFirst(g);
   for (const p of [g.host.page, g.guest.page]) await p.getByRole('button', { name: 'Keep' }).click();
   for (const p of [g.host.page, g.guest.page]) await expect(p.getByTestId('board')).toBeVisible();
   const hostFirst = (await gameView(g.host.page))!.turn.active === (await gameView(g.host.page))!.viewer;

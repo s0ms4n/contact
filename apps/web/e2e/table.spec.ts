@@ -1,5 +1,14 @@
 import { expect, test } from '@playwright/test';
-import { cardEl, gameView, handCardOfType, menuItem, startAndKeep, startGame, watchErrors } from './helpers';
+import {
+  cardEl,
+  chooseFirst,
+  gameView,
+  handCardOfType,
+  menuItem,
+  startAndKeep,
+  startGame,
+  watchErrors,
+} from './helpers';
 
 test.describe('game table', () => {
   test('opening hands: you see yours, the opponent only sees backs; a mulligan is final', async ({
@@ -9,6 +18,13 @@ test.describe('game table', () => {
     const errors = [watchErrors(g.host.page), watchErrors(g.guest.page)];
     const { page } = g.host;
     await expect(page.getByTestId('setup')).toBeVisible();
+    // the first thing on the table is the opening roll: two dice, and the higher roller chooses
+    await expect(page.getByTestId('opening-roll')).toBeVisible();
+    await expect(page.getByTestId('opening-roll').getByTestId('d20-value')).toHaveCount(2);
+    await expect(page.getByRole('button', { name: 'Keep' })).toHaveCount(0); // no hands yet
+    await chooseFirst(g);
+    await expect(page.getByTestId('first-player')).toBeVisible();
+    await expect(g.guest.page.getByTestId('first-player')).toBeVisible();
     await expect(page.getByTestId('setup').locator('[data-cid]')).toHaveCount(5);
     const before = (await gameView(page))!.hand.join();
     await page.getByRole('button', { name: 'Mulligan' }).click();
@@ -98,7 +114,7 @@ test.describe('game table', () => {
     await menuItem(a, /Draw an arrow/).click();
     await expect(a.getByRole('status').filter({ hasText: 'Click the card to point' })).toBeVisible();
     // the opponent's Story card is at the top of the table
-    await a.getByLabel('Main Character and Story').first().locator('[data-cid]').first().click();
+    await a.getByTestId('opp-story').locator('[data-cid]').first().click();
     await expect(b.getByTestId('fx-arrow')).toBeVisible();
     await expect(b.getByTestId('fx-arrow')).toHaveCount(0, { timeout: 8000 });
     await expect(b.getByTestId('fx-ping')).toHaveCount(0, { timeout: 8000 });

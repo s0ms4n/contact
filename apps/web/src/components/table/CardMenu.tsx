@@ -29,7 +29,21 @@ export function CardMenu({ view, defs }: { view: GameView; defs: Defs }) {
 
     if (mine && at) {
       const z = at.zone;
-      if ((z === 'hand' || z === 'revealed' || z === 'looking') && d) {
+      if ((z === 'hand' || z === 'revealed' || z === 'looking') && d?.type === 'scene') {
+        // Scenes only live in the Scene Deck and the Scene Area
+        out.push({
+          label: 'To the Scene Area',
+          run: () => void act({ type: 'move', card: id, to: { zone: 'scenes' } }),
+        });
+        out.push({
+          label: 'To the top of the Scene Deck',
+          run: () => void act({ type: 'move', card: id, to: { zone: 'sceneDeck', pos: 'top' } }),
+        });
+        out.push({
+          label: 'To the bottom of the Scene Deck',
+          run: () => void act({ type: 'move', card: id, to: { zone: 'sceneDeck', pos: 'bottom' } }),
+        });
+      } else if ((z === 'hand' || z === 'revealed' || z === 'looking') && d) {
         if (d.type === 'item')
           out.push({ label: 'Play on a character…', run: () => setMode({ kind: 'adorn', card: id }) });
         else if (d.type === 'character' || d.type === 'event')
@@ -133,11 +147,26 @@ export function CardMenu({ view, defs }: { view: GameView; defs: Defs }) {
           run: () => void act({ type: 'resolve_start', card: id, label: 'From Retirement' }),
         });
       }
-      if (z === 'story')
+      if (z === 'story') {
+        if (d?.type === 'main_character') {
+          const stage = view.players[c.owner].stage;
+          if (stage < 4) {
+            out.push({
+              label: `Promote to Story ${['I', 'II', 'III', 'IV'][stage]}`,
+              run: () => void act({ type: 'promote' }),
+            });
+            out.push({
+              label: 'Promote, even past a Plan',
+              hint: 'Skips the check for your opponent’s Plan on that stage',
+              run: () => void act({ type: 'promote', force: true }),
+            });
+          }
+        }
         out.push({
           label: 'Show in the resolution zone',
           run: () => void act({ type: 'resolve_start', card: id, label: 'Story' }),
         });
+      }
     }
 
     if (resolving.length) {

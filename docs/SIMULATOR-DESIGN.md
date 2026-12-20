@@ -6,14 +6,14 @@ automates only what is purely mechanical. Card text is shown beside the card; no
 
 ## What is automatic
 
-| Step                       | Automatic behaviour                                                                                                                                              |
-| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Setup                      | Shuffle, draw 5, one free mulligan each, place 4 Plans, place the starting Scene (first player's face-down, second player's face-up), coin flip for first player |
-| Start of turn              | Untap, draw 1 (not on the game's first turn), add the top Scene face-up (not on a player's first turn, ruling R8)                                                |
-| Contact phase              | Skipped for the first two turns                                                                                                                                  |
-| End of turn                | "Until end of turn" and "this Contact" modifiers expire                                                                                                          |
-| Game end                   | Stage IV reached, or drawing from an empty deck, ends the game                                                                                                   |
-| Leaving the Adventure Area | Attached Items go to Retirement, Presents and Treats are removed, modifiers from that card end                                                                   |
+| Step                       | Automatic behaviour                                                                                                                                                                                        |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Setup                      | Shuffle, draw 5, one free mulligan each, place 4 Plans, place the starting Scene (first player's face-down, second player's face-up), D20 roll-off: the higher roller chooses who goes first (ties reroll) |
+| Start of turn              | Untap, draw 1 (not on the game's first turn), add the top Scene face-up (on every turn, first turns included, ruling R8)                                                                                   |
+| Contact phase              | Skipped for the first two turns                                                                                                                                                                            |
+| End of turn                | "Until end of turn" and "this Contact" modifiers expire                                                                                                                                                    |
+| Game end                   | Stage IV reached, or drawing from an empty deck, ends the game                                                                                                                                             |
+| Leaving the Adventure Area | Attached Items go to Retirement, Presents and Treats are removed, modifiers from that card end                                                                                                             |
 
 Everything else is a player action, with **warnings instead of blocks** where the rules would object (not your turn,
 a slot you can't use, hand over 10 at end of turn). Hard errors exist only for things that would corrupt the table
@@ -90,7 +90,12 @@ a spell can sit in the hand, an Appear effect on a character in play, an Event a
 
 ## Rulings (named, one line each in `src/rulings.ts`)
 
-- R8 `firstTurnAddsScene` = false. The guide's walkthrough gives each player 1 Scene on their first turn, so the starting
-  Scene is that Scene.
+- R8 `firstTurnAddsScene` = true (changed in 1.1). Every turn adds a Scene, so on its first turn a player has two: the one
+  set up and the one the turn added.
+- Opening roll-off: `createGame` rolls a D20 for each player (ties reroll). The higher roller sends `choose_first`; until
+  they do, nobody may keep or mulligan. Games saved before this have no `opening` and start as before.
+- Scenes never leave the Scene Deck and Scene Area (`scene-stays`, except to the revealed/looking trays). `draw_scene`
+  turns the top Scene face up into the Scene Area by hand; `promote` without a `lane` moves the Main Character up a Story
+  at any time (Plan block and Stage IV win still apply), which the table uses for hand promotion.
 - Only the game's very first turn skips the draw; the second player draws normally (decided).
 - R10 hand limit 10 is a warning, not a block.

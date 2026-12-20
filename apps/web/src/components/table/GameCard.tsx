@@ -1,4 +1,4 @@
-import { memo, type DragEvent, type ReactNode } from 'react';
+import { memo, useRef, type DragEvent, type ReactNode } from 'react';
 import type { GameView } from '@contact/engine';
 import { STORY_WIDTH, foilTier, isLandscape } from '../../lib/cards';
 import { act, useTableUi } from '../../lib/tableUi';
@@ -7,6 +7,7 @@ import { CardArt } from '../CardArt';
 import { HoloCard } from '../HoloCard';
 import { useLookUrl } from '../../lib/appearance';
 import { useSocket } from '../../lib/socket';
+import { useGlide, useTurnOver } from '../../lib/flip';
 
 export const CARD_MIME = 'application/x-contact-card';
 
@@ -82,8 +83,7 @@ function Badges({ view, id, defs }: { view: GameView; id: string; defs: Defs }) 
           style={{ fontSize: 'calc(var(--cw) * 0.15)' }}
           title={k}
         >
-          {k.slice(0, 1).toUpperCase()}
-          {n}
+          {k === 'counter' ? `● ${n}` : `${k.slice(0, 1).toUpperCase()}${n}`}
         </span>
       ))}
     </div>
@@ -125,10 +125,19 @@ export const GameCard = memo(function GameCard({
   const hidden = isHidden(id) || !c || !def;
   const faceDown = back || c?.faceDown || hidden;
   const attached = showAttached ? attachmentsOf(view, id) : [];
+  const root = useRef<HTMLDivElement>(null);
+  const face = useRef<HTMLDivElement>(null);
+  useGlide(root, id, !hidden);
+  useTurnOver(face, !!faceDown);
+  // holding C while the pointer is over a card turns clicks into counters
+  const counting = useTableUi((s) => s.counting && s.hovered === id) && mine && !hidden;
+  const counters = c?.markers.counter ?? 0;
+  const bump = (delta: number) => void act({ type: 'marker', card: id, key: 'counter', delta });
 
   const onClick = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (hidden) return;
+    if (useTableUi.getState().counting && mine) return bump(e.shiftKey ? -1 : 1);
     if (e.altKey) return void act({ type: 'ping', card: id });
     pick(id, e.currentTarget.getBoundingClientRect());
   };
@@ -139,8 +148,17 @@ export const GameCard = memo(function GameCard({
     useTableUi.getState().select(null);
   };
 
+  const onContext = (e: React.MouseEvent) => {
+    if (!useTableUi.getState().counting || !mine || hidden) return;
+    e.preventDefault();
+    e.stopPropagation();
+    bump(-1);
+  };
+
   return (
     <div
+      ref={root}
+      onContextMenu={onContext}
       data-cid={hidden ? undefined : id}
       data-testid={hidden ? undefined : `card-${id}`}
       draggable={mine && !hidden}
@@ -148,7 +166,7 @@ export const GameCard = memo(function GameCard({
       onClick={onClick}
       onMouseEnter={() => !hidden && !faceDown && useTableUi.getState().hover(id)}
       onMouseLeave={() => useTableUi.getState().hover(null)}
-      className={`game-card relative shrink-0 ${modeKind !== 'none' && !hidden ? 'cursor-crosshair' : 'cursor-pointer'} ${selected ? 'z-20' : ''} ${className}`}
+      className={`game-card relative isolate shrink-0 ${modeKind !== 'none' && !hidden ? 'cursor-crosshair' : 'cursor-pointer'} ${selected ? 'z-20' : ''} ${className}`}
       style={{ width: `calc(var(--cw) * ${def && isLandscape(def) ? scale * STORY_WIDTH : scale})` }}
       role={hidden ? undefined : 'button'}
       aria-label={
@@ -157,19 +175,21 @@ export const GameCard = memo(function GameCard({
           : `${faceDown && !mine ? 'Face-down card' : (def?.name ?? 'card')}${c?.tapped ? ', tapped' : ''}`
       }
     >
+      {/* Items and tokens peek out beside the character: a wide, clickable strip each, above the table but behind the card */}
       {attached.map((a, i) => (
         <div
           key={a}
-          className="absolute left-[10%] top-0 -z-10"
-          style={{ width: '90%', transform: `translate(${(i + 1) * 12}%, ${(i + 1) * -9}%)` }}
+          className="absolute top-0 z-0"
+          style={{ left: `${24 + (i + 1) * 24}%`, width: '86%', transform: `translateY(-7%)` }}
         >
           <GameCard view={view} defs={defs} id={a} />
         </div>
       ))}
       <div
-        className={`origin-center transition-transform duration-200 ease-out ${c?.tapped && !noTap ? 'rotate-[88deg]' : ''} ${selected ? '-translate-y-1 scale-[1.04]' : ''}`}
+        className={`relative z-10 origin-center transition-transform duration-200 ease-out ${c?.tapped && !noTap ? 'rotate-[88deg]' : ''} ${selected ? '-translate-y-1 scale-[1.04]' : ''}`}
       >
         <div
+          ref={face}
           className={`${def && isLandscape(def) ? 'rounded-[3.6%/5%]' : 'rounded-[5%/3.6%]'} transition-shadow ${selected ? 'ring-2 ring-accent2 shadow-[0_0_18px_rgba(94,234,212,0.55)]' : ''}`}
         >
           {faceDown || !def ? (
@@ -192,6 +212,35 @@ export const GameCard = memo(function GameCard({
           )}
         </div>
         {!faceDown && <Badges view={view} id={id} defs={defs} />}
+        {counting && (
+          <div
+            className="absolute inset-x-0 top-1/2 z-30 flex -translate-y-1/2 items-center justify-center gap-[6%]"
+            data-testid="counter-controls"
+          >
+            <button
+              aria-label="Remove a counter"
+              className="grid aspect-square w-[26%] place-items-center rounded-full bg-pink font-bold text-bg shadow-lg"
+              style={{ fontSize: 'calc(var(--cw) * 0.2)' }}
+              onClick={(e) => (e.stopPropagation(), bump(-1))}
+            >
+              −
+            </button>
+            <span
+              className="grid min-w-[22%] place-items-center rounded-full bg-bg/90 px-2 py-0.5 font-bold ring-1 ring-line"
+              style={{ fontSize: 'calc(var(--cw) * 0.18)' }}
+            >
+              ● {counters}
+            </span>
+            <button
+              aria-label="Add a counter"
+              className="grid aspect-square w-[26%] place-items-center rounded-full bg-accent2 font-bold text-bg shadow-lg"
+              style={{ fontSize: 'calc(var(--cw) * 0.2)' }}
+              onClick={(e) => (e.stopPropagation(), bump(1))}
+            >
+              +
+            </button>
+          </div>
+        )}
         {children}
       </div>
     </div>

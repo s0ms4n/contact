@@ -19,6 +19,7 @@ export type Dialog =
   | { kind: 'mod'; card: string }
   | { kind: 'token'; card?: string } // with a card: add to it now; without: pick a token, then a character
   | { kind: 'browse'; seat: 0 | 1 }
+  | { kind: 'discard'; excess: number } // over the hand limit at the end of the turn: choose what to discard
   | { kind: 'help' };
 
 interface TableUi {
@@ -27,11 +28,14 @@ interface TableUi {
   anchor: DOMRect | null;
   dialog: Dialog | null;
   hovered: string | null;
+  /** True while the C key is held: hovering a card then adds and removes counters. */
+  counting: boolean;
   mode: Mode;
   notice: { text: string; at: number } | null;
   select(id: string | null, anchor?: DOMRect | null): void;
   openDialog(d: Dialog | null): void;
   hover(id: string | null): void;
+  setCounting(on: boolean): void;
   setMode(m: Mode): void;
   say(text: string): void;
 }
@@ -41,11 +45,13 @@ export const useTableUi = create<TableUi>((set) => ({
   anchor: null,
   dialog: null,
   hovered: null,
+  counting: false,
   mode: { kind: 'none' },
   notice: null,
   select: (id, anchor = null) => set({ selected: id, anchor: id ? anchor : null }),
   openDialog: (dialog) => set({ dialog, selected: null }),
   hover: (id) => set({ hovered: id }),
+  setCounting: (counting) => set({ counting }),
   setMode: (mode) => set({ mode, selected: null }),
   say: (text) => set({ notice: { text, at: Date.now() } }),
 }));

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { GameView } from '@contact/engine';
+import { defaultRulings, type GameView } from '@contact/engine';
 import type { Card } from '../../lib/cards';
 import { act, useTableUi } from '../../lib/tableUi';
 import { defOf, type Defs } from '../../lib/tableModel';
@@ -200,6 +200,7 @@ const KEYS: [string, string][] = [
   ['T', 'Tap or untap the card under the pointer'],
   ['P', 'Ping the card under the pointer'],
   ['Alt + click', 'Ping a card'],
+  ['Hold C', 'Hover a card to add or remove counters: click adds, Shift-click or right-click removes'],
   ['Esc', 'Cancel an arrow, target or menu'],
   ['Click a card', 'Open its menu (play, tap, move, modify…)'],
   ['Drag your card', 'Drop it on a slot, Retirement or your hand'],
@@ -236,6 +237,71 @@ function HelpDialog({ onClose }: { onClose(): void }) {
   );
 }
 
+/**
+ * Over the hand limit when passing the turn: choose which cards to discard to Retirement, then the turn passes.
+ * The turn only moves on once exactly enough are chosen.
+ */
+function DiscardDialog({
+  view,
+  defs,
+  excess,
+  onClose,
+}: {
+  view: GameView;
+  defs: Defs;
+  excess: number;
+  onClose(): void;
+}) {
+  const hand = view.players[view.viewer].hand;
+  const [chosen, setChosen] = useState<string[]>([]);
+  const toggle = (id: string) =>
+    setChosen((c) => (c.includes(id) ? c.filter((x) => x !== id) : c.length < excess ? [...c, id] : c));
+  const go = async () => {
+    for (const id of chosen) await act({ type: 'move', card: id, to: { zone: 'retirement' } });
+    onClose();
+    await act({ type: 'next_phase' });
+  };
+  return (
+    <Modal title="Discard down to your hand limit" onClose={onClose} wide>
+      <p className="mb-3 text-sm text-mute" data-testid="discard-text">
+        You have {hand.length} cards and the limit is {defaultRulings.handLimit}. Choose {excess} to discard to
+        Retirement ({chosen.length} of {excess} chosen).
+      </p>
+      <ul className="flex flex-wrap justify-center gap-3">
+        {hand.map((id) => {
+          const on = chosen.includes(id);
+          const d = defOf(defs, view, id);
+          return (
+            <li key={id}>
+              <button
+                aria-pressed={on}
+                aria-label={`${on ? 'Keep' : 'Discard'} ${d?.name ?? 'card'}`}
+                onClick={() => toggle(id)}
+                className={`relative block w-24 rounded-lg transition-transform sm:w-28 ${on ? 'ring-4 ring-pink -translate-y-1' : 'hover:-translate-y-0.5'}`}
+              >
+                {d && <CardArt card={d} />}
+                {on && (
+                  <span className="absolute inset-0 grid place-items-center rounded-lg bg-pink/35 text-3xl font-bold">
+                    ✕
+                  </span>
+                )}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      <div className="mt-4 flex justify-end gap-2">
+        <button className={btnGhost} onClick={onClose}>
+          Cancel
+        </button>
+        <button className={btnPrimary} disabled={chosen.length !== excess} onClick={() => void go()}>
+          Discard {excess} and pass the turn
+        </button>
+      </div>
+    </Modal>
+  );
+}
+
 /** Whichever window the player has opened over the table. */
 export function Dialogs({ view, defs }: { view: GameView; defs: Defs }) {
   const d = useTableUi((s) => s.dialog);
@@ -243,6 +309,8 @@ export function Dialogs({ view, defs }: { view: GameView; defs: Defs }) {
   if (!d) return null;
   if (d.kind === 'mod') return <ModDialog view={view} defs={defs} card={d.card} onClose={close} />;
   if (d.kind === 'token') return <TokenDialog view={view} defs={defs} card={d.card} onClose={close} />;
+  if (d.kind === 'discard')
+    return <DiscardDialog view={view} defs={defs} excess={d.excess} onClose={close} />;
   if (d.kind === 'browse') return <BrowseDialog view={view} defs={defs} seat={d.seat} onClose={close} />;
   return <HelpDialog onClose={close} />;
 }
