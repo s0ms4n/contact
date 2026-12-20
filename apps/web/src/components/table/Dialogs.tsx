@@ -222,6 +222,16 @@ function HelpDialog({ onClose }: { onClose(): void }) {
         totals) happen for you. You can never move your opponent’s cards: point at one and they retire it
         themselves.
       </p>
+      <p className="mt-3 text-sm">
+        <a
+          href="https://ponyrec.net/rules"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-accent2 hover:underline"
+        >
+          Read the rules on PonyRec ↗
+        </a>
+      </p>
     </Modal>
   );
 }
