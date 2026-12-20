@@ -7,7 +7,7 @@ Contact is one container (the app) plus Postgres. `docker-compose.yml` starts bo
 `docker-compose.yml` is the only file you need. Copy it to your server (or clone the repository) and start it:
 
 ```sh
-docker compose up -d                # pulls ghcr.io/razorgold/contact and postgres, then starts both
+docker compose up -d                # pulls ghcr.io/s0ms4n/contact and postgres, then starts both
 ```
 
 Open `http://<your-server>:3000`. Check it is healthy with `docker compose ps` (the app shows `healthy` after a few
@@ -19,7 +19,7 @@ other people (a public address), register before you share it. To stop anyone el
 
 ### Versions and registry access
 
-`latest` follows the newest release. To stay on one version, set `CONTACT_IMAGE=ghcr.io/razorgold/contact:1.0.0` in a
+`latest` follows the newest release. To stay on one version, set `CONTACT_IMAGE=ghcr.io/s0ms4n/contact:1.0.0` in a
 `.env` file next to the compose file. Images are built for `linux/amd64` and `linux/arm64` (Raspberry Pi 4/5, Apple
 silicon servers).
 
@@ -35,15 +35,15 @@ With the whole repository: `docker compose up -d --build` builds the image from 
 
 Put these in a `.env` file beside `docker-compose.yml` (every one is optional):
 
-| Variable            | Default                            | Meaning                                                                        |
-| ------------------- | ---------------------------------- | ------------------------------------------------------------------------------ |
-| `CONTACT_PORT`      | `3000`                             | Port on the host                                                               |
-| `POSTGRES_PASSWORD` | `contact`                          | Database password. Change it if the database port could ever be reached        |
-| `SIGNUP`            | `open`                             | `closed` stops new registrations (the admin keeps working)                     |
-| `SECURE_COOKIES`    | `false`                            | `true` once the site is served over HTTPS                                      |
-| `TRUST_PROXY`       | `false`                            | `true` behind a reverse proxy, so login limits see each visitor's real address |
-| `ART_SYNC`          | `on`                               | `off` stops background art downloads                                           |
-| `CONTACT_IMAGE`     | `ghcr.io/razorgold/contact:latest` | Image to run; pin a version such as `...:1.0.0`                                |
+| Variable            | Default                         | Meaning                                                                        |
+| ------------------- | ------------------------------- | ------------------------------------------------------------------------------ |
+| `CONTACT_PORT`      | `3000`                          | Port on the host                                                               |
+| `POSTGRES_PASSWORD` | `contact`                       | Database password. Change it if the database port could ever be reached        |
+| `SIGNUP`            | `open`                          | `closed` stops new registrations (the admin keeps working)                     |
+| `SECURE_COOKIES`    | `false`                         | `true` once the site is served over HTTPS                                      |
+| `TRUST_PROXY`       | `false`                         | `true` behind a reverse proxy, so login limits see each visitor's real address |
+| `ART_SYNC`          | `on`                            | `off` stops background art downloads                                           |
+| `CONTACT_IMAGE`     | `ghcr.io/s0ms4n/contact:latest` | Image to run; pin a version such as `...:1.0.0`                                |
 
 The database is not published on a host port, so only the app can reach it.
 
