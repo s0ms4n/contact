@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.3
 
 - Collections (yours and other players') open sorted **Owned first**, then by number. Your own list keeps its order while you add cards.
 - A **Rules** link in the top bar and the table help opens PonyRec's ruleset (https://ponyrec.net/rules) in a new tab.
