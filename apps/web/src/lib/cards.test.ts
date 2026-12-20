@@ -83,25 +83,18 @@ describe('sortCards', () => {
     ).map((x) => x.rarity);
     expect(r).toEqual(['C', 'R', 'SR']);
   });
-  it('groups a Shining printing right after its plain rarity instead of interleaving them', () => {
-    const mk = (n: string, r: string) => c(n, { rarity: r, variant: r.startsWith('※') ? 'art' : undefined });
-    const set = [
-      mk('X-1', 'SR'),
-      mk('※X-1', '※SR'),
-      mk('X-2', 'C'),
-      mk('※X-2', '※C'),
-      mk('X-3', 'SR'),
-      mk('X-4', 'U'),
-    ];
-    expect(sortCards(set, 'rarity', 'asc').map((x) => x.rarity)).toEqual(['C', '※C', 'U', 'SR', 'SR', '※SR']);
-    expect(sortCards(set, 'rarity', 'desc').map((x) => x.rarity)).toEqual([
-      '※SR',
-      'SR',
-      'SR',
-      'U',
-      '※C',
-      'C',
-    ]);
+  it('follows the booster pull-rate order, Shining rarities in their own places', () => {
+    const order = ['C', 'U', 'SPR', 'ER', 'SR', 'CR', 'GR', 'RR', '※ER', '※GR', '※SPR', '※CR', '※RR'];
+    const set = [...order]
+      .reverse()
+      .map((r, i) =>
+        c(`X-${String(i).padStart(2, '0')}`, { rarity: r, variant: r.startsWith('※') ? 'art' : undefined }),
+      );
+    const asc = sortCards(set, 'rarity', 'asc').map((x) => x.rarity);
+    // U and SPR are equally rare, so they stay in card-number order (SPR was numbered first here) in either direction
+    const swap = (l: string[]) => l.map((r) => (r === 'U' ? 'SPR' : r === 'SPR' ? 'U' : r));
+    expect(asc).toEqual(swap(order));
+    expect(sortCards(set, 'rarity', 'desc').map((x) => x.rarity)).toEqual([...order].reverse());
   });
 });
 

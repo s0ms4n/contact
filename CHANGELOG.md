@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **Rarity sort** now follows the booster pull-rate order: C, U and SPR (equal), ER, SR, CR, GR, RR, then the Shining
+  ※ER, ※GR, ※SPR, ※CR, ※RR. Tokens and promos sort below Common. The order lives in `packages/shared` and is used by the
+  card browser and the API.
+- **Deck builder cost curve** draws its bars again (they had collapsed to a sliver).
+
 ## 1.0.3
 
 - Collections (yours and other players') open sorted **Owned first**, then by number. Your own list keeps its order while you add cards.

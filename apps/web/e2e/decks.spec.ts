@@ -112,6 +112,33 @@ test.describe('deck builder', () => {
     await expect(page.getByText('50/50 · 15/15 · 4/4')).toBeVisible();
   });
 
+  test('the cost curve draws a bar for each cost, tall in proportion to how many cards cost that much', async ({
+    page,
+  }) => {
+    await freshUser(page, 'deck');
+    const text = await legalDeckText(page);
+    await page.goto('/decks');
+    await page.getByRole('button', { name: 'Import list…' }).click();
+    const dlg = page.getByRole('dialog', { name: 'Import a deck list' });
+    await dlg.getByLabel('Deck list').fill(text);
+    await dlg.getByRole('button', { name: 'Import', exact: true }).click();
+    await expect(page).toHaveURL(/\/decks\/[0-9a-f-]{36}$/);
+
+    const bars = page.getByTestId('curve-bar');
+    await expect(bars).toHaveCount(8);
+    const data = await bars.evaluateAll((els) =>
+      els.map((e) => ({ n: Number(e.getAttribute('data-count')), h: e.getBoundingClientRect().height })),
+    );
+    expect(data.reduce((t, b) => t + b.n, 0)).toBeGreaterThan(0);
+    const tallest = data.reduce((a, b) => (b.n > a.n ? b : a));
+    expect(tallest.h).toBeGreaterThan(40); // the biggest bar fills the chart
+    for (const b of data.filter((x) => x.n > 0)) {
+      expect(b.h).toBeGreaterThan(2);
+      expect(Math.abs(b.h - (b.n / tallest.n) * tallest.h)).toBeLessThan(3); // proportional (plus the 3px floor)
+    }
+    for (const b of data.filter((x) => x.n === 0)) expect(b.h).toBe(0);
+  });
+
   test('shows a reminder for cards you do not own, without blocking anything', async ({ page }) => {
     await freshUser(page, 'deck');
     await newDeck(page);
