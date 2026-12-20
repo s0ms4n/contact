@@ -136,8 +136,10 @@ Requested for the next release, not started:
 
 - **Scene and token cards in collections.** Collectors can add Scene cards and token cards to their collection, with
   the same normal/foil counts, progress and import/export as other cards. Check first how the collection API,
-  per-set progress and CSV import treat these types today, and whether tokens (the `TK` set) should count towards set
-  completion.
+  per-set progress and CSV import treat these types today. Decided: tokens (the `TK` set) and Scenes **do count**
+  towards set completion.
+- **Rules link to PonyRec's ruleset** (https://ponyrec.net/rules): added as a link in the app (see the changelog for the
+  release it ships in).
 
 ## Open items
 
