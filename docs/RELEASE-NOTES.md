@@ -1,4 +1,4 @@
-# Contact 1.0.4
+# Contact 1.1.0
 
 Contact is a self-hosted collection manager, deck builder and online simulator for the Kayou My Little
 Pony trading card game.
@@ -13,6 +13,13 @@ docker compose up -d
 
 Then open `http://localhost:8420` and register: the first account is the administrator. The image (`ghcr.io/s0ms4n/contact`, amd64 and arm64; `latest` or the pinned `1.0.0`) is pulled automatically; see
 `docs/DEPLOY.md`.
+
+## New in 1.1.0
+
+A bigger simulator update: an opening D20 roll for first turn, a redesigned board (Story and Scene areas, Plans lying
+over their Stories, the Main Character stepping along the Stories), a Contact window for the opponent's Scenes, showing
+cards from your hand, hand-limit discards, counters (hold C), animations, sound and a table settings menu. Undoing your
+own last move no longer needs permission. See `CHANGELOG.md`. There is no database migration.
 
 ## New in 1.0.4
 

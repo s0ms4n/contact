@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased: simulator update
+## 1.1.0: simulator update
 
 - **Opening roll.** The first thing at the table is a D20 for each player; the higher roller chooses who goes first.
 - **Scenes** are only ever in the Scene Deck and the Scene Area. Click the Scene Deck to draw one. Every turn adds a
