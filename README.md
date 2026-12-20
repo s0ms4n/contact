@@ -14,7 +14,7 @@ but your own server.
   table view, with the official art once it has been downloaded. Rarer cards get a foil shimmer that never hides the text.
 - **Collections**: normal and foil copies per card, per-set progress, owned/missing filters, CSV or pasted-list import and
   export, and a profile page other players on your server can open (`/collection/<username>`). Collections are visible to other
-  signed-in players by default; each person can switch theirs to private in their settings.
+  signed-in players by default (find them on the **Players** page); each person can switch theirs to private.
 - **Deck builder**: live legality checks (1 Main Character, 50 Main Deck, 15 Scenes, a 4-stage Story), cost curve, a
   Story picker, reminders for cards you do not own, autosave, and copy/paste of plain-text lists.
 - **Online simulator**: create a table, send a code or invite link, pick decks and play. The table follows the way you
@@ -23,7 +23,8 @@ but your own server.
   You can never move your opponent's cards; point at one and they retire it. Hidden information (hands, decks, Plans) is
   never sent to the other player. Undo needs your opponent's agreement. Dropped connections reconnect by themselves and
   games survive a server restart.
-- **Your table look**: upload a play mat, a deck sleeve and a Scene sleeve in Settings; your opponent sees them.
+- **Your table look**: upload a play mat, a deck sleeve and a Scene sleeve in Settings; your opponent sees them. The same
+  page has a card-size slider for the card list, your collection and the deck builder.
 
 ## Run it with Docker
 

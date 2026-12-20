@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.1
+
+- **Foil** now covers the whole card, softer over the name and text so words stay readable.
+- **Story cards** are drawn landscape, as printed, in the card list, collection, deck builder, Story picker and at the table.
+- **Rarity sort** orders by rarity strength (Shining printings grouped after their plain rarity); the API's `sort=rarity` too.
+- **Players** page (`/players`): find other players with shared collections and open them. Collections are shared by default.
+- **Card size** slider in Settings for the card list, collection and deck builder.
+- **Tokens** button at the table: pick any token (Treat, Presents) and click one of your characters to put it on.
+- Compose default host port is now 8420.
+
 ## 1.0.0
 
 First release: card browser with rarity-based foil, collections, deck builder with live legality checks, lobby and online
