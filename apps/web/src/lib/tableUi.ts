@@ -11,12 +11,13 @@ export type Mode =
   | { kind: 'target'; entry: string }
   | { kind: 'adorn'; card: string } // choose the character an Item goes on
   | { kind: 'boost'; scene: string; amount: number } // choose the character an Ins Boost helps
-  | { kind: 'attach'; card: string }; // move an Item to another character
+  | { kind: 'attach'; card: string } // move an Item to another character
+  | { kind: 'token'; number: string; name: string }; // choose the character a new token goes on
 
 /** Windows over the table. */
 export type Dialog =
   | { kind: 'mod'; card: string }
-  | { kind: 'token'; card: string }
+  | { kind: 'token'; card?: string } // with a card: add to it now; without: pick a token, then a character
   | { kind: 'browse'; seat: 0 | 1 }
   | { kind: 'help' };
 

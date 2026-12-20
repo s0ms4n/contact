@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { GameView } from '@contact/engine';
+import type { Card } from '../../lib/cards';
 import { act, useTableUi } from '../../lib/tableUi';
 import { defOf, type Defs } from '../../lib/tableModel';
 import { CardArt } from '../CardArt';
@@ -111,23 +112,43 @@ function TokenDialog({
 }: {
   view: GameView;
   defs: Defs;
-  card: string;
+  card?: string;
   onClose(): void;
 }) {
-  const tokens = [...defs.values()].filter((d) => d.type === 'token');
+  // Printings of the same token (four "Treat" cards, say) are interchangeable, so each name is listed once.
+  const byName = new Map<string, Card>();
+  for (const d of [...defs.values()].sort((a, b) =>
+    a.number.localeCompare(b.number, 'en', { numeric: true }),
+  ))
+    if (d.type === 'token' && !byName.has(d.name)) byName.set(d.name, d);
+  const tokens = [...byName.values()];
+  const haveCharacter = view.players[view.viewer].adventure.some(Boolean);
+  const choose = (t: Card) => {
+    if (card) void act({ type: 'create_token', number: t.number, to: card });
+    else useTableUi.getState().setMode({ kind: 'token', number: t.number, name: t.name });
+    onClose();
+  };
   return (
-    <Modal title={`Add a token to ${defOf(defs, view, card)?.name ?? 'card'}`} onClose={onClose}>
+    <Modal
+      title={card ? `Add a token to ${defOf(defs, view, card)?.name ?? 'card'}` : 'Add a token'}
+      onClose={onClose}
+    >
+      {!card && (
+        <p className="mb-3 text-sm text-mute">
+          {haveCharacter
+            ? 'Pick a token, then click one of your characters in play to put it on.'
+            : 'Tokens ride on one of your characters, so put a character into play first.'}
+        </p>
+      )}
       {tokens.length ? (
         <ul className="grid grid-cols-3 gap-3">
           {tokens.map((t) => (
             <li key={t.number}>
               <button
-                className="block w-full text-left transition-transform hover:-translate-y-0.5"
+                className="block w-full text-left transition-transform hover:-translate-y-0.5 disabled:opacity-50"
                 aria-label={`Add ${t.name}`}
-                onClick={() => {
-                  void act({ type: 'create_token', number: t.number, to: card });
-                  onClose();
-                }}
+                disabled={!card && !haveCharacter}
+                onClick={() => choose(t)}
               >
                 <CardArt card={t} />
                 <span className="mt-1 block truncate text-xs text-mute">{t.name}</span>

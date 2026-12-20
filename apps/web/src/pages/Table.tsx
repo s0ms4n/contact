@@ -138,7 +138,9 @@ function TopBar({ view, names }: { view: GameView; names: [string, string] }) {
             ? 'Click the character this Scene should boost'
             : mode.kind === 'attach'
               ? 'Click the character to move the Item to'
-              : null;
+              : mode.kind === 'token'
+                ? `Click one of your characters to put the ${mode.name} on`
+                : null;
 
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line bg-surface/70 px-4 py-2">
@@ -203,6 +205,14 @@ function TopBar({ view, names }: { view: GameView; names: [string, string] }) {
           title="Flip a coin"
         >
           Coin
+        </button>
+        <button
+          className={`${btnGhost} !px-3 !py-1.5 text-sm`}
+          onClick={() => useTableUi.getState().openDialog({ kind: 'token' })}
+          disabled={!playing}
+          title="Add a token (Treat, Present) to one of your characters"
+        >
+          Tokens
         </button>
         <button
           className={`${btnGhost} !px-3 !py-1.5 text-sm`}
