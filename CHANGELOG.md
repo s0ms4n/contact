@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.2
 
 - **Profile picture** in Settings: choose any card from the art library (your own cards first), drag and zoom to frame a
   character's face, and save; or upload a picture of your own and frame it the same way. It is shown in the top bar,
