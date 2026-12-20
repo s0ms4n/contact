@@ -33,6 +33,8 @@ const SORTS: [SortKey, string][] = [
   ['rarity', 'Rarity'],
 ];
 const PAGE = 90;
+const snapshotOwned = (owned?: OwnedMap) =>
+  owned ? new Set([...owned].filter(([, o]) => ownedCount(o) > 0).map(([n]) => n)) : undefined;
 
 const chip = (on: boolean) =>
   `rounded-full border px-3 py-1 text-sm transition-colors ${on ? 'border-accent bg-accent/20 text-ink' : 'border-line text-mute hover:border-mute hover:text-ink'}`;
@@ -88,6 +90,7 @@ export function CardBrowser({
   tileAction,
   zones,
   detailExtra,
+  ownedFirst,
 }: {
   cards: Card[];
   owned?: OwnedMap;
@@ -99,8 +102,17 @@ export function CardBrowser({
   zones?: { label: string; types: CardType[] }[];
   /** Extra content in the card detail view. */
   detailExtra?: (card: Card) => ReactNode;
+  /** Offer the "Owned first" sort and start with it (collections). */
+  ownedFirst?: boolean;
 }) {
-  const [f, setF] = useState<Filters>(defaultFilters);
+  const [f, setF] = useState<Filters>(() => ({ ...defaultFilters, sort: ownedFirst ? 'owned' : 'number' }));
+  // The Owned sort uses a snapshot, so a card you just added keeps its place instead of jumping under the cursor.
+  const [firstSet, setFirstSet] = useState<Set<string> | undefined>(() => snapshotOwned(owned));
+  useEffect(() => {
+    if (f.sort === 'owned') setFirstSet(snapshotOwned(owned));
+    // only when the sort is (re)chosen; a different collection mounts a fresh browser
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [f.sort]);
   const cardSize = useSettings((x) => x.cardSize);
   const [view, setView] = useState<'grid' | 'table'>(
     () => (localStorage.getItem('contact.cardview') as 'grid' | 'table') ?? 'grid',
@@ -114,7 +126,7 @@ export function CardBrowser({
   useEffect(() => localStorage.setItem('contact.cardview', view), [view]);
 
   const q = useDeferredValue(f); // typing stays responsive while a long list re-filters
-  const list = useMemo(() => filterCards(cards, q, owned), [cards, q, owned]);
+  const list = useMemo(() => filterCards(cards, q, owned, firstSet), [cards, q, owned, firstSet]);
   const fx = useMemo(() => facets(cards), [cards]);
   useEffect(() => setShown(PAGE), [q]);
 
@@ -197,11 +209,13 @@ export function CardBrowser({
             aria-label="Sort by"
             className="rounded-lg border border-line bg-surface px-3 py-2"
           >
-            {SORTS.map(([k, t]) => (
-              <option key={k} value={k}>
-                Sort: {t}
-              </option>
-            ))}
+            {(ownedFirst ? [['owned', 'Owned first'] as [SortKey, string], ...SORTS] : SORTS).map(
+              ([k, t]) => (
+                <option key={k} value={k}>
+                  {k === 'owned' ? t : `Sort: ${t}`}
+                </option>
+              ),
+            )}
           </select>
           <button
             className={chip(false)}

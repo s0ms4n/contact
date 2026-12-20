@@ -152,3 +152,25 @@ describe('normalizeCard', () => {
     expect(sortCards(list, 'cost', 'desc').map((c) => c.number)).toEqual(['S-2', 'S-3', 'S-1']);
   });
 });
+
+describe('owned-first sort', () => {
+  const list = ['A-1', 'A-2', 'A-3', 'A-4'].map((n) => c(n));
+  const have = new Map([
+    ['A-2', { qty: 1, foilQty: 0 }],
+    ['A-4', { qty: 0, foilQty: 2 }],
+    ['A-3', { qty: 0, foilQty: 0 }],
+  ]);
+  it('lists owned cards first, each group in number order, and flips with the direction', () => {
+    const nums = (dir: 'asc' | 'desc') =>
+      filterCards(list, { ...defaultFilters, sort: 'owned', dir }, have).map((c) => c.number);
+    expect(nums('asc')).toEqual(['A-2', 'A-4', 'A-1', 'A-3']);
+    expect(nums('desc')).toEqual(['A-1', 'A-3', 'A-2', 'A-4']);
+  });
+  it('uses the given snapshot, so a card added later keeps its place', () => {
+    const snap = new Set(['A-2']);
+    const grown = new Map([...have, ['A-1', { qty: 1, foilQty: 0 }]]);
+    expect(filterCards(list, { ...defaultFilters, sort: 'owned' }, grown, snap).map((c) => c.number)).toEqual(
+      ['A-2', 'A-1', 'A-3', 'A-4'],
+    );
+  });
+});

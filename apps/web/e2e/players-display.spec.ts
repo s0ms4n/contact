@@ -87,3 +87,51 @@ test('the nav links to the PonyRec rules in a new tab', async ({ page }) => {
   await expect(rules).toHaveAttribute('target', '_blank');
   await expect(rules).toHaveAttribute('rel', /noopener/);
 });
+
+test.describe('collections open with owned cards first', () => {
+  const names = (page: import('@playwright/test').Page) =>
+    page
+      .locator('div.group > button')
+      .evaluateAll((els) => els.slice(0, 6).map((e) => e.parentElement?.textContent ?? ''));
+
+  test('your own, and another player’s, with a stable order while you add cards', async ({ browser }) => {
+    const ctxA = await browser.newContext();
+    const ctxB = await browser.newContext();
+    const [a, b] = [await ctxA.newPage(), await ctxB.newPage()];
+    const [nameA, nameB] = [uniq('oa'), uniq('ob')];
+    await register(a, nameA);
+    await register(b, nameB);
+    // A owns two cards that are far apart in number order
+    await a.request.put('/api/collection/BP01-C20', { data: { qty: 1 } });
+    await a.request.put('/api/collection/BP02-C10', { data: { qty: 2 } });
+
+    await a.goto('/collection');
+    await expect(a.getByLabel('Sort by')).toHaveValue('owned');
+    await expect.poll(async () => (await names(a))[0]).toContain('BP01-C20');
+    expect((await names(a))[1]).toContain('BP02-C10');
+    expect((await names(a))[2]).toContain('BP01-C01'); // then the rest, in number order
+
+    // adding a card from the missing group does not move it under the cursor
+    await a
+      .getByRole('button', { name: /Add one/i })
+      .nth(2)
+      .click();
+    await a.waitForTimeout(400);
+    expect((await names(a))[2]).toContain('BP01-C01');
+
+    // another player sees the same default
+    await b.goto(`/collection/${nameA}`);
+    await expect(b.getByLabel('Sort by')).toHaveValue('owned');
+    // (now three owned cards, the one just added included, ahead of everything else)
+    await expect.poll(async () => (await names(b))[0]).toContain('BP01-C01');
+    expect((await names(b))[1]).toContain('BP01-C20');
+    expect((await names(b))[2]).toContain('BP02-C10');
+    expect((await names(b))[3]).toContain('BP01-C02');
+
+    // the card list (not a collection) still starts in number order
+    await b.goto('/cards');
+    await expect(b.getByLabel('Sort by')).toHaveValue('number');
+    await ctxA.close();
+    await ctxB.close();
+  });
+});
