@@ -95,15 +95,21 @@ body {
   box-shadow: 0 18px 38px -12px color-mix(in srgb, var(--accent, var(--color-accent)) 50%, black);
 }
 .holo > .holo-fx {
-  /* foil the illustration, not the words: it fades out over the name bar and the text box */
+  /* foil the whole card, but softer over the name bar and the text box so the words stay readable */
   -webkit-mask-image: linear-gradient(
     to bottom,
     #000 0%,
-    #000 56%,
-    rgb(0 0 0 / 0.07) 66%,
-    rgb(0 0 0 / 0.07) 100%
+    #000 54%,
+    rgb(0 0 0 / var(--holo-text, 0.25)) 66%,
+    rgb(0 0 0 / var(--holo-text, 0.25)) 100%
   );
-  mask-image: linear-gradient(to bottom, #000 0%, #000 56%, rgb(0 0 0 / 0.07) 66%, rgb(0 0 0 / 0.07) 100%);
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 54%,
+    rgb(0 0 0 / var(--holo-text, 0.25)) 66%,
+    rgb(0 0 0 / var(--holo-text, 0.25)) 100%
+  );
   position: absolute;
   inset: 0;
   border-radius: inherit;
