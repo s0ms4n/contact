@@ -1,7 +1,7 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { and, asc, eq, gte, ilike, lte, or, sql, type SQL } from 'drizzle-orm';
-import { cardFileSchema, type CardQuery, type ParsedCard } from '@contact/shared';
+import { RARITY_RANK, cardFileSchema, type CardQuery, type ParsedCard } from '@contact/shared';
 import { schema, type Db } from './db/index.js';
 
 const { cards } = schema;
@@ -77,10 +77,18 @@ export async function seedFromDir(db: Db, dir: string): Promise<{ files: number;
 }
 
 /** Lowest to highest (the web app uses the same order). A Shining (※) printing sorts just above its plain rarity. */
-const RARITY_ORDER = ['TK', 'PR', 'C', 'U', 'R', 'RR', 'SR', 'GR', 'CR', 'ER', 'SPR', 'UR'];
-const rarityRank = sql`(case replace(${cards.rarity}, '※', '') ${sql.raw(
-  RARITY_ORDER.map((r, i) => `when '${r}' then ${i}`).join(' '),
-)} else 99 end) + (case when ${cards.rarity} like '※%' then 0.5 else 0 end)`;
+const rankCase = (expr: SQL, fallback: string) =>
+  sql`case ${expr} ${sql.raw(
+    Object.entries(RARITY_RANK)
+      .map(([r, n]) => `when '${r}' then ${n}`)
+      .join(' '),
+  )} else ${sql.raw(fallback)} end`;
+const rarityRankSql = sql`(case when ${cards.rarity} like '※%' and ${cards.rarity} not in (${sql.raw(
+  Object.keys(RARITY_RANK)
+    .filter((r) => r.startsWith('※'))
+    .map((r) => `'${r}'`)
+    .join(','),
+)}) then (${rankCase(sql`replace(${cards.rarity}, '※', '')`, '98')}) + 0.5 else (${rankCase(sql`${cards.rarity}`, '99')}) end)`;
 
 const sortColumns = {
   number: cards.number,
@@ -88,7 +96,7 @@ const sortColumns = {
   cost: cards.cost,
   type: cards.type,
   set: cards.set,
-  rarity: rarityRank,
+  rarity: rarityRankSql,
 } as const;
 
 export async function searchCards(db: Db, q: CardQuery) {

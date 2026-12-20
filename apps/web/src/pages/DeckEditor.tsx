@@ -131,6 +131,9 @@ function ZoneSection({
   );
 }
 
+/** Room for the tallest bar: the chart is h-20 (80px), less the count above the bar. */
+const BAR_PX = 58;
+
 function Stats({ list, defs }: { list: DeckList; defs: Map<string, Card> }) {
   const curve = costCurve(list, defs);
   const max = Math.max(1, ...curve);
@@ -148,7 +151,10 @@ function Stats({ list, defs }: { list: DeckList; defs: Map<string, Card> }) {
             <span className="text-[10px] text-mute">{k || ''}</span>
             <div
               className="w-full rounded-t bg-gradient-to-t from-accent to-accent2 transition-[height] duration-300"
-              style={{ height: `${(k / max) * 100}%`, minHeight: k ? 3 : 0 }}
+              data-testid="curve-bar"
+              data-count={k}
+              // pixels, not a percentage: the column has no fixed height of its own, so a percentage collapsed every bar
+              style={{ height: k ? Math.max(3, Math.round((k / max) * BAR_PX)) : 0 }}
             />
           </div>
         ))}

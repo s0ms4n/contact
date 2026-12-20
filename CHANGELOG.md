@@ -1,12 +1,16 @@
 # Changelog
 
-## Unreleased
+## 1.0.4
 
 - **Shared collections need no account.** A public collection opens from its `/collection/<username>` link for people who
   are not signed in; private ones still look like a missing page.
 - **Forgotten passwords.** Administrators get an **Accounts** page to reset someone's password. It gives a temporary
   password, signs the account out everywhere, and the person must choose a new password on first sign-in. Everyone can
-  also change their password in Settings (this signs their other devices out).
+  also change their password in Settings (this signs their other devices out). Adds a small database migration.
+- **Rarity sort** now follows the booster pull-rate order: C, U and SPR (equal), ER, SR, CR, GR, RR, then the Shining
+  ※ER, ※GR, ※SPR, ※CR, ※RR. Tokens and promos sort below Common. The order lives in `packages/shared` and is used by the
+  card browser and the API.
+- **Deck builder cost curve** draws its bars again (they had collapsed to a sliver).
 
 ## 1.0.3
 

@@ -1,5 +1,6 @@
 import type { CardDef, CardType } from '@contact/engine';
 import { api } from './api';
+import { rarityRank } from '@contact/shared';
 
 export type Card = CardDef & { copyKey: string };
 
@@ -38,8 +39,6 @@ export const SET_LABEL: Record<string, string> = {
   PR: 'Promos',
   TK: 'Tokens',
 };
-/** Lowest to highest. Tokens and promos sit below Common so a best-first list ends with them. The server uses the same order. */
-export const RARITY_ORDER = ['TK', 'PR', 'C', 'U', 'R', 'RR', 'SR', 'GR', 'CR', 'ER', 'SPR', 'UR'];
 /** Strip the Shining marker so "※SR" sorts and filters with "SR". */
 export const baseRarity = (r?: string) => (r ?? '').replace(/^※/, '');
 export const isShining = (c: Pick<Card, 'number' | 'rarity'>) =>
@@ -196,9 +195,8 @@ const rank = (c: Card, k: SortKey, first?: ReadonlySet<string>): string | number
     case 'set':
       return c.set;
     case 'rarity': {
-      // A Shining printing sits just above its plain rarity, so the list reads C, ※C, U, ※U ... in clean groups
-      const i = RARITY_ORDER.indexOf(baseRarity(c.rarity));
-      return (i < 0 ? 99 : i) + (isShining(c) ? 0.5 : 0);
+      // the booster pull-rate order from @contact/shared, which the server's rarity sort uses too
+      return rarityRank(c.rarity);
     }
   }
 };
@@ -232,7 +230,7 @@ const natural = (a: string, b: string) =>
 export const facets = (cards: readonly Card[]) => ({
   sets: [...new Set(cards.map((c) => c.set))].sort(),
   rarities: [...new Set(cards.map((c) => baseRarity(c.rarity)).filter(Boolean))].sort(
-    (a, b) => RARITY_ORDER.indexOf(a) - RARITY_ORDER.indexOf(b),
+    (a, b) => rarityRank(a) - rarityRank(b),
   ),
   maxCost: Math.max(0, ...cards.map((c) => c.cost ?? 0)),
 });
