@@ -1,5 +1,7 @@
 # Contact
 
+Forewarning from the author: I am no cs engineer, this repo is like 90% vibe coded so please use at your own digression. I only started this project because I needed a platform to play the MLP TCG online with my friends. If you are looking for the same thing, welcome, and I hope you enjoy. I'll try to make sure this stays up to date and running smooth and performant.
+
 A self-hosted home for the Kayou My Little Pony trading card game: keep your **collection**, build **decks**, and **play
 1v1 online** against friends on a shared virtual table. One Docker container (plus a database), no accounts anywhere
 but your own server.
