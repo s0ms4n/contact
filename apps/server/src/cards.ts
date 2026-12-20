@@ -76,13 +76,19 @@ export async function seedFromDir(db: Db, dir: string): Promise<{ files: number;
   return { files: names.length, cards: total };
 }
 
+/** Lowest to highest (the web app uses the same order). A Shining (※) printing sorts just above its plain rarity. */
+const RARITY_ORDER = ['C', 'U', 'R', 'RR', 'SR', 'GR', 'CR', 'ER', 'SPR', 'UR', 'PR', 'TK'];
+const rarityRank = sql`(case replace(${cards.rarity}, '※', '') ${sql.raw(
+  RARITY_ORDER.map((r, i) => `when '${r}' then ${i}`).join(' '),
+)} else 99 end) + (case when ${cards.rarity} like '※%' then 0.5 else 0 end)`;
+
 const sortColumns = {
   number: cards.number,
   name: cards.name,
   cost: cards.cost,
   type: cards.type,
   set: cards.set,
-  rarity: cards.rarity,
+  rarity: rarityRank,
 } as const;
 
 export async function searchCards(db: Db, q: CardQuery) {

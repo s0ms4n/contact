@@ -33,7 +33,8 @@ export const SET_LABEL: Record<string, string> = {
   PR: 'Promos',
   TK: 'Tokens',
 };
-const RARITY_ORDER = ['C', 'U', 'R', 'RR', 'SR', 'GR', 'CR', 'ER', 'SPR', 'UR'];
+/** Lowest to highest. Promos and tokens come last. The server's rarity sort uses the same order. */
+export const RARITY_ORDER = ['C', 'U', 'R', 'RR', 'SR', 'GR', 'CR', 'ER', 'SPR', 'UR', 'PR', 'TK'];
 /** Strip the Shining marker so "※SR" sorts and filters with "SR". */
 export const baseRarity = (r?: string) => (r ?? '').replace(/^※/, '');
 export const isShining = (c: Pick<Card, 'number' | 'rarity'>) =>
@@ -183,8 +184,9 @@ const rank = (c: Card, k: SortKey): string | number | undefined => {
     case 'set':
       return c.set;
     case 'rarity': {
+      // A Shining printing sits just above its plain rarity, so the list reads C, ※C, U, ※U ... in clean groups
       const i = RARITY_ORDER.indexOf(baseRarity(c.rarity));
-      return i < 0 ? 99 : i;
+      return (i < 0 ? 99 : i) + (isShining(c) ? 0.5 : 0);
     }
   }
 };
