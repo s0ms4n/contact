@@ -130,6 +130,15 @@ A player can personalize their side of the table. Everything falls back to the d
 - Self-hosters run `docker compose pull && docker compose up -d`. Migrations run on start. `docs/ops.md` (M7) covers
   backups and upgrades.
 
+## Next update
+
+Requested for the next release, not started:
+
+- **Scene and token cards in collections.** Collectors can add Scene cards and token cards to their collection, with
+  the same normal/foil counts, progress and import/export as other cards. Check first how the collection API,
+  per-set progress and CSV import treat these types today, and whether tokens (the `TK` set) should count towards set
+  completion.
+
 ## Open items
 
 1. Official English regulation (v1.3.0 is mentioned online): do you have a copy? It would replace the guide as the source.
