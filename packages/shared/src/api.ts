@@ -12,6 +12,11 @@ export const credentialsSchema = z.object({
 });
 export type Credentials = z.infer<typeof credentialsSchema>;
 
+export const changePasswordSchema = z.object({
+  currentPassword: z.string().min(1).max(200),
+  newPassword: z.string().min(8).max(200),
+});
+
 export const cardQuerySchema = z.object({
   q: z.string().max(100).optional(),
   type: z.string().optional(),

@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- **Shared collections need no account.** A public collection opens from its `/collection/<username>` link for people who
+  are not signed in; private ones still look like a missing page.
+- **Forgotten passwords.** Administrators get an **Accounts** page to reset someone's password. It gives a temporary
+  password, signs the account out everywhere, and the person must choose a new password on first sign-in. Everyone can
+  also change their password in Settings (this signs their other devices out).
+
 ## 1.0.3
 
 - Collections (yours and other players') open sorted **Owned first**, then by number. Your own list keeps its order while you add cards.

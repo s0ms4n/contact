@@ -6,6 +6,8 @@ export interface User {
   id: string;
   username: string;
   isAdmin: boolean;
+  /** True after an administrator reset the password: nothing works until a new one is chosen. */
+  mustChangePassword?: boolean;
 }
 
 interface AuthState {
@@ -51,6 +53,7 @@ export function errorText(e: unknown): string {
     'too-many-attempts': 'Too many tries. Wait a few minutes and try again.',
     'username-taken': 'That username is taken.',
     'signup-closed': 'Sign-ups are closed on this server.',
+    'same-password': 'Pick a password different from the temporary one.',
     invalid: 'Usernames are 3-24 letters, digits, _ or -, and passwords at least 8 characters.',
   };
   return t[e.code] ?? `Something went wrong (${e.code}).`;

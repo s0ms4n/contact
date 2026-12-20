@@ -47,6 +47,18 @@ Put these in a `.env` file beside `docker-compose.yml` (every one is optional):
 
 The database is not published on a host port, so only the app can reach it.
 
+## Accounts and forgotten passwords
+
+Signed-in people can change their password in **Settings**. If someone forgets theirs, an administrator opens
+**Accounts** in the top bar, finds them and chooses **Reset password**. That shows a temporary password once (give it to
+the person yourself), signs the account out everywhere and stops the old password working. The next time that person
+signs in with the temporary password they can only choose a new one; nothing else in the app opens until they do. You
+cannot reset your own password this way (change it in Settings). There is no command-line reset yet, so keep your
+administrator password safe; if the only administrator is locked out, the account has to be fixed in the database.
+
+Collections set to public in a person's collection page can be opened by anyone who has the address, without an account.
+Private ones look the same as a missing page.
+
 ## Card art
 
 Card art is not part of the image. On first start the server downloads each card's picture once, one request every

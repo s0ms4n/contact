@@ -75,7 +75,8 @@ test.describe('tokens at the table', () => {
     // Escape cancels a half-finished token
     await a.getByRole('button', { name: 'Tokens' }).click();
     await a
-      .getByRole('button', { name: /Present$/ })
+      .getByRole('dialog')
+      .getByRole('button', { name: /^Add .*Present$/ })
       .first()
       .click();
     await a.keyboard.press('Escape');

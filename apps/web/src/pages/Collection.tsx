@@ -253,6 +253,7 @@ function MyCollection({ cards }: { cards: Card[] }) {
 
 /** Someone else's collection, read-only. */
 function TheirCollection({ cards, username }: { cards: Card[]; username: string }) {
+  const user = useAuth((s) => s.user);
   const [data, setData] = useState<{ username: string; owned: OwnedMap } | 'missing' | null>(null);
   useEffect(() => {
     setData(null);
@@ -262,7 +263,20 @@ function TheirCollection({ cards, username }: { cards: Card[]; username: string 
   }, [username]);
   if (data === null) return <p className="p-8 text-center text-mute">Loading…</p>;
   if (data === 'missing')
-    return <p className="p-8 text-center text-mute">There is no public collection for “{username}”.</p>;
+    return (
+      <p className="p-8 text-center text-mute">
+        There is no public collection for “{username}”.{' '}
+        {!user && (
+          <Link
+            to="/login"
+            state={{ from: `/collection/${username}` }}
+            className="text-accent2 hover:underline"
+          >
+            Sign in
+          </Link>
+        )}
+      </p>
+    );
   return (
     <CardBrowser
       cards={cards}
@@ -294,11 +308,12 @@ export function CollectionPage() {
   }, []);
 
   if (!loaded) return null;
-  if (!user) return <Navigate to="/login" state={{ from: loc.pathname }} replace />;
+  // A shared collection opens for anyone with the link; everything else needs an account.
+  if (!user && !username) return <Navigate to="/login" state={{ from: loc.pathname }} replace />;
   if (error)
     return <p className="p-8 text-center text-mute">Could not load the cards. Is the server running?</p>;
   if (!cards) return <GridSkeleton />;
-  if (!username || username.toLowerCase() === user.username.toLowerCase())
+  if (user && (!username || username.toLowerCase() === user.username.toLowerCase()))
     return <MyCollection cards={cards} />;
-  return <TheirCollection cards={cards} username={username} />;
+  return <TheirCollection cards={cards} username={username!} />;
 }

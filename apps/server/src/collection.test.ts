@@ -53,7 +53,6 @@ describe('collection', () => {
   it('requires a session', async () => {
     expect((await call('GET', '/api/collection')).statusCode).toBe(401);
     expect((await call('PUT', '/api/collection/BP01-C01', undefined, { qty: 1 })).statusCode).toBe(401);
-    expect((await call('GET', '/api/users/alice/collection')).statusCode).toBe(401);
   });
 
   it('sets, updates and removes one card', async () => {
@@ -119,11 +118,17 @@ describe('collection', () => {
     expect(view.statusCode).toBe(200);
     expect(view.json()).toMatchObject({ username: 'alice', entries: [{ number: 'BP01-C01', qty: 99 }] });
     expect((await call('GET', '/api/users/ghost/collection', bob)).statusCode).toBe(404);
+    // anyone with the link can open a public collection, signed in or not
+    const anon = await call('GET', '/api/users/alice/collection');
+    expect(anon.statusCode).toBe(200);
+    expect(anon.json()).toMatchObject({ username: 'alice', entries: [{ number: 'BP01-C01', qty: 99 }] });
+    expect((await call('GET', '/api/users/ghost/collection')).statusCode).toBe(404);
 
     expect((await call('PUT', '/api/me/settings', alice, { visibility: 'private' })).json()).toEqual({
       visibility: 'private',
     });
     expect((await call('GET', '/api/users/alice/collection', bob)).statusCode).toBe(404);
+    expect((await call('GET', '/api/users/alice/collection')).statusCode).toBe(404); // and not signed in
     expect((await call('GET', '/api/users/alice/collection', alice)).statusCode).toBe(200); // owner still can
     expect((await call('PUT', '/api/me/settings', alice, { visibility: 'secret' })).statusCode).toBe(400);
   });

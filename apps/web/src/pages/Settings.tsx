@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Navigate } from 'react-router';
+import { PasswordForm } from '../components/PasswordForm';
 import { btnGhost } from '../components/ui';
 import {
   KINDS,
@@ -169,6 +170,10 @@ export function SettingsPage() {
       <h1 className="text-2xl font-bold">Settings</h1>
       <h2 className="mb-3 mt-6 text-lg font-semibold">Display</h2>
       <Display />
+      <h2 className="mb-3 mt-8 text-lg font-semibold">Password</h2>
+      <section className="max-w-sm rounded-2xl border border-line bg-surface/85 p-4 backdrop-blur">
+        <PasswordForm />
+      </section>
       <h2 className="mb-1 mt-8 text-lg font-semibold">Table look</h2>
       <p className="mb-4 text-sm text-mute">
         Your opponents see these at the table. Pictures are shrunk in your browser before they are uploaded,

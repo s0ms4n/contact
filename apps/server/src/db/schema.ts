@@ -18,6 +18,8 @@ export const users = pgTable('users', {
   isAdmin: boolean('is_admin').notNull().default(false),
   /** 'public' profiles can be viewed by anyone, 'private' only by the owner. */
   visibility: text('visibility').notNull().default('public'),
+  /** Set when an administrator resets the password: the person must choose a new one before doing anything else. */
+  mustChangePassword: boolean('must_change_password').notNull().default(false),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 });
 

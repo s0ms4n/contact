@@ -13,8 +13,8 @@ but your own server.
 - **Card browser**: every card, sortable and filterable (name, set, type, rarity, cost, Inspiration, keywords, text), grid or
   table view, with the official art once it has been downloaded. Rarer cards get a foil shimmer that never hides the text.
 - **Collections**: normal and foil copies per card, per-set progress, owned/missing filters, CSV or pasted-list import and
-  export, and a profile page other players on your server can open (`/collection/<username>`). Collections are visible to other
-  signed-in players by default (find them on the **Players** page); each person can switch theirs to private.
+  export, and a profile page at `/collection/<username>`. A collection is public by default: anyone with the link can open
+  it, signed in or not, and signed-in players find them on the **Players** page. Each person can switch theirs to private.
 - **Deck builder**: live legality checks (1 Main Character, 50 Main Deck, 15 Scenes, a 4-stage Story), cost curve, a
   Story picker, reminders for cards you do not own, autosave, and copy/paste of plain-text lists.
 - **Online simulator**: create a table, send a code or invite link, pick decks and play. The table follows the way you

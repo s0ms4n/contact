@@ -93,12 +93,11 @@ export function registerCollection(app: FastifyInstance, db: Db, defs: () => Rea
     return { applied: rows.length, unknown: [...unknown].slice(0, 200), unknownCount: unknown.size };
   });
 
-  /** Another player's collection. Private profiles look exactly like missing ones. */
+  /** Another player's collection. Private profiles look exactly like missing ones, also to people not signed in. */
   app.get<{ Params: { username: string } }>('/api/users/:username/collection', async (req, reply) => {
-    const viewer = requireUser(req, reply);
-    if (!viewer) return;
+    // No sign-in needed: a collection its owner has made public is a page anyone with the link can open.
     const [owner] = await db.select().from(users).where(eq(users.username, req.params.username)).limit(1);
-    if (!owner || (owner.visibility !== 'public' && owner.id !== viewer.id)) {
+    if (!owner || (owner.visibility !== 'public' && owner.id !== req.user?.id)) {
       return reply.code(404).send({ error: 'no-such-user' });
     }
     return { username: owner.username, visibility: owner.visibility, entries: await list(db, owner.id) };

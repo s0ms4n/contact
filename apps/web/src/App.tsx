@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { BrowserRouter, Link, NavLink, Navigate, Route, Routes } from 'react-router';
 import { FlowField } from './components/FlowField';
 import { Icon, Popover, Switch } from './components/ui';
@@ -11,6 +11,8 @@ import { CollectionPage } from './pages/Collection';
 import { DeckEditorPage } from './pages/DeckEditor';
 import { DecksPage } from './pages/Decks';
 import { PlayersPage } from './pages/Players';
+import { AdminPage } from './pages/Admin';
+import { NewPasswordPage } from './pages/NewPassword';
 import { JoinPage, PlayPage } from './pages/Play';
 import { SettingsPage } from './pages/Settings';
 import { TablePage } from './pages/Table';
@@ -83,6 +85,11 @@ function Nav() {
           {user && (
             <NavLink to="/players" className={link}>
               Players
+            </NavLink>
+          )}
+          {user?.isAdmin && (
+            <NavLink to="/admin" className={link}>
+              Accounts
             </NavLink>
           )}
           {user && (
@@ -186,7 +193,7 @@ function SocketLifecycle() {
   const user = useAuth((s) => s.user);
   const { connect, disconnect } = useSocket();
   useEffect(() => {
-    if (user) connect();
+    if (user && !user.mustChangePassword) connect();
     else disconnect();
   }, [user, connect, disconnect]);
   return null;
@@ -248,6 +255,12 @@ function ErrorToast() {
   );
 }
 
+/** After an administrator's reset, the only thing on offer is choosing a new password. */
+function Gate({ children }: { children: ReactNode }) {
+  const must = useAuth((s) => s.user?.mustChangePassword);
+  return must ? <NewPasswordPage /> : <>{children}</>;
+}
+
 export default function App() {
   const load = useAuth((s) => s.load);
   useEffect(() => void load(), [load]);
@@ -257,24 +270,27 @@ export default function App() {
       <SocketLifecycle />
       <ErrorToast />
       <ConnectionBanner />
-      <Nav />
-      <main>
-        <Routes>
-          <Route path="/" element={<Navigate to="/cards" replace />} />
-          <Route path="/cards" element={<CardsPage />} />
-          <Route path="/collection" element={<CollectionPage />} />
-          <Route path="/collection/:username" element={<CollectionPage />} />
-          <Route path="/players" element={<PlayersPage />} />
-          <Route path="/decks" element={<DecksPage />} />
-          <Route path="/decks/:id" element={<DeckEditorPage />} />
-          <Route path="/play" element={<PlayPage />} />
-          <Route path="/settings" element={<SettingsPage />} />
-          <Route path="/join/:code" element={<JoinPage />} />
-          <Route path="/table" element={<TablePage />} />
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="*" element={<p className="p-10 text-center text-mute">Nothing here.</p>} />
-        </Routes>
-      </main>
+      <Gate>
+        <Nav />
+        <main>
+          <Routes>
+            <Route path="/" element={<Navigate to="/cards" replace />} />
+            <Route path="/cards" element={<CardsPage />} />
+            <Route path="/collection" element={<CollectionPage />} />
+            <Route path="/collection/:username" element={<CollectionPage />} />
+            <Route path="/players" element={<PlayersPage />} />
+            <Route path="/admin" element={<AdminPage />} />
+            <Route path="/decks" element={<DecksPage />} />
+            <Route path="/decks/:id" element={<DeckEditorPage />} />
+            <Route path="/play" element={<PlayPage />} />
+            <Route path="/settings" element={<SettingsPage />} />
+            <Route path="/join/:code" element={<JoinPage />} />
+            <Route path="/table" element={<TablePage />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="*" element={<p className="p-10 text-center text-mute">Nothing here.</p>} />
+          </Routes>
+        </main>
+      </Gate>
     </BrowserRouter>
   );
 }
