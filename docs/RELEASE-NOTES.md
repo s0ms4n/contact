@@ -11,7 +11,7 @@ docker compose up -d
 
 (with `docker-compose.yml` from this repository; it pulls `ghcr.io/s0ms4n/contact`)
 
-Then open `http://localhost:3000` and register: the first account is the administrator. The image (`ghcr.io/s0ms4n/contact`, amd64 and arm64; `latest` or the pinned `1.0.0`) is pulled automatically; see
+Then open `http://localhost:8420` and register: the first account is the administrator. The image (`ghcr.io/s0ms4n/contact`, amd64 and arm64; `latest` or the pinned `1.0.0`) is pulled automatically; see
 `docs/DEPLOY.md`.
 
 ## What is in it
