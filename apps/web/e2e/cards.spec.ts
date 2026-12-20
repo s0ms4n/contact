@@ -63,6 +63,27 @@ test.describe('card browser', () => {
     expect(nums).toEqual([...nums].sort((a, b) => b - a));
   });
 
+  test('sorting by rarity lists the rarest first, shows each rarity, and flips', async ({ page }) => {
+    const order = ['TK', 'PR', 'C', 'U', 'R', 'RR', 'SR', 'GR', 'CR', 'ER', 'SPR', 'UR'];
+    const rarities = async () =>
+      (
+        await page
+          .getByTestId('tile-rarity')
+          .evaluateAll((els) => els.slice(0, 40).map((e) => e.textContent ?? ''))
+      )
+        .map((t) => t.replace(/[\s·※]/g, ''))
+        .map((r) => order.indexOf(r));
+    await page.getByLabel('Sort by').selectOption('rarity');
+    await expect(page.getByRole('button', { name: 'Toggle sort direction' })).toHaveText(/Desc/);
+    await expect.poll(async () => (await rarities())[0]).toBeGreaterThan(order.indexOf('CR') - 1);
+    const best = await rarities();
+    expect(best).toEqual([...best].sort((x, y) => y - x));
+    await page.getByRole('button', { name: 'Toggle sort direction' }).click();
+    await expect.poll(async () => (await rarities())[0]).toBeLessThanOrEqual(order.indexOf('C'));
+    const worst = await rarities();
+    expect(worst).toEqual([...worst].sort((x, y) => x - y));
+  });
+
   test('table headers sort, and the view choice is remembered', async ({ page }) => {
     await page.getByRole('button', { name: 'Table' }).click();
     await page.getByRole('columnheader', { name: /^Name/ }).click();

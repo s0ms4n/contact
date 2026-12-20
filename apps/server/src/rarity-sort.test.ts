@@ -34,7 +34,7 @@ afterAll(() => close());
 it('sorts by rarity strength, not alphabet, with Shining printings just above their plain rarity', async () => {
   const q = { sort: 'rarity' as const, dir: 'asc' as const, limit: 50, offset: 0 };
   const asc = (await searchCards(db, q)).cards.map((c) => c.rarity);
-  expect(asc).toEqual(['C', '※C', 'U', 'RR', 'SR', '※SR', 'CR', 'UR', 'PR']);
+  expect(asc).toEqual(['PR', 'C', '※C', 'U', 'RR', 'SR', '※SR', 'CR', 'UR']);
   const desc = (await searchCards(db, { ...q, dir: 'desc' })).cards.map((c) => c.rarity);
   expect(desc).toEqual([...asc].reverse());
 });

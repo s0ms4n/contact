@@ -38,8 +38,8 @@ export const SET_LABEL: Record<string, string> = {
   PR: 'Promos',
   TK: 'Tokens',
 };
-/** Lowest to highest. Promos and tokens come last. The server's rarity sort uses the same order. */
-export const RARITY_ORDER = ['C', 'U', 'R', 'RR', 'SR', 'GR', 'CR', 'ER', 'SPR', 'UR', 'PR', 'TK'];
+/** Lowest to highest. Tokens and promos sit below Common so a best-first list ends with them. The server uses the same order. */
+export const RARITY_ORDER = ['TK', 'PR', 'C', 'U', 'R', 'RR', 'SR', 'GR', 'CR', 'ER', 'SPR', 'UR'];
 /** Strip the Shining marker so "※SR" sorts and filters with "SR". */
 export const baseRarity = (r?: string) => (r ?? '').replace(/^※/, '');
 export const isShining = (c: Pick<Card, 'number' | 'rarity'>) =>

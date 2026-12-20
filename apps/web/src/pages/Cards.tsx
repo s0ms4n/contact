@@ -190,7 +190,10 @@ export function CardBrowser({
           )}
           <select
             value={f.sort}
-            onChange={(e) => set({ sort: e.target.value as SortKey })}
+            onChange={(e) => {
+              const sort = e.target.value as SortKey;
+              set({ sort, dir: sort === 'rarity' ? 'desc' : f.dir }); // rarest first is what people look for
+            }}
             aria-label="Sort by"
             className="rounded-lg border border-line bg-surface px-3 py-2"
           >
@@ -354,6 +357,7 @@ export function CardBrowser({
                 <div className="flex items-center justify-between gap-2 px-0.5 text-xs text-mute">
                   <span className="truncate">
                     {c.number}
+                    {c.rarity && <span data-testid="tile-rarity"> · {c.rarity}</span>}
                     {c.cost !== undefined && ` · ${c.cost}`}
                     {c.inspiration !== undefined && ` / ${c.inspiration}`}
                   </span>
@@ -396,7 +400,11 @@ export function CardBrowser({
                     key={k}
                     className="cursor-pointer select-none p-2 hover:text-ink"
                     onClick={() =>
-                      set(f.sort === k ? { dir: f.dir === 'asc' ? 'desc' : 'asc' } : { sort: k, dir: 'asc' })
+                      set(
+                        f.sort === k
+                          ? { dir: f.dir === 'asc' ? 'desc' : 'asc' }
+                          : { sort: k, dir: k === 'rarity' ? 'desc' : 'asc' },
+                      )
                     }
                     aria-sort={f.sort === k ? (f.dir === 'asc' ? 'ascending' : 'descending') : 'none'}
                   >

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Card tiles show each card's rarity. Choosing the Rarity sort starts with the rarest first, and tokens and promos sort below Common.
+
 ## 1.0.1
 
 - **Foil** now covers the whole card, softer over the name and text so words stay readable.
