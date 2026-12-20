@@ -253,6 +253,7 @@ function TableSounds({ view }: { view: GameView }) {
     for (const b of fresh)
       for (const e of b.events) {
         if (e.t === 'turn') (e.p === view.viewer ? sound.yourTurn : sound.turnEnd)();
+        else if (e.t === 'window' && e.text === 'open' && e.p === view.viewer) sound.yourTurn();
         else if (e.t === 'promote' && (e.n ?? 0) < 4) sound.promote(e.n ?? 1);
         else if (e.t === 'over')
           (e.data?.winner === view.viewer ? sound.win : e.data?.winner === 'draw' ? sound.tick : sound.lose)();

@@ -61,6 +61,14 @@ export function CardMenu({ view, defs }: { view: GameView; defs: Defs }) {
           label: 'Show in the resolution zone',
           run: () => void act({ type: 'resolve_start', card: id, label: 'Shown' }),
         });
+        if (z === 'hand') {
+          const shown = view.shown?.includes(id);
+          out.push({
+            label: shown ? 'Stop showing to your opponent' : 'Show to your opponent',
+            run: () =>
+              void act(shown ? { type: 'reveal_hand', cards: [id], hide: true } : { type: 'reveal_hand', cards: [id] }),
+          });
+        }
         out.push({ heading: true, label: 'Move' });
         out.push({
           label: 'To Retirement',

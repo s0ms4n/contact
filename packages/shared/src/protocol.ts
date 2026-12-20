@@ -19,6 +19,8 @@ export const actionSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('move'), card: id, to: zoneRef, faceDown: z.boolean().optional() }),
   z.object({ type: z.literal('draw'), n: z.number().int().min(1).max(20).optional() }),
   z.object({ type: z.literal('draw_scene') }),
+  z.object({ type: z.literal('ready_contact') }),
+  z.object({ type: z.literal('reveal_hand'), cards: z.array(id).max(60).optional(), hide: z.boolean().optional() }),
   z.object({
     type: z.literal('reveal_top'),
     n: z.number().int().min(1).max(20),

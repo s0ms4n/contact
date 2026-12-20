@@ -8,6 +8,7 @@ import { FloatMenu, type MenuItem } from './FloatMenu';
 import { Trays } from './Trays';
 import { useLookUrl } from '../../lib/appearance';
 import { useSocket } from '../../lib/socket';
+import { btnPrimary } from '../ui';
 
 interface P {
   view: GameView;
@@ -396,51 +397,123 @@ function Adventure({ view, defs, p, seat }: P & { p: PlayerView; seat: Seat }) {
 }
 
 /**
- * Your hand fans along the bottom edge, its lower part tucked off the table, and lifts when hovered; the opponent's is a
- * row of backs. The cards overlap only as much as the width needs.
+ * Your hand fans along the bottom edge, its lower part tucked off the table, and lifts when hovered. The opponent's hangs
+ * from the top edge of the table, cut off by the screen rather than by the play area, with any cards they have shown
+ * you face up. The cards overlap only as much as the width needs.
  */
 function Hand({ view, defs, p, seat }: P & { p: PlayerView; seat: Seat }) {
   const mine = seat === view.viewer;
   const n = p.hand.length;
   const cardW = mine ? 1 : 0.62;
-  return (
-    <DropZone
-      label={mine ? 'Your hand' : "Opponent's hand"}
-      onCard={(id) => mine && void act({ type: 'move', card: id, to: { zone: 'hand' } })}
-      className={`px-3 ${mine ? 'relative z-20 shrink-0' : 'h-[calc(var(--cw)*0.3)] overflow-hidden px-3'}`}
+  const shownIds = p.hand.filter((id) => id !== '?');
+  const allShown = mine && n > 0 && p.hand.every((id) => view.shown?.includes(id));
+  const strip = 0.3; // how much of the opponent's hand hangs down into the table, in card widths
+  const cards = p.hand.map((id, i) => (
+    <div
+      key={mine || id !== '?' ? id : `back-${i}`}
+      className={
+        mine
+          ? 'shrink-0 transition-transform duration-150 hover:z-30 hover:-translate-y-[38%] hover:scale-110'
+          : 'shrink-0'
+      }
+      style={{
+        // overlap by whatever the width asks for, and never less than a sliver
+        marginLeft: i ? `min(${cw(-0.1)}, calc((100% - ${cw(cardW * n)}) / ${n - 1}))` : 0,
+        transform: mine ? `rotate(${(i - (n - 1) / 2) * 1.6}deg)` : undefined,
+      }}
     >
+      {mine || id !== '?' ? (
+        <GameCard view={view} defs={defs} id={id} scale={mine ? 1 : 0.62} noTap={!mine} />
+      ) : (
+        <div style={{ width: cw(0.62) }}>
+          <CardBack seat={seat} />
+        </div>
+      )}
+    </div>
+  ));
+  if (!mine)
+    return (
       <div
-        className="flex w-full justify-center"
-        style={mine ? { height: cw(1.02) } : undefined}
+        className="pointer-events-none relative z-10 shrink-0"
+        style={{ height: cw(strip) }}
         data-anchor={`${seat}-hand`}
-        data-testid={mine ? 'my-hand' : 'opp-hand'}
+        data-testid="opp-hand"
+        aria-label={`Opponent's hand: ${n} card${n === 1 ? '' : 's'}${shownIds.length ? `, ${shownIds.length} shown` : ''}`}
       >
-        {p.hand.map((id, i) => (
-          <div
-            key={mine ? id : i}
-            className={mine ? 'shrink-0 transition-transform duration-150 hover:z-30 hover:-translate-y-[38%] hover:scale-110' : 'shrink-0'}
-            style={{
-              // overlap by whatever the width asks for, and never less than a sliver
-              marginLeft: i ? `min(${cw(-0.1)}, calc((100% - ${cw(cardW * n)}) / ${n - 1}))` : 0,
-              transform: mine ? `rotate(${(i - (n - 1) / 2) * 1.6}deg)` : undefined,
-            }}
+        <div className="absolute inset-x-0 bottom-0 flex justify-center">
+          <div className="pointer-events-auto flex w-full justify-center px-3">{cards}</div>
+        </div>
+        {shownIds.length > 0 && (
+          <span
+            className="absolute bottom-0 left-3 rounded bg-bg/85 px-1.5 text-[10px] font-bold text-accent2 ring-1 ring-accent2/60"
+            data-testid="opp-shown"
           >
-            {mine ? (
-              <GameCard view={view} defs={defs} id={id} />
-            ) : (
-              <div style={{ width: cw(0.62) }}>
-                <CardBack seat={seat} />
-              </div>
-            )}
-          </div>
-        ))}
-        {!n && (
-          <span className="px-4 py-6 text-sm text-mute">
-            {mine ? 'Your hand is empty' : 'No cards in hand'}
+            {shownIds.length} shown to you
           </span>
         )}
       </div>
+    );
+  return (
+    <DropZone
+      label="Your hand"
+      onCard={(id) => void act({ type: 'move', card: id, to: { zone: 'hand' } })}
+      className="relative z-20 shrink-0 px-3"
+    >
+      <button
+        className="absolute left-3 top-0 z-40 rounded-lg bg-bg/80 px-2.5 py-1 text-xs font-medium ring-1 ring-line hover:bg-raised disabled:opacity-40"
+        data-testid="reveal-hand"
+        disabled={!n}
+        title={allShown ? 'Hide your hand again' : 'Show every card in your hand to your opponent'}
+        onClick={() => void act(allShown ? { type: 'reveal_hand', hide: true } : { type: 'reveal_hand' })}
+      >
+        {allShown ? 'Hide hand' : 'Reveal hand'}
+      </button>
+      <div
+        className="flex w-full justify-center"
+        style={{ height: cw(1.02) }}
+        data-anchor={`${seat}-hand`}
+        data-testid="my-hand"
+      >
+        {cards}
+        {!n && <span className="px-4 py-6 text-sm text-mute">Your hand is empty</span>}
+      </div>
     </DropZone>
+  );
+}
+
+/**
+ * Contact has begun and the opponent may still flip Scenes for Inspiration: they get this panel, and the player who
+ * started Contact waits. Nothing can be settled until they are ready.
+ */
+function ContactWindow({ view }: { view: GameView }) {
+  if (view.status !== 'playing' || view.turn.phase !== 'contact' || !view.contactWindow) return null;
+  const active = view.turn.active === view.viewer;
+  return (
+    <div
+      className="pop-in absolute left-1/2 top-[38%] z-40 w-[min(30rem,90%)] -translate-x-1/2 rounded-2xl border border-accent/50 bg-surface/95 p-4 text-center shadow-2xl backdrop-blur"
+      role="status"
+      data-testid="contact-window"
+    >
+      {active ? (
+        <>
+          <div className="font-semibold text-accent2">Contact has begun</div>
+          <p className="mt-1 text-sm text-mute">
+            Your opponent is choosing whether to flip Scenes to add Inspiration. You can settle the lanes once they
+            are ready.
+          </p>
+        </>
+      ) : (
+        <>
+          <div className="font-semibold text-accent2">Your opponent has started Contact</div>
+          <p className="mt-1 text-sm text-mute">
+            Flip your Scenes (click a Scene, then Boost) to add Inspiration. When you are done, tell them to go ahead.
+          </p>
+          <button className={`${btnPrimary} mt-3 !px-5 !py-2 text-sm`} data-testid="contact-ready" onClick={() => void act({ type: 'ready_contact' })}>
+            Ready: settle Contact
+          </button>
+        </>
+      )}
+    </div>
   );
 }
 
@@ -459,7 +532,7 @@ function LaneBtn({ children, onClick, quiet }: { children: ReactNode; onClick():
 function Lanes({ view, defs }: P) {
   const { me, opp } = sides(view);
   const active = view.turn.active === view.viewer;
-  const contact = view.status === 'playing' && view.turn.phase === 'contact';
+  const contact = view.status === 'playing' && view.turn.phase === 'contact' && !view.contactWindow;
   return (
     <div className="flex items-center justify-center" style={{ gap: 'calc(var(--cw) * 0.55)' }}>
       {[0, 1, 2].map((lane) => {
@@ -547,6 +620,7 @@ export function Board({ view, defs }: P) {
       </div>
       <Hand view={view} defs={defs} p={me} seat={meId} />
       <Trays view={view} defs={defs} />
+      <ContactWindow view={view} />
     </div>
   );
 }

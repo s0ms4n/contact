@@ -264,7 +264,7 @@ describe('websocket', () => {
     g.B.c.close();
   });
 
-  it('undo needs the opponent to agree, and can be declined', async () => {
+  it('taking back your own last move needs nobody’s permission', async () => {
     const g = await startedGame('gina', 'hank');
     const [mover, other] = g.first === 0 ? [g.A, g.B] : [g.B, g.A];
     const seat = g.first;
@@ -274,9 +274,34 @@ describe('websocket', () => {
       (m) => m.by === seat && m.view.players[seat].hand.length === 6,
     );
     await other.c.next('game.update', (m) => m.seq === upd.seq);
+    mover.c.send({ t: 'game.undo' });
+    expect((await mover.c.next('undo.done')).accepted).toBe(true);
+    const snap = await mover.c.next('game.snapshot', (m) => m.seq > upd.seq);
+    expect(snap.view.players[seat].hand).toHaveLength(5); // the draw is gone, with no question asked
+    expect(
+      (await other.c.next('game.snapshot', (m) => m.seq > upd.seq)).view.players[seat].hand,
+    ).toHaveLength(5);
+    // nothing is left of theirs to undo
+    mover.c.send({ t: 'game.undo' });
+    expect(
+      (await mover.c.next('error', (m) => m.code === 'nothing-to-undo' || m.code === 'not-undoable')).code,
+    ).toMatch(/nothing-to-undo|not-undoable/);
+    g.A.c.close();
+    g.B.c.close();
+  });
+
+  it('undo needs the opponent to agree when it would undo something they did, and can be declined', async () => {
+    const g = await startedGame('gina2', 'hank2');
+    const [mover, other] = g.first === 0 ? [g.A, g.B] : [g.B, g.A];
+    const seat = g.first;
+    mover.c.send({ t: 'game.action', action: { type: 'draw' } });
+    await mover.c.next('game.update', (m) => m.by === seat && m.view.players[seat].hand.length === 6);
+    other.c.send({ t: 'game.action', action: { type: 'draw' } }); // they act after me
+    const theirs = await other.c.next('game.update', (m) => m.by !== seat);
+    await mover.c.next('game.update', (m) => m.seq === theirs.seq);
 
     mover.c.send({ t: 'game.undo' });
-    expect((await other.c.next('undo.pending')).undo).toMatchObject({ by: seat, steps: 1 });
+    expect((await other.c.next('undo.pending')).undo).toMatchObject({ by: seat, steps: 2 });
     await mover.c.next('undo.pending');
     other.c.send({ t: 'game.undo.respond', accept: false });
     expect((await mover.c.next('undo.done')).accepted).toBe(false);
@@ -284,17 +309,9 @@ describe('websocket', () => {
     mover.c.send({ t: 'game.undo' });
     await other.c.next('undo.pending');
     other.c.send({ t: 'game.undo.respond', accept: true });
-    const snap = await mover.c.next('game.snapshot', (m) => m.seq > upd.seq);
-    expect(snap.view.players[seat].hand).toHaveLength(5); // the draw is gone
-    expect(
-      (await other.c.next('game.snapshot', (m) => m.seq > upd.seq)).view.players[seat].hand,
-    ).toHaveLength(5);
-
-    // the one asking can't approve their own request, and nothing is left to undo after the opponent's own acts
-    mover.c.send({ t: 'game.undo' });
-    expect(
-      (await mover.c.next('error', (m) => m.code === 'nothing-to-undo' || m.code === 'not-undoable')).code,
-    ).toMatch(/nothing-to-undo|not-undoable/);
+    const snap = await mover.c.next('game.snapshot', (m) => m.seq > theirs.seq);
+    expect(snap.view.players[seat].hand).toHaveLength(5);
+    expect(snap.view.players[seat === 0 ? 1 : 0].hand).toHaveLength(5); // their draw went with it
     g.A.c.close();
     g.B.c.close();
   });
@@ -356,6 +373,8 @@ describe('websocket', () => {
     const other = g.first === 0 ? g.B : g.A;
     mover.c.send({ t: 'game.action', action: { type: 'draw' } });
     await mover.c.next('game.update', (m) => m.view.players[g.first].hand.length === 6);
+    other.c.send({ t: 'game.action', action: { type: 'draw' } });
+    await mover.c.next('game.update', (m) => m.by !== g.first);
     mover.c.send({ t: 'game.undo' });
     await other.c.next('undo.pending');
     other.c.send({ t: 'game.action', action: { type: 'ping' } });

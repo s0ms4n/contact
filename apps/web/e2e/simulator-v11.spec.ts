@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { cardEl, doAction, menuItem, startAndKeep } from './helpers';
+import { advanceTo, cardEl, doAction, menuItem, startAndKeep } from './helpers';
 
 /** What the table's own copy of the game says about the viewer (and the opponent). */
 const mine = (p: Page) =>
@@ -168,6 +168,66 @@ test.describe('simulator: the v1.1 table', () => {
     await cardEl(a, stories[1]!).click();
     await menuItem(a, 'Show in the resolution zone').click();
     await expect(a.getByTestId('resolution-text').first()).not.toBeEmpty();
+    await g.close();
+  });
+
+  test('the opponent gets a window to flip Scenes when Contact begins, before any lane is settled', async ({
+    browser,
+  }) => {
+    const g = await startAndKeep(browser);
+    const a = g.first.page;
+    const b = g.second.page;
+    await advanceTo(g, 'first', 3);
+    await a.getByRole('button', { name: /Go to Contact/ }).click();
+    await expect(b.getByTestId('contact-window')).toContainText('Your opponent has started Contact');
+    await expect(a.getByTestId('contact-window')).toContainText('Your opponent is choosing');
+    // the active player cannot settle anything yet, and cannot close the window for them
+    expect(await doAction(a, { type: 'ready_contact' })).toContain('not-opponent');
+    // the opponent flips a Scene meanwhile (a boost)
+    const v = await mine(b);
+    const scene = v.scenes[0]!;
+    expect(await doAction(b, { type: 'boost', scene, target: v.mc, amount: 1 })).toBe('ok');
+    await b.getByTestId('contact-ready').click();
+    await expect(a.getByTestId('contact-window')).toHaveCount(0);
+    await expect(b.getByTestId('contact-window')).toHaveCount(0);
+    await expect(a.getByTestId('game-log')).toContainText('ready for Contact');
+    await g.close();
+  });
+
+  test('a card can be shown to the opponent from its menu, and the whole hand with one button', async ({
+    browser,
+  }) => {
+    const g = await startAndKeep(browser);
+    const a = g.first.page;
+    const b = g.second.page;
+    const hand = (await mine(a)).hand;
+    await expect(b.getByTestId('opp-shown')).toHaveCount(0);
+    await cardEl(a, hand[0]!).click();
+    await menuItem(a, 'Show to your opponent').click();
+    await expect(b.getByTestId('opp-shown')).toContainText('1 shown');
+    await expect(a.getByTestId('shown-badge')).toHaveCount(1);
+    await expect(b.getByTestId('opp-hand').locator(`[data-cid="${hand[0]}"]`)).toHaveCount(1);
+    await a.getByTestId('reveal-hand').click();
+    await expect(b.getByTestId('opp-shown')).toContainText(`${hand.length} shown`);
+    await expect(a.getByTestId('reveal-hand')).toHaveText('Hide hand');
+    await a.getByTestId('reveal-hand').click();
+    await expect(b.getByTestId('opp-shown')).toHaveCount(0);
+    await g.close();
+  });
+
+  test('the opponent’s hand hangs from the top of the table, and menus open quickly', async ({ browser }) => {
+    const g = await startAndKeep(browser);
+    const a = g.first.page;
+    const board = (await a.getByTestId('board').boundingBox())!;
+    const strip = (await a.getByTestId('opp-hand').boundingBox())!;
+    const card = (await a.getByTestId('opp-hand').locator('div > div > div').first().boundingBox())!;
+    expect(card.y).toBeLessThan(board.y); // the top of the cards is cut off by the edge of the table
+    expect(card.y + card.height).toBeGreaterThan(strip.y + strip.height - 4); // and their lower edge ends in the strip
+    await cardEl(a, (await mine(a)).hand[0]!).click();
+    const ms = await a
+      .getByRole('menu')
+      .evaluate((el) => parseFloat(getComputedStyle(el).animationDuration) * 1000);
+    expect(ms).toBeLessThanOrEqual(120);
     await g.close();
   });
 });

@@ -32,7 +32,7 @@ export function viewFor(state: GameState, viewer: PlayerId): GameView {
       ...P,
       deck: hide(P.deck),
       sceneDeck: hide(P.sceneDeck),
-      hand: mine ? P.hand : hide(P.hand),
+      hand: mine ? P.hand : P.hand.map((id) => (state.shown?.includes(id) ? id : HIDDEN)),
       looking: mine ? P.looking : hide(P.looking),
       plans: P.plans.map((x) => (x ? HIDDEN : null)),
     };
@@ -40,7 +40,7 @@ export function viewFor(state: GameState, viewer: PlayerId): GameView {
     P.sceneDeck.forEach((id) => secret.add(id));
     P.plans.forEach((id) => id && secret.add(id));
     if (!mine) {
-      P.hand.forEach((id) => secret.add(id));
+      P.hand.forEach((id) => !state.shown?.includes(id) && secret.add(id));
       P.looking.forEach((id) => secret.add(id));
     }
     return v;

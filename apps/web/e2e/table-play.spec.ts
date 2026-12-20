@@ -132,6 +132,7 @@ test.describe('table mechanics', () => {
     // give the second player's character a clear edge so the result is certain (set this turn, so it has not expired)
     expect(await doAction(b, { type: 'add_mod', card: ib, inspiration: 20, until: 'turn' })).toBe('ok');
     await a.getByRole('button', { name: /Go to Contact/ }).click();
+    await b.getByTestId('contact-ready').click(); // the opponent's chance to flip Scenes comes first
     await expect(a.getByRole('button', { name: 'Resolve' })).toBeVisible();
     await expect(b.getByRole('button', { name: 'Resolve' })).toHaveCount(0); // only the active player resolves lanes
     await expect(a.getByTestId('lane-0')).toContainText('vs');
@@ -156,6 +157,7 @@ test.describe('table mechanics', () => {
     await doAction(a, { type: 'play', card: ia, slot: 0, force: true });
     await advanceTo(g, 'first', 3);
     await a.getByRole('button', { name: /Go to Contact/ }).click();
+    await b.getByTestId('contact-ready').click();
     await expect(a.getByRole('button', { name: 'Promote' })).toBeVisible();
     await expect(a.getByRole('button', { name: 'Intervene' })).toBeVisible();
     // the opponent has a Plan on that stage, so Promote is refused with a message

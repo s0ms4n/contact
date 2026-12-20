@@ -36,7 +36,7 @@ and is re-sent on every change, including connection changes.
   turn") go only to the actor. Failures come back to the sender only as `error {code, message, reqId}`; nothing changes.
 - `ping` and `arrow` actions are **fx**: broadcast as `game.fx {by, events}`, not part of the state, never logged, don't
   advance `seq`. Everything else is logged and can be undone.
-- Undo: `game.undo` -> the opponent gets `undo.pending {by, steps}` (steps includes any actions they took since) and
+- Undo: `game.undo` -> when the opponent has moved since, they get `undo.pending {by, steps}` (steps includes any actions they took since) and
   answers `game.undo.respond {accept}`. Accepted: `undo.done` then a fresh `game.snapshot` for both. Ignored for 30 s:
   declined. Setup choices (mulligan/keep) can't be undone, and only the last 60 actions are kept.
 - **Resolution zone**: `view.resolving` lists the active effects (`{id, card, by, label, targets}`); the three
@@ -47,6 +47,13 @@ and is re-sent on every change, including connection changes.
 - Opening: `view.opening {rolls, chooser, chosen, rerolls}`. The `chooser` (higher D20) sends `choose_first {first}`;
   only then can `keep`/`mulligan` start the game. Errors: `not-chooser`, `already-chosen`. Also new: `draw_scene {}`
   and an optional `lane` on `promote`.
+- Contact window: entering Contact sets `view.contactWindow` unless the opponent has no Scene face up. While set,
+  `resolve_lane`, `promote` with a `lane` and `intervene` fail with `contact-window`; the non-active player sends
+  `ready_contact` to close it (`not-opponent`, `no-window` otherwise). Events `window` (`text` open/closed).
+- Showing cards: `reveal_hand {cards?, hide?}` adds hand cards to `view.shown` (all of the hand when no `cards`); shown
+  cards appear by id in the opponent's `hand`. A card leaves `shown` when it leaves the hand.
+- Undo: a request that would only undo the requester's own last action is applied at once (`undo.done` and a snapshot);
+  otherwise `undo.pending` goes to the opponent as before.
 - Phases of the engine: `setup` (everyone must `choose_first`, then `keep` or `mulligan`), `playing`, `over` (`winner`, `reason`).
 
 ## What a view contains

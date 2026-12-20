@@ -212,6 +212,15 @@ export const GameCard = memo(function GameCard({
           )}
         </div>
         {!faceDown && <Badges view={view} id={id} defs={defs} />}
+        {mine && view.shown?.includes(id) && (
+          <span
+            className="pointer-events-none absolute left-[4%] top-[3%] z-20 rounded bg-bg/85 px-1 text-[10px] font-bold text-accent2 ring-1 ring-accent2/60"
+            title="Your opponent can see this card"
+            data-testid="shown-badge"
+          >
+            shown
+          </span>
+        )}
         {counting && (
           <div
             className="absolute inset-x-0 top-1/2 z-30 flex -translate-y-1/2 items-center justify-center gap-[6%]"

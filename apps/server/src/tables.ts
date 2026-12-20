@@ -202,7 +202,7 @@ export class Table {
     this.mgr.changed(this);
   }
 
-  // ------------------------------------------------------------ undo (needs the opponent's consent)
+  // ------------------------------------------------------------ undo (the opponent agrees only if it undoes their move)
 
   requestUndo(seat: Seat) {
     if (this.phase !== 'playing') throw new UserError('not-playing', 'There is no game in progress');
@@ -219,6 +219,12 @@ export class Table {
       throw new UserError('not-undoable', 'Setup choices cannot be undone');
     if (i < this.historyBase) throw new UserError('too-old', 'That action is too far back to undo');
     const info = { by: seat, steps: this.log.length - i };
+    // Taking back only your own last move needs nobody's permission; if the opponent has acted since, it would
+    // undo their move too, and they have to agree.
+    if (info.steps === 1) {
+      this.rewind(info.steps);
+      return;
+    }
     const timer = setTimeout(() => this.cancelUndo(true), UNDO_TIMEOUT_MS);
     timer.unref?.();
     this.undo = { ...info, timer };
@@ -235,7 +241,12 @@ export class Table {
       this.both(() => ({ t: 'undo.done', accepted: false }));
       return;
     }
-    const i = this.log.length - u.steps;
+    this.rewind(u.steps);
+  }
+
+  /** Puts the game back `steps` logged actions, and brings both screens up to date. */
+  private rewind(steps: number) {
+    const i = this.log.length - steps;
     this.state = this.history[i - this.historyBase]!;
     this.log.length = i;
     this.history.length = i - this.historyBase;

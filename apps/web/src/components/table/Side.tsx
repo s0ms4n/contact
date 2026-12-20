@@ -38,11 +38,16 @@ export function ResolutionZone({ view, defs }: { view: GameView; defs: Defs }) {
               <span className="font-semibold text-accent2">{r.label ?? 'Effect'}</span>
               <span className="text-mute">{mine ? 'you' : 'opponent'}</span>
             </div>
-            <div className="flex gap-2.5">
-              <div className="w-[104px] shrink-0">
+            <div className="flex flex-col items-center gap-2">
+              {/* big enough to read the card's own text at a glance */}
+              <div
+                className="shrink-0"
+                data-testid="resolution-card"
+                style={{ width: d && isLandscape(d) ? '100%' : 214 }}
+              >
                 {d ? <CardArt card={d} size="full" /> : <div className="aspect-[63/88] rounded bg-raised" />}
               </div>
-              <div className="min-w-0 flex-1">
+              <div className="w-full min-w-0">
                 <div className="truncate text-sm font-semibold">{d?.name ?? 'Card'}</div>
                 <div className="mt-1 text-[11px] uppercase tracking-wide text-mute">Targets</div>
                 <div className="mt-1 flex flex-wrap gap-1.5">

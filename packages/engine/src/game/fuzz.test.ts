@@ -79,7 +79,7 @@ function randomAction(r: ReturnType<typeof rng>, s: GameState): Action {
   const card = () => (r.chance(0.03) ? 'no-such-card' : r.pick(ids));
   const nums = [...new Set(Object.values(s.cards).map((c) => c.number))];
   const entry = () => (s.resolving.length && r.chance(0.8) ? r.pick(s.resolving).id : 'bogus');
-  switch (r.int(34)) {
+  switch (r.int(36)) {
     case 0:
       return { type: 'mulligan' };
     case 1:
@@ -153,6 +153,12 @@ function randomAction(r: ReturnType<typeof rng>, s: GameState): Action {
       return { type: 'promote', force: r.chance(0.5) };
     case 33:
       return { type: 'choose_first', first: r.pick([0, 1] as const) };
+    case 34:
+      return { type: 'ready_contact' };
+    case 35:
+      return r.chance(0.5)
+        ? { type: 'reveal_hand' }
+        : { type: 'reveal_hand', cards: [card()], hide: r.chance(0.5) };
     default:
       return r.chance(0.04) ? { type: 'concede' } : { type: 'next_phase' };
   }
@@ -222,7 +228,7 @@ function checkViews(s: GameState, ctxText: string) {
   for (const viewer of [0, 1] as const) {
     const v = viewFor(s, viewer);
     const opp = v.players[viewer === 0 ? 1 : 0];
-    const shownNow = new Set(s.resolving.map((r) => r.card));
+    const shownNow = new Set([...s.resolving.map((r) => r.card), ...(s.shown ?? [])]);
     const secret = [
       ...s.players[0].deck,
       ...s.players[0].sceneDeck,
@@ -243,7 +249,8 @@ function checkViews(s: GameState, ctxText: string) {
       opp.hand,
       opp.looking,
     ];
-    for (const list of hiddenLists) for (const id of list) expect(id).toBe(HIDDEN);
+    for (const list of hiddenLists)
+      for (const id of list) expect(id === HIDDEN || shownNow.has(id), 'a hidden card shows').toBe(true);
     v.players.forEach((P) =>
       P.plans.forEach((id) =>
         expect(id === null || id === HIDDEN, `${ctxText}: a Plan is visible`).toBe(true),

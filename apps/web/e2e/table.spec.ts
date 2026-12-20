@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import {
   cardEl,
   chooseFirst,
+  doAction,
   gameView,
   handCardOfType,
   menuItem,
@@ -176,7 +177,9 @@ test.describe('game table', () => {
     await g.close();
   });
 
-  test('undo needs the opponent’s agreement', async ({ browser }) => {
+  test('undoing your own move is immediate; undoing past the opponent’s move needs their agreement', async ({
+    browser,
+  }) => {
     const g = await startAndKeep(browser);
     const a = g.first.page;
     const b = g.second.page;
@@ -186,6 +189,17 @@ test.describe('game table', () => {
     await menuItem(a, 'Play without paying').click();
     await expect(a.getByTestId('my-slot-0').locator('[data-cid]')).toBeVisible();
 
+    // nobody else has moved since: no question asked
+    await a.getByRole('button', { name: 'Undo' }).click();
+    await expect(a.getByTestId('my-slot-0').locator('[data-cid]')).toHaveCount(0);
+    await expect(b.getByTestId('undo-bar')).toHaveCount(0);
+    expect((await gameView(a))!.hand).toContain(id!); // back in hand
+
+    // now the opponent acts after me: taking mine back would take theirs back too
+    await cardEl(a, id!).click();
+    await menuItem(a, 'Play without paying').click();
+    await expect(a.getByTestId('my-slot-0').locator('[data-cid]')).toBeVisible();
+    expect(await doAction(b, { type: 'draw' })).toBe('ok');
     await a.getByRole('button', { name: 'Undo' }).click();
     await expect(a.getByTestId('undo-bar')).toContainText('Waiting for');
     await expect(b.getByTestId('undo-bar')).toContainText('wants to undo');
@@ -196,7 +210,6 @@ test.describe('game table', () => {
     await a.getByRole('button', { name: 'Undo' }).click();
     await b.getByRole('button', { name: 'Allow' }).click();
     await expect(a.getByTestId('my-slot-0').locator('[data-cid]')).toHaveCount(0);
-    expect((await gameView(a))!.hand).toContain(id!); // back in hand
     await g.close();
   });
 

@@ -290,9 +290,66 @@ function contactReady(lanes: { mine?: [number, string]; theirs?: [number, string
   });
   state = go(state, 0, { type: 'next_phase' });
   expect(state.turn.phase).toBe('contact');
+  // the opponent's window to flip Scenes first (most of these tests are not about it)
+  if (state.contactWindow) state = go(state, 1, { type: 'ready_contact' });
   return { ctx, state, go };
 }
 const inLane = (st: GameState, p: 0 | 1, lane: number) => st.players[p].adventure[lane]!;
+
+describe('the opponent window at the start of Contact', () => {
+  it('holds every lane until the opponent is ready, and lets them flip Scenes meanwhile', () => {
+    const { ctx, state: ready, go } = contactReady([{ mine: [0, 'C0'], theirs: [0, 'C0'] }]);
+    // rebuild the moment Contact began: window open again
+    const open = { ...ready, contactWindow: true };
+    expect(err(() => apply(ctx, open, 0, { type: 'resolve_lane', lane: 0 }))).toBe('contact-window');
+    expect(err(() => apply(ctx, open, 0, { type: 'intervene', lane: 0 }))).toBe('contact-window');
+    expect(err(() => apply(ctx, open, 0, { type: 'ready_contact' }))).toBe('not-opponent');
+    const scene = open.players[1].scenes.find((id) => !open.cards[id]!.faceDown)!;
+    const boosted = go(open, 1, { type: 'boost', scene, target: inLane(open, 1, 0), amount: 2 });
+    const closed = go(boosted, 1, { type: 'ready_contact' });
+    expect(closed.contactWindow).toBe(false);
+    const r = apply(ctx, closed, 0, { type: 'resolve_lane', lane: 0 });
+    expect(r.events.find((e) => e.t === 'contact')?.data).toMatchObject({ totals: [2, 4], loser: 'mine' });
+    expect(err(() => apply(ctx, closed, 1, { type: 'ready_contact' }))).toBe('no-window');
+  });
+
+  it('opens when Contact begins, unless the opponent has no Scene face up', () => {
+    const { ctx, state, go } = started();
+    let s = state;
+    s = go(s, 0, { type: 'next_phase' });
+    s = go(s, 0, { type: 'next_phase' });
+    s = go(go(s, 1, { type: 'next_phase' }), 1, { type: 'next_phase' }); // turn 3
+    const flat = structuredClone(s);
+    for (const id of flat.players[1].scenes) flat.cards[id]!.faceDown = true;
+    expect(go(flat, 0, { type: 'next_phase' }).contactWindow).toBe(false);
+    expect(go(s, 0, { type: 'next_phase' }).contactWindow).toBe(true);
+  });
+});
+
+describe('showing cards from your hand', () => {
+  it('shows chosen cards or the whole hand to the opponent, until they leave the hand', () => {
+    const { ctx, state, go } = started();
+    const hand = state.players[0].hand;
+    const one = go(state, 0, { type: 'reveal_hand', cards: [hand[0]!] });
+    expect(viewFor(one, 1).players[0].hand[0]).toBe(hand[0]);
+    expect(viewFor(one, 1).players[0].hand[1]).toBe('?');
+    expect(viewFor(one, 1).cards[hand[0]!]).toBeDefined();
+    expect(viewFor(one, 1).cards[hand[1]!]).toBeUndefined();
+    const all = go(state, 0, { type: 'reveal_hand' });
+    expect(viewFor(all, 1).players[0].hand).toEqual(hand);
+    // the opponent can point at a shown card, but not at a hidden one
+    expect(err(() => apply(ctx, all, 1, { type: 'ping', card: hand[0]! }))).toBeNull();
+    expect(err(() => apply(ctx, one, 1, { type: 'ping', card: hand[1]! }))).toBe('hidden-card');
+    // hiding again, and a card that is played stops being shown
+    const hid = go(all, 0, { type: 'reveal_hand', hide: true });
+    expect(viewFor(hid, 1).players[0].hand.every((x) => x === '?')).toBe(true);
+    const gone = go(one, 0, { type: 'move', card: hand[0]!, to: { zone: 'retirement' } });
+    expect(gone.shown).toEqual([]);
+    expect(err(() => apply(ctx, state, 0, { type: 'reveal_hand', cards: [state.players[1].hand[0]!] }))).toBe(
+      'not-in-hand',
+    );
+  });
+});
 
 describe('Contact', () => {
   it('higher Inspiration wins and the loser retires', () => {

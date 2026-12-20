@@ -88,6 +88,13 @@ export interface GameState {
    */
   opening?: { rolls: [number, number]; chooser: PlayerId; chosen: boolean; rerolls: number };
   turn: { n: number; active: PlayerId; phase: TurnPhase };
+  /**
+   * True from the start of a Contact Phase until the opponent says they are ready (`ready_contact`): their chance to
+   * flip Scenes for Inspiration before the active player settles any lane. Not opened if they have no Scene face up.
+   */
+  contactWindow?: boolean;
+  /** Cards in a hand that their owner has shown to the opponent. A card stops being shown when it leaves the hand. */
+  shown?: CardId[];
   /** Which lanes have been dealt with this Contact phase. */
   lanesDone: [boolean, boolean, boolean];
   /** Active effects shown in the resolution zone. Cleared when a new turn begins. */
@@ -123,6 +130,7 @@ export type EventType =
   | 'presents'
   | 'mulligan'
   | 'opening'
+  | 'window'
   | 'over';
 
 export interface GameEvent {

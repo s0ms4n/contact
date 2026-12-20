@@ -22,6 +22,7 @@ test.describe('full games', () => {
       await advanceTo(g, 'first', turn);
       await doAction(a, { type: 'next_phase' }); // to Contact
       await expect.poll(async () => (await gameView(a))!.turn.phase).toBe('contact');
+      await doAction(b, { type: 'ready_contact' }); // their chance to flip Scenes first
       // the opponent has Plans on early stages: the table says so; "force" is the manual override
       expect(await doAction(a, { type: 'promote', lane: 0 })).toBe(
         stage <= 3 ? 'promote-blocked' : 'promote-blocked',
@@ -71,6 +72,8 @@ test.describe('full games', () => {
     expect((await gameView(a))!.tapped[ia]).toBe(false); // untapped at the start of its owner's turn
     // both in lane 1: Contact resolves it, the lower Inspiration is retired (or both, on a tie)
     await doAction(a, { type: 'next_phase' });
+    expect(await doAction(a, { type: 'resolve_lane', lane: 1 })).toContain('contact-window'); // they may flip Scenes first
+    expect(await doAction(b, { type: 'ready_contact' })).toBe('ok');
     expect(await doAction(a, { type: 'resolve_lane', lane: 1 })).toBe('ok');
     const after = (await gameView(a))!;
     const bAfter = (await gameView(b))!;

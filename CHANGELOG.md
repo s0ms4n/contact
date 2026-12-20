@@ -13,6 +13,13 @@
 - Cards **glide** when drawn, played or promoted, and Scenes and Plans turn over when flipped.
 - **Sound** cues for turn changes, promotions (rising with each Stage), the win and the opening roll, all quiet.
 - **Table settings** (top right): card size, sound on/off, volume. Both are remembered.
+- **Contact window.** When Contact begins, the opponent gets a panel to flip Scenes for Inspiration; the lanes can only be
+  settled once they press **Ready**. It is skipped when they have no Scene face up.
+- **Show cards.** A hand card's menu has **Show to your opponent**, and a **Reveal hand** button sits by your hand. Shown
+  cards are face up in the opponent's hand strip until they leave your hand or you hide them.
+- **Undo** of your own last move is immediate; it only asks the opponent when they have moved since (it would undo theirs).
+- Cards in the resolution zone are larger; menus open faster; the opponent's hand hangs from the top
+  edge of the table instead of being cut off at the play area.
 - The resolution zone shows each card's text. Items and tokens on a character are much easier to click.
 
 ## 1.0.4

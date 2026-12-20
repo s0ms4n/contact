@@ -363,8 +363,23 @@ body {
 .pop-in {
   animation: pop-in 0.22s ease-out both;
 }
+/* click menus: quicker than the general pop-in, so they feel immediate */
+@keyframes menu-in {
+  from {
+    transform: translateY(3px) scale(0.98);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.menu-in {
+  animation: menu-in 0.09s ease-out both;
+}
 @media (prefers-reduced-motion: reduce) {
-  .pop-in {
+  .pop-in,
+  .menu-in {
     animation: none;
   }
 }

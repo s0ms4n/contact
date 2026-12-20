@@ -94,6 +94,9 @@ a spell can sit in the hand, an Appear effect on a character in play, an Event a
   set up and the one the turn added.
 - Opening roll-off: `createGame` rolls a D20 for each player (ties reroll). The higher roller sends `choose_first`; until
   they do, nobody may keep or mulligan. Games saved before this have no `opening` and start as before.
+- Contact window (`contactWindow`): the opponent may flip Scenes (boost) first; lanes wait for their `ready_contact`.
+- Showing cards (`shown`, `reveal_hand`): hand cards the owner has shown stay visible to the opponent until they leave
+  the hand. Undo of your own last move needs no consent; one that would also undo the opponent's does.
 - Scenes never leave the Scene Deck and Scene Area (`scene-stays`, except to the revealed/looking trays). `draw_scene`
   turns the top Scene face up into the Scene Area by hand; `promote` without a `lane` moves the Main Character up a Story
   at any time (Plan block and Stage IV win still apply), which the table uses for hand promotion.

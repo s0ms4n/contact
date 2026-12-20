@@ -137,6 +137,7 @@ function moveCard(w: W, id: CardId, to: ZoneRef, opts: { faceDown?: boolean; qui
 
   if (loc.zone === 'adventure') leaveAdventure(w, id);
   take(s, id, loc);
+  if (s.shown) s.shown = s.shown.filter((x) => x !== id);
   c.tapped = false;
   c.mods = [];
   c.markers = {};
@@ -214,6 +215,7 @@ function beginTurn(w: W, active: PlayerId) {
   const s = w.s;
   s.turn = { n: s.turn.n + 1, active, phase: 'main' };
   s.lanesDone = [false, false, false];
+  s.contactWindow = false;
   s.resolving = [];
   const P = s.players[active];
   emit(w, { t: 'turn', p: active, n: s.turn.n });
@@ -390,7 +392,12 @@ function mustSee(w: W, actor: PlayerId, a: Action) {
     const c = w.s.cards[id];
     if (!c || c.owner === actor) continue;
     const zone = locate(w.s, id)?.zone;
-    if (zone && HIDDEN_ZONES.includes(zone) && !w.s.resolving.some((x) => x.card === id))
+    if (
+      zone &&
+      HIDDEN_ZONES.includes(zone) &&
+      !w.s.resolving.some((x) => x.card === id) &&
+      !w.s.shown?.includes(id)
+    )
       throw new EngineError('hidden-card', 'You cannot see that card');
   }
 }
@@ -623,8 +630,13 @@ function run(w: W, actor: PlayerId, a: Action) {
           t.phase = 'contact';
           s.lanesDone = [false, false, false];
           emit(w, { t: 'phase', p: actor, text: 'contact' });
+          // the opponent gets to flip Scenes for Inspiration before any lane is settled
+          const foe = s.players[other(actor)];
+          s.contactWindow = foe.scenes.some((id) => !card(w, id).faceDown);
+          if (s.contactWindow) emit(w, { t: 'window', p: other(actor), text: 'open' });
         }
       } else if (t.phase === 'contact') {
+        s.contactWindow = false;
         expire(w, ['contact']);
         enterEnd(w, actor);
       } else {
@@ -632,6 +644,33 @@ function run(w: W, actor: PlayerId, a: Action) {
           warn(w, 'hand-limit', `You have ${P.hand.length} cards; discard down to ${w.R.handLimit}`);
         beginTurn(w, other(actor));
       }
+      return;
+    }
+
+    case 'ready_contact': {
+      if (s.turn.active === actor)
+        throw new EngineError('not-opponent', 'Your opponent is the one who answers');
+      if (s.turn.phase !== 'contact' || !s.contactWindow)
+        throw new EngineError('no-window', 'There is nothing to answer right now');
+      s.contactWindow = false;
+      emit(w, { t: 'window', p: actor, text: 'closed' });
+      return;
+    }
+
+    case 'reveal_hand': {
+      const ids = a.cards ?? [...P.hand];
+      for (const id of ids)
+        if (!P.hand.includes(id)) throw new EngineError('not-in-hand', 'That card is not in your hand');
+      const shown = new Set(s.shown ?? []);
+      for (const id of ids) a.hide ? shown.delete(id) : shown.add(id);
+      s.shown = [...shown];
+      emit(w, {
+        t: 'reveal',
+        p: actor,
+        cards: a.hide ? undefined : ids,
+        n: ids.length,
+        data: { hand: true, hide: !!a.hide },
+      });
       return;
     }
 
@@ -656,6 +695,7 @@ function run(w: W, actor: PlayerId, a: Action) {
 
     case 'resolve_lane': {
       mustBeActive(w, actor);
+      contactOpen(w);
       if (s.turn.phase !== 'contact')
         throw new EngineError('not-contact', 'Lanes are resolved in the Contact Phase');
       const lane = checkLane(a.lane);
@@ -690,6 +730,7 @@ function run(w: W, actor: PlayerId, a: Action) {
       if (lane !== null) {
         if (s.turn.phase !== 'contact')
           throw new EngineError('not-contact', 'Promote during the Contact Phase');
+        contactOpen(w);
         earlierLanesWarn(w, lane);
         openLaneCheck(w, actor, lane);
       }
@@ -710,6 +751,7 @@ function run(w: W, actor: PlayerId, a: Action) {
       if (s.turn.phase !== 'contact')
         throw new EngineError('not-contact', 'Intervene during the Contact Phase');
       const lane = checkLane(a.lane);
+      contactOpen(w);
       earlierLanesWarn(w, lane);
       openLaneCheck(w, actor, lane);
       const foe = s.players[other(actor)];
@@ -811,6 +853,15 @@ function ownEntry(w: W, actor: PlayerId, entryId: string) {
   if (!e) throw new EngineError('no-such-effect', 'That effect is no longer resolving');
   if (e.by !== actor) throw new EngineError('not-yours', "Only the effect's owner can change it");
   return e;
+}
+
+/** Lanes wait while the opponent still has their chance to flip Scenes. */
+function contactOpen(w: W) {
+  if (w.s.contactWindow)
+    throw new EngineError(
+      'contact-window',
+      'Your opponent can still flip Scenes for Inspiration; wait for them',
+    );
 }
 
 function checkLane(lane: number): 0 | 1 | 2 {

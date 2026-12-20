@@ -51,6 +51,10 @@ export type Action =
   | { type: 'coin' }
   // turn flow and Contact helpers
   | { type: 'next_phase' }
+  // the opponent's turn to flip Scenes at the start of Contact is over (only the player who is not active)
+  | { type: 'ready_contact' }
+  // show cards from your hand to the opponent (the whole hand if none are named), or hide them again
+  | { type: 'reveal_hand'; cards?: CardId[]; hide?: boolean }
   | { type: 'boost'; scene: CardId; target: CardId; amount: number; label?: string }
   | { type: 'resolve_lane'; lane: number }
   // `lane` is the Contact lane being settled; without one it is a plain promotion (the Main Character steps up)

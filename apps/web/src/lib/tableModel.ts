@@ -139,7 +139,13 @@ export function describeEvent(e: GameEvent, c: LogCtx): string | null {
       return `${who} turned ${nm(e.card)} ${d.faceDown ? 'face down' : 'face up'}`;
     case 'shuffle':
       return `${who} shuffled ${e.text === 'sceneDeck' ? 'their Scene Deck' : 'their deck'}`;
+    case 'window':
+      return e.text === 'open'
+        ? `${who} may flip Scenes for Inspiration before Contact is settled`
+        : `${who === 'You' ? 'You are' : `${who} is`} ready for Contact`;
     case 'reveal':
+      if (d.hand)
+        return d.hide ? `${who} stopped showing their hand` : `${who} showed ${names(e.cards) || 'their hand'}`;
       return `${who} revealed ${names(e.cards) || 'cards'}`;
     case 'look':
       return `${who} looked at the top ${e.n ?? ''} card${e.n === 1 ? '' : 's'}`;
