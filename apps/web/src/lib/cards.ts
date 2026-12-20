@@ -111,7 +111,7 @@ export function loadCards(): Promise<Card[]> {
   return all;
 }
 
-export type SortKey = 'number' | 'name' | 'cost' | 'inspiration' | 'type' | 'set' | 'rarity';
+export type SortKey = 'number' | 'name' | 'cost' | 'inspiration' | 'type' | 'set' | 'rarity' | 'owned';
 export interface Filters {
   q: string;
   types: CardType[];
@@ -149,6 +149,8 @@ export function filterCards(
   cards: readonly Card[],
   f: Filters,
   have?: ReadonlyMap<string, { qty: number; foilQty: number }>,
+  /** For the Owned sort: the card numbers to list first. Defaults to what `have` holds right now. */
+  ownedFirst?: ReadonlySet<string>,
 ): Card[] {
   const q = norm(f.q.trim());
   const terms = q ? q.split(/\s+/) : [];
@@ -171,11 +173,16 @@ export function filterCards(
     }
     return true;
   });
-  return sortCards(out, f.sort, f.dir);
+  const first =
+    ownedFirst ??
+    new Set([...(have ?? [])].filter(([, o]) => o.qty + o.foilQty > 0).map(([number]) => number));
+  return sortCards(out, f.sort, f.dir, first);
 }
 
-const rank = (c: Card, k: SortKey): string | number | undefined => {
+const rank = (c: Card, k: SortKey, first?: ReadonlySet<string>): string | number | undefined => {
   switch (k) {
+    case 'owned':
+      return first?.has(c.number) ? 0 : 1; // within each group, cards stay in number order
     case 'number':
       return c.number.replace(/^※/, '');
     case 'name':
@@ -197,11 +204,16 @@ const rank = (c: Card, k: SortKey): string | number | undefined => {
 };
 
 /** Missing values (e.g. the cost of a Story) always sort last, whichever direction is chosen. */
-export function sortCards(cards: Card[], key: SortKey, dir: 'asc' | 'desc'): Card[] {
+export function sortCards(
+  cards: Card[],
+  key: SortKey,
+  dir: 'asc' | 'desc',
+  first?: ReadonlySet<string>,
+): Card[] {
   const sign = dir === 'asc' ? 1 : -1;
   return [...cards].sort((a, b) => {
-    const x = rank(a, key);
-    const y = rank(b, key);
+    const x = rank(a, key, first);
+    const y = rank(b, key, first);
     if (x === undefined && y === undefined) return natural(a.number, b.number);
     if (x === undefined) return 1;
     if (y === undefined) return -1;

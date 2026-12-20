@@ -212,6 +212,7 @@ function MyCollection({ cards }: { cards: Card[] }) {
     <CardBrowser
       cards={cards}
       owned={mine}
+      ownedFirst
       onSet={(n, o) => set(n, o)}
       extra={
         <>
@@ -266,6 +267,7 @@ function TheirCollection({ cards, username }: { cards: Card[]; username: string 
     <CardBrowser
       cards={cards}
       owned={data.owned}
+      ownedFirst
       extra={
         <>
           <Bar>
