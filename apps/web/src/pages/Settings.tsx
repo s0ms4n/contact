@@ -10,7 +10,7 @@ import {
   useLook,
   type Kind,
 } from '../lib/appearance';
-import { useAuth } from '../lib/store';
+import { CARD_SIZE, useAuth, useSettings } from '../lib/store';
 
 const COPY: Record<Kind, { title: string; hint: string; shape: string }> = {
   mat: {
@@ -108,6 +108,55 @@ function Piece({ kind, username }: { kind: Kind; username: string }) {
   );
 }
 
+function Display() {
+  const cardSize = useSettings((s) => s.cardSize);
+  const set = useSettings((s) => s.set);
+  return (
+    <section className="rounded-2xl border border-line bg-surface/85 p-4 backdrop-blur">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <label htmlFor="card-size" className="font-semibold">
+          Card size
+        </label>
+        <span className="text-sm text-mute" data-testid="card-size-value">
+          {cardSize}px
+        </span>
+      </div>
+      <p className="mt-1 text-sm text-mute">
+        How big cards are in the card list, your collection and the deck builder. Smaller shows more cards at
+        once.
+      </p>
+      <div className="mt-3 flex items-center gap-4">
+        <input
+          id="card-size"
+          type="range"
+          min={CARD_SIZE.min}
+          max={CARD_SIZE.max}
+          step={CARD_SIZE.step}
+          value={cardSize}
+          onChange={(e) => set({ cardSize: Number(e.target.value) })}
+          className="min-w-0 flex-1 accent-[var(--color-accent)]"
+        />
+        <button
+          className={btnGhost}
+          onClick={() => set({ cardSize: CARD_SIZE.default })}
+          disabled={cardSize === CARD_SIZE.default}
+        >
+          Reset
+        </button>
+      </div>
+      <div className="mt-4 flex items-end gap-3 overflow-hidden" aria-hidden>
+        {[0, 1, 2].map((i) => (
+          <div
+            key={i}
+            className="aspect-[63/88] shrink-0 rounded-[5%/3.6%] bg-gradient-to-br from-accent/60 to-accent2/40 ring-1 ring-white/10"
+            style={{ width: cardSize }}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export function SettingsPage() {
   const { user, loaded } = useAuth();
   useEffect(() => {
@@ -118,7 +167,9 @@ export function SettingsPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 pb-16 pt-6">
       <h1 className="text-2xl font-bold">Settings</h1>
-      <h2 className="mb-1 mt-6 text-lg font-semibold">Table look</h2>
+      <h2 className="mb-3 mt-6 text-lg font-semibold">Display</h2>
+      <Display />
+      <h2 className="mb-1 mt-8 text-lg font-semibold">Table look</h2>
       <p className="mb-4 text-sm text-mute">
         Your opponents see these at the table. Pictures are shrunk in your browser before they are uploaded,
         and only PNG, JPEG and WebP are accepted.

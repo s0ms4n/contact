@@ -57,12 +57,19 @@ export function errorText(e: unknown): string {
 }
 
 // ---- display settings (local to this browser) ----
+export const CARD_SIZE = { min: 100, max: 260, step: 10, default: 140 };
 interface Settings {
   holo: boolean;
   background: boolean;
-  set(p: Partial<Pick<Settings, 'holo' | 'background'>>): void;
+  /** Minimum width in pixels of a card in the browsing grids (collection, card list, deck builder). */
+  cardSize: number;
+  set(p: Partial<Pick<Settings, 'holo' | 'background' | 'cardSize'>>): void;
 }
 const KEY = 'contact.settings';
+function clampSize(n: unknown): number {
+  const v = typeof n === 'number' && Number.isFinite(n) ? n : CARD_SIZE.default;
+  return Math.min(CARD_SIZE.max, Math.max(CARD_SIZE.min, Math.round(v)));
+}
 const saved = (() => {
   try {
     return JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Settings>;
@@ -73,9 +80,10 @@ const saved = (() => {
 export const useSettings = create<Settings>((set, get) => ({
   holo: saved.holo ?? true,
   background: saved.background ?? true,
+  cardSize: clampSize(saved.cardSize),
   set(p) {
-    set(p);
-    const { holo, background } = get();
-    localStorage.setItem(KEY, JSON.stringify({ holo, background }));
+    set(p.cardSize === undefined ? p : { ...p, cardSize: clampSize(p.cardSize) });
+    const { holo, background, cardSize } = get();
+    localStorage.setItem(KEY, JSON.stringify({ holo, background, cardSize }));
   },
 }));

@@ -6,6 +6,7 @@ import { OwnedControl } from '../components/OwnedControl';
 import { GridSkeleton, Icon } from '../components/ui';
 import type { CardType } from '@contact/engine';
 import { ownedCount, type Owned, type OwnedMap } from '../lib/collection';
+import { useSettings } from '../lib/store';
 import {
   SET_LABEL,
   TYPE_LABEL,
@@ -15,6 +16,7 @@ import {
   facets,
   filterCards,
   foilTier,
+  isLandscape,
   loadCards,
   type Card,
   type Filters,
@@ -99,6 +101,7 @@ export function CardBrowser({
   detailExtra?: (card: Card) => ReactNode;
 }) {
   const [f, setF] = useState<Filters>(defaultFilters);
+  const cardSize = useSettings((x) => x.cardSize);
   const [view, setView] = useState<'grid' | 'table'>(
     () => (localStorage.getItem('contact.cardview') as 'grid' | 'table') ?? 'grid',
   );
@@ -325,7 +328,7 @@ export function CardBrowser({
       ) : view === 'grid' ? (
         <div
           className="grid gap-4 pt-5"
-          style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))' }}
+          style={{ gridTemplateColumns: `repeat(auto-fill, minmax(${cardSize}px, 1fr))` }}
         >
           {visible.map((c, i) => (
             <div key={c.number} className="group relative">
@@ -341,7 +344,7 @@ export function CardBrowser({
                       : ''
                   }
                 >
-                  <HoloCard tier={foilTier(c)} tilt={14}>
+                  <HoloCard tier={foilTier(c)} tilt={14} landscape={isLandscape(c)}>
                     <CardArt card={c} />
                   </HoloCard>
                 </div>
@@ -413,7 +416,7 @@ export function CardBrowser({
                   className="cursor-pointer border-t border-line/70 hover:bg-raised/70"
                 >
                   <td className="p-1.5">
-                    <div className="w-10">
+                    <div className={isLandscape(c) ? 'w-14' : 'w-10'}>
                       <CardArt card={c} />
                     </div>
                   </td>
